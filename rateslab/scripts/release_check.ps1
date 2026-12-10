@@ -32,7 +32,7 @@ param(
 
   [int]$Port = 8200,
 
-  [string]$FunnelUrl = "https://<machine>.<tailnet>.ts.net/v2",
+  [string]$FunnelUrl = "https://machine.tailnet.ts.net/v2",
 
   [string]$PreviewUrl = ""
 

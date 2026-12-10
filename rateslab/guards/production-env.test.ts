@@ -206,7 +206,7 @@ describe('API base 의 모양', () => {
   /* 2026-08-20 실화: PowerShell 5.1 에서 값을 파이프로 `vercel env add` 에
    * 넘겼더니 BOM(U+FEFF)이 앞에 붙은 채 저장됐고, 번들에 이렇게 구워졌다:
    *
-   *     "\uFEFFhttps://<machine>.<tailnet>.ts.net/v2"
+   *     "\uFEFFhttps://machine.tailnet.ts.net/v2"
    *
    * 절대 URL 로 파싱이 안 되니 브라우저가 상대 경로로 취급했고, 요청이 백엔드가
    * 아니라 사이트 자신에게 가서 `forwards: HTTP 404` 가 났다. 백엔드는 멀쩡했다.
@@ -214,7 +214,7 @@ describe('API base 의 모양', () => {
 
   it('보이지 않는 글자가 앞에 붙어도 걷어 낸다', async () => {
     const { normalizeApiBase } = await import('../src/lib/apiBase');
-    const want = 'https://<machine>.<tailnet>.ts.net/v2';
+    const want = 'https://machine.tailnet.ts.net/v2';
     expect(normalizeApiBase('\uFEFF' + want)).toBe(want);
     expect(normalizeApiBase('\u200B' + want)).toBe(want);
     expect(normalizeApiBase('  ' + want + '\n')).toBe(want);
@@ -231,15 +231,15 @@ describe('API base 의 모양', () => {
 
   it('청크 판정기가 BOM 붙은 리터럴을 실제로 잡는다', () => {
     // 사고 당시 청크에 실제로 있던 모양 그대로.
-    const chunk = 'let a=function(){let e="\\uFEFFhttps://<machine>.<tailnet>.ts.net/v2";return e}';
+    const chunk = 'let a=function(){let e="\\uFEFFhttps://machine.tailnet.ts.net/v2";return e}';
     const found = [...chunk.replace(/\\\\uFEFF/g, '\uFEFF')
       .matchAll(RE_TSNET_LITERAL)].map((m) => m[1]);
     expect(found.length).toBe(1);
     expect(found[0].startsWith('https://')).toBe(false);
     // 그리고 정상 값은 통과한다.
-    const ok = 'let e="https://<machine>.<tailnet>.ts.net/v2"';
+    const ok = 'let e="https://machine.tailnet.ts.net/v2"';
     const good = [...ok.matchAll(RE_TSNET_LITERAL)].map((m) => m[1]);
-    expect(good).toEqual(['https://<machine>.<tailnet>.ts.net/v2']);
+    expect(good).toEqual(['https://machine.tailnet.ts.net/v2']);
   });
 
   it('배포된 청크의 값도 같은 검사를 통과한다', () => {
