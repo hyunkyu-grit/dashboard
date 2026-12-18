@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import pathlib
+import re
 import shutil
 import subprocess
 
@@ -57,6 +58,40 @@ PROTECTED = ('apps/web/public/data', 'apps/web-astryx/public/data')
 LIVE_BRANCHES = ('serve/tunnel',)        # 공개 Funnel (:3900)
 LIVE_TREE_NAMES = ('argus-muninn-l2',)   # 게이트 과녁 (:3852)
 
+#   ★★★ **가지 하나에만 기대면 그 가지에서 내려오는 날 보호가 사라진다** [실측 2026-12-18].
+#   2026-12-17 밤에 `:3900` 워크트리를 내보낼 커밋으로 옮기면서 **분리된 HEAD** 가 됐다
+#   (리플로그가 `checkout: moving ... to cd42704a` 로 찍는다). 그 순간
+#   `LIVE_BRANCHES` 로는 그 트리를 못 찾고, 이 자가
+#   `argus-serve-tunnel/apps/web-astryx/.next` 를 **「지울 것」으로 찍었다.** 지우면 공개
+#   Raven 이 말없이 500 을 돌려준다 — 그 고장은 원인을 안 말한다.
+#   ⇒ **지금 참인 것**을 하나 더 묻는다: 그 포트를 띄우는 예약작업이 **어느 폴더에서**
+#     도는가. 작업 정의의 `-Cwd` 가 그 답이고, 가지와 달리 체크아웃 상태를 안 탄다.
+#   ⚠ 작업이 없는 PC(새 클론·CI)에서는 조용히 `None` 이다. 그때는 가지가 유일한 못이다.
+LIVE_TASKS = ('Raven-tunnel-web',)       # :3900 을 띄우는 예약작업
+
+
+def tree_from_task(task: str) -> pathlib.Path | None:
+    """그 예약작업이 **실제로 도는 폴더**. 못 구하면 None — 지어내지 않는다.
+
+    `Get-ScheduledTask` 를 쓴다. `schtasks /tn ... /fo csv` 는 이 PC 에서 **열 이름을
+    번역해서** 내므로 글자로 파싱하면 조용히 빈손이 된다(2026-12-18 에 `DELETE.ps1` 이
+    그 덫으로 작업 36개를 전부 건너뛰었다).
+    """
+    ps = (f"$a=(Get-ScheduledTask -TaskName '{task}' -ErrorAction SilentlyContinue)"
+          ".Actions; if($a){ $a.Arguments }")
+    try:
+        r = subprocess.run(['powershell', '-NoProfile', '-Command', ps],
+                           capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0 or not r.stdout.strip():
+        return None
+    m = re.search(r'-Cwd\s+"([^"]+)"', r.stdout)
+    if not m:
+        return None
+    p = pathlib.Path(m.group(1))
+    return p.resolve() if p.exists() else None
+
 
 def worktrees_with_branch() -> list[tuple[pathlib.Path, str]]:
     """`(경로, 가지)` — 가지가 없으면(detached) 빈 글자."""
@@ -78,12 +113,31 @@ def worktrees_with_branch() -> list[tuple[pathlib.Path, str]]:
 
 
 def pinned_trees() -> dict[pathlib.Path, str]:
-    """**청소에서 빼는 트리**와 그 까닭. 가지와 이름 둘로 짚는다."""
+    """**청소에서 빼는 트리**와 그 까닭. 가지와 예약작업과 이름, 셋으로 짚는다.
+
+    가지와 예약작업 둘 다 공개 Funnel 을 가리킨다. 둘을 **같이** 두는 까닭은 어느
+    한쪽이 참이 아닌 날이 실제로 왔기 때문이다(머리말의 2026-12-18 실측).
+    """
+    trees = worktrees_with_branch()
     out: dict[pathlib.Path, str] = {}
-    for tree, branch in worktrees_with_branch():
-        if branch in LIVE_BRANCHES:
+
+    #   ① 예약작업이 도는 폴더 — 체크아웃 상태를 안 탄다. 먼저 묻는다.
+    for task in LIVE_TASKS:
+        cwd = tree_from_task(task)
+        if cwd is None:
+            continue
+        #   `-Cwd` 는 워크트리 **안쪽**(apps/web-astryx)이다. 품는 워크트리로 올린다.
+        for tree, _branch in trees:
+            if tree == cwd or tree in cwd.parents:
+                out[tree] = (f'공개 Funnel 이 서빙한다 (예약작업 {task} 가 이 폴더에서 '
+                             f'돈다 · 명령줄에는 경로가 없다)')
+                break
+
+    #   ② 가지 — 트리를 옮겨도 가지가 따라간다. 작업이 없는 PC 에서는 이쪽이 유일하다.
+    for tree, branch in trees:
+        if branch in LIVE_BRANCHES and tree not in out:
             out[tree] = f'공개 Funnel 이 서빙한다 (가지 {branch} · 예약작업이라 명령줄에 경로가 없다)'
-        elif tree.name in LIVE_TREE_NAMES:
+        elif tree.name in LIVE_TREE_NAMES and tree not in out:
             out[tree] = f'게이트 과녁이다 ({tree.name})'
     return out
 
