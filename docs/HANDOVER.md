@@ -68,9 +68,25 @@ Huginn 채팅이 얹혀 있어서, 한국어로 물으면 등록된 표에서만
          -> 127.0.0.1:3900                    (이 PC의 next start)
 ```
 
-- 배포 방법은 손으로 CLI 입니다. `argus`의 `serve/tunnel` 워크트리에 있는
+- 배포 방법은 손으로 CLI 입니다. `argus`의 **서빙 워크트리**에 있는
   `deploy/vercel-front-door/`에서 `npx vercel --prod`를 실행합니다. 자동 배포와 깃
   연동과 예약 작업은 없습니다.
+- **그 워크트리를 브랜치 이름으로 찾지 마십시오.** 오래 그것은 `serve/tunnel` 브랜치였지만
+  2026-12-17 밤에 내보낼 커밋으로 옮기면서 **분리된 HEAD** 가 되었습니다. 지금 참인
+  것은 **예약 작업 `\Raven-tunnel-web`이 도는 폴더**이고, 한 줄로 구합니다.
+
+  ```powershell
+  (Get-ScheduledTask -TaskName 'Raven-tunnel-web').Actions.Arguments
+  ```
+
+  그 줄의 `-Cwd "<경로>"`가 그 폴더입니다(실측 2026-12-18:
+  `02_apps/argus-serve-tunnel/apps/web-astryx`).
+  주의. 이것이 글자 문제가 아닌 이유입니다. `tools/clean_caches.py`가 그 트리의 `.next`를
+  청소에서 빼는 일을 **브랜치 하나로만** 하고 있었고, 분리된 뒤로는 그 보호가
+  사라져 있었습니다. 누가 청소를 실행했으면 공개 Raven이 **말없이 500**을
+  돌려줬을 것입니다(다시 만들 때까지). 2026-12-18에 그 검사기가 예약 작업의 폴더도
+  같이 묻게 고쳤고, `tools/tests/test_clean_caches_keeps_served_trees.py`가 둘 중
+  어느 하나라도 참이어야 통과하도록 셉니다.
 - 어느 커밋에서 오는지는 아무 커밋도 아닙니다. 그 폴더가 올리는 것은 `vercel.json`
   과 404 한 장뿐이라 Raven 커밋과 묶여 있지 않습니다. Raven을 고친 날 이 주소에는
   할 일이 없습니다. 다시 배포하는 때는 `vercel.json`을 고쳤거나 Funnel 호스트가
@@ -545,6 +561,16 @@ DB 자격이 모자란 것과 **API 키가 없는 것은 다릅니다.** 키는 
 가기를 한 번 직접 실행하십시오.** `:8200`을 띄우는 것은 예약 작업이 아니라 그
 바로 가기이고, 그것이 실행되지 않으면 `:8200`과 Funnel `/v2`가 같이 비어 있습니다.
 `shell:startup`을 탐색기 주소창에 넣으면 그 폴더가 열립니다.
+
+### 15:00 동결 때 초록이 아니던 둘과 끝내는 길
+
+| 무엇 | 끝내는 길 |
+|---|---|
+| 덤프 한 바퀴를 끝까지 본 기록이 없습니다 | 아침 바퀴(08:45~08:56 · 성공 36 · 실패 1)는 격리 삭제 **전**이었고, 삭제 뒤 `--force`로 다시 돌린 것이 동결까지 안 끝났습니다. `cd raven/apps/web` 뒤 `python scripts/dump_all.py --write --morning --force`를 실행하고 마지막 줄에서 '성공 36 · 실패 1' 을 보십시오. 이어서 `python scripts/dump_orderbook.py --write` 입니다. 월요일 08:45에 예약 작업이 같은 줄을 스스로 실행하므로 `argus/diag`의 로그를 봐도 됩니다 |
+| `clean_caches` 테스트 하나가 건너뜁니다 | `02_apps/argus-muninn-l2`(`:3852`)를 2026-12-18에 지웠습니다. 없는 트리에는 지킬 `.next`가 없어 그 못은 트리가 없을 때만 건너뜁니다. 그 워크트리를 다시 만들거나, 안 쓰기로 정했으면 `clean_caches.py`의 `LIVE_TREE_NAMES`에서 이름을 빼십시오 |
+
+실측 2026-12-18: `python -m pytest tools/tests`는 **108 통과 · 1 건너뜀** 입니다.
+그 하나가 위의 둘째 줄입니다.
 
 ### 열린 채로 넘어가는 둘 (오너 결정 2026-12-18)
 
