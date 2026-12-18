@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Argus">
+  <!-- 탭 아이콘. 레일의 「A ARGUS」와 같은 두 색이다 — 바탕은 레일 네이비, 글자는 강조색.
+       ⚠ 토큰을 여기서 못 읽는다(브라우저가 CSS 밖에서 그린다). 그래서 «값을 두 번 적는»
+       예외이고, 그래서 바꿀 때 globals.css 의 --color-rail · --color-accent 과 같이 고친다. -->
+  <rect width="32" height="32" rx="6" fill="#00193c"/>
+  <path d="M16 7 L23.5 25 H19.9 L18.4 21.1 H13.6 L12.1 25 H8.5 Z M16 12.6 L14.5 17.8 H17.5 Z"
+        fill="#4d8dff"/>
+</svg>

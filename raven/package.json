@@ -1,0 +1,22 @@
+{
+  "name": "raven",
+  "private": true,
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @argus/web dev",
+    "build": "pnpm --filter @argus/web build",
+    "start": "pnpm --filter @argus/web start",
+    "test": "pnpm --filter @argus/web test",
+    "measure": "pnpm --filter @argus/web measure",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "verify": "python tools/gate.py",
+    "raven:check": "python tools/raven_check.py"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.0"
+  }
+}

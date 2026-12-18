@@ -1,0 +1,295 @@
+{
+ "_tab": "risk",
+ "_dump": {
+  "dumpId": "4b8bdb1089382373",
+  "dumpAsof": "2026-11-30T14:16:02",
+  "files": 37,
+  "root": "data",
+  "codeId": "4db0ccafb5910147",
+  "codeFiles": 11,
+  "formatId": "5b257970b6ca1e33",
+  "formatFiles": 7
+ },
+ "_width": 1440,
+ "screens": [
+  {
+   "route": "risk/backtest",
+   "panels": [
+    {
+     "id": "",
+     "title": "Book, typed in",
+     "source": "1 / 1줄 돌릴 수 있음 · 상품 272 · 명목 억원 · 총 DV01 만원/bp (진입일 커브 · 실행 뒤 체결값으로 바뀐다)",
+     "info": "청산일을 비우면 끝까지 들고 간다 · 포워드는 엔진이 안 받아 고르개에 없다 · 채권은 매수만 · 저장 없음 · 총 DV01 은 실행 전에는 기준일 커브 추정이고 실행 뒤 엔진이 체결한 수로 바뀐다",
+     "badge": "",
+     "tables": [
+      {
+       "label": "",
+       "headers": [
+        "상품",
+        "방향",
+        "명목",
+        "총 DV01",
+        "진입일",
+        "청산일",
+        ""
+       ],
+       "groups": [],
+       "rows": [
+        [
+         {
+          "v": "상품6M · outright",
+          "u": "",
+          "leaves": [
+           "6M · outright"
+          ]
+         },
+         {
+          "v": "방향페이",
+          "u": "",
+          "leaves": [
+           "페이"
+          ]
+         },
+         {
+          "v": "명목 억원",
+          "u": "",
+          "leaves": []
+         },
+         {
+          "v": "실행 후 확정",
+          "u": "",
+          "leaves": [
+           "실행 후 확정"
+          ]
+         },
+         {
+          "v": "진입일",
+          "u": "",
+          "leaves": []
+         },
+         {
+          "v": "청산일",
+          "u": "",
+          "leaves": []
+         },
+         {
+          "v": "빼기",
+          "u": "",
+          "leaves": [
+           "빼기"
+          ]
+         }
+        ]
+       ],
+       "rowIds": [
+        ""
+       ],
+       "foot": []
+      }
+     ],
+     "charts": [],
+     "controls": [
+      {
+       "kind": "button",
+       "label": "상품"
+      },
+      {
+       "kind": "button",
+       "label": "방향"
+      },
+      {
+       "kind": "input:text",
+       "label": "명목 억원",
+       "value": "100"
+      },
+      {
+       "kind": "button",
+       "label": "달력 열기"
+      },
+      {
+       "kind": "input:text",
+       "label": "진입일",
+       "value": "2025-11-27"
+      },
+      {
+       "kind": "button",
+       "label": "달력 열기"
+      },
+      {
+       "kind": "input:text",
+       "label": "청산일",
+       "value": ""
+      },
+      {
+       "kind": "button",
+       "label": "빼기"
+      },
+      {
+       "kind": "button",
+       "label": "+ 줄 더하기 (최대 12)"
+      }
+     ],
+     "leaves": [
+      "북 합계",
+      "-",
+      "+ 줄 더하기 (최대 12)"
+     ],
+     "volatile": []
+    }
+   ],
+   "chrome": {
+    "charts": 0,
+    "nav": [
+     "RAVEN",
+     "MUNINN",
+     "HOME",
+     "TODAY",
+     "CURVE",
+     "SCAN",
+     "SCENARIO",
+     "FLOW",
+     "CALENDAR",
+     "GLOBAL",
+     "FICC",
+     "ORDERBOOK",
+     "FIX",
+     "HUGINN",
+     "백테스트백테스트",
+     "시뮬레이션시뮬레이션"
+    ],
+    "title": "Raven"
+   }
+  },
+  {
+   "route": "risk/sim",
+   "panels": [
+    {
+     "id": "",
+     "title": "Book, typed in",
+     "source": "1 / 1줄 돌릴 수 있음 · 상품 281 · 명목 억원 · 총 DV01 만원/bp (진입일 커브 · 실행 뒤 체결값으로 바뀐다)",
+     "info": "시뮬은 기준일에 새로 치는 북이라 진입일이 없다 · 헤지 후보로 고른 줄은 결과 행렬이 따로 센다 · 저장 없음",
+     "badge": "",
+     "tables": [
+      {
+       "label": "",
+       "headers": [
+        "상품",
+        "방향",
+        "명목",
+        "총 DV01",
+        "헤지 후보",
+        ""
+       ],
+       "groups": [],
+       "rows": [
+        [
+         {
+          "v": "상품6M · outright",
+          "u": "",
+          "leaves": [
+           "6M · outright"
+          ]
+         },
+         {
+          "v": "방향페이",
+          "u": "",
+          "leaves": [
+           "페이"
+          ]
+         },
+         {
+          "v": "명목 억원",
+          "u": "",
+          "leaves": []
+         },
+         {
+          "v": "실행 후 확정",
+          "u": "",
+          "leaves": [
+           "실행 후 확정"
+          ]
+         },
+         {
+          "v": "헤지",
+          "u": "",
+          "leaves": [
+           "헤지"
+          ]
+         },
+         {
+          "v": "빼기",
+          "u": "",
+          "leaves": [
+           "빼기"
+          ]
+         }
+        ]
+       ],
+       "rowIds": [
+        ""
+       ],
+       "foot": []
+      }
+     ],
+     "charts": [],
+     "controls": [
+      {
+       "kind": "button",
+       "label": "상품"
+      },
+      {
+       "kind": "button",
+       "label": "방향"
+      },
+      {
+       "kind": "input:text",
+       "label": "명목 억원",
+       "value": "100"
+      },
+      {
+       "kind": "input:checkbox",
+       "label": "헤지",
+       "on": false
+      },
+      {
+       "kind": "button",
+       "label": "빼기"
+      },
+      {
+       "kind": "button",
+       "label": "+ 줄 더하기 (최대 12)"
+      }
+     ],
+     "leaves": [
+      "북 합계",
+      "-",
+      "+ 줄 더하기 (최대 12)"
+     ],
+     "volatile": []
+    }
+   ],
+   "chrome": {
+    "charts": 0,
+    "nav": [
+     "RAVEN",
+     "MUNINN",
+     "HOME",
+     "TODAY",
+     "CURVE",
+     "SCAN",
+     "SCENARIO",
+     "FLOW",
+     "CALENDAR",
+     "GLOBAL",
+     "FICC",
+     "ORDERBOOK",
+     "FIX",
+     "HUGINN",
+     "백테스트백테스트",
+     "시뮬레이션시뮬레이션"
+    ],
+    "title": "Raven"
+   }
+  }
+ ]
+}

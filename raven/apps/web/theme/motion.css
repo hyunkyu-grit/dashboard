@@ -1,0 +1,39 @@
+/* 모션 — sauron-v2 `theme/motion.css` 의 값을 그대로 가져왔다.
+ *
+ * 세 가지만 기억하면 된다:
+ *   · 길이는 셋뿐이고 **퇴장이 등장보다 짧다**(160 < 220). 사라지는 것을 기다리게 하지 않는다.
+ *   · **곡선은 하나뿐이다.** 부품마다 다른 이징을 쓰면 같은 화면이 여러 속도로 움직인다.
+ *   · 감속 선호는 **두 겹**으로 끈다. 블랭킷으로 0.01ms 를 덮고, 토큰 자체도 0 으로 내린다.
+ *     `0s` 가 아니라 `0.01ms` 인 까닭 — 정확히 0 이면 `transitionend` 가 오지 않아
+ *     그 이벤트로 뒷정리를 하는 코드가 영영 안 끝난다.
+ */
+
+:root {
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-exit: 160ms;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* 누름 — 요소 선택자 하나로 끝낸다(부품마다 쓰면 빠뜨린 자리가 생긴다). */
+button:not(:disabled):not([data-nopress]):active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 첫 겹 — 무엇이 움직이든 멈춘다 */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* 둘째 겹 — 토큰을 읽어 자기 길이를 정하는 코드까지 */
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-exit: 0.01ms;
+  }
+}

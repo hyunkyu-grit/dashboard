@@ -1,0 +1,82 @@
+[
+  {
+    "id": "web",
+    "group": "Console",
+    "name": "Desk interface",
+    "purpose": "The desk interface: 21 screens under a single shell, keyboard-first throughout.",
+    "path": "apps/web",
+    "present": true
+  },
+  {
+    "id": "canon",
+    "group": "Console",
+    "name": "Design system",
+    "purpose": "The single source of every dimension and colour used across the platform.",
+    "path": "apps/web/app/globals.css",
+    "present": true
+  },
+  {
+    "id": "api-legacy",
+    "group": "Service",
+    "name": "Rates analytics",
+    "purpose": "Rates analytics: curve, forwards, surface, mean reversion, momentum, relative value and flow.",
+    "path": "apps/api/legacy",
+    "present": false
+  },
+  {
+    "id": "api-routers",
+    "group": "Service",
+    "name": "Platform services",
+    "purpose": "Screening, calendar, research archive, operations and quote history, each under a declared contract.",
+    "path": "apps/api/routers",
+    "present": false
+  },
+  {
+    "id": "api-mcp",
+    "group": "Service",
+    "name": "Research interface",
+    "purpose": "Read access for research sessions, so the desk can be queried directly.",
+    "path": "apps/api/mcp",
+    "present": false
+  },
+  {
+    "id": "live",
+    "group": "Service",
+    "name": "Quote engine",
+    "purpose": "The dealer quote book, served from the process that builds it.",
+    "path": "apps/live",
+    "present": false
+  },
+  {
+    "id": "jobs",
+    "group": "Data",
+    "name": "Scheduled ingestion",
+    "purpose": "Scheduled ingestion and reporting, with every run recorded for the status board.",
+    "path": "jobs",
+    "present": false
+  },
+  {
+    "id": "adapters",
+    "group": "Data",
+    "name": "Source adapters",
+    "purpose": "One adapter per upstream, each retaining the raw response alongside the parsed series.",
+    "path": "packages/argus-adapters",
+    "present": false
+  },
+  {
+    "id": "db",
+    "group": "Data",
+    "name": "Data access",
+    "purpose": "Read-only data access, enforced at both the statement and the session level.",
+    "path": "packages/argus-db",
+    "present": false
+  },
+  {
+    "id": "verify",
+    "group": "Verification",
+    "name": "Delivery measurement",
+    "purpose": "Measures delivered surfaces against the accessibility thresholds, and self-tests first.",
+    "path": "tools/contrast_grid.py",
+    "present": true
+  }
+]

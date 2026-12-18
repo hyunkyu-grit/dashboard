@@ -1,0 +1,918 @@
+/* Argus 토큰 — 치수와 색이 사는 한 자리.
+ *
+ * 캐논(= `02_apps/desk/CLAUDE.md`, 원본 `sauron-v2/CLAUDE.md`)을 Tailwind v4 로 옮긴 것이다.
+ * 규칙 하나만 들고 읽으면 된다: **모든 치수가 램프에서 나온다. 까닭 없는 수는 결함이다.**
+ *
+ * 그래서 `--spacing` 과 `--text-*` 를 먼저 `initial` 로 **지운다.** Tailwind 기본 스케일을
+ * 남겨 두면 `p-5`(20px)·`text-sm` 처럼 램프 밖 수를 쓰는 길이 열려 있고, 가드가 그걸 뒤쫓는
+ * 일이 된다. 아예 없애면 램프 밖 유틸은 **존재하지 않아서** 못 쓴다 — 가드보다 싸다.
+ *
+ * 색은 둘로 갈린다:
+ *   · 방향색(상승·하락)은 여기 없다 → `theme/direction.css` 한 곳. 가드가 그걸 강제한다.
+ *   · 강조색(파랑 하나)은 **구조에만** 쓴다 — 선택·포커스·콜아웃. 화면의 2~3.5%다.
+ *     수·칩·막대에는 절대 쓰지 않는다. [OWNER 2026-11-02] 골드·틸을 없애고
+ *     Balyasny 로 갈았다 — 그쪽은 강조가 하나이고 나머지 구분은 낱말·굵기·자리로 한다.
+ */
+
+@import 'tailwindcss';
+@import '../theme/direction.css';
+@import '../theme/motion.css';
+
+/* 가드는 훑지 않는다.
+ *
+ * Tailwind v4 는 어떤 유틸을 만들지 **글자로** 정한다. 그래서 금지어 목록이 든 파일을
+ * 훑으면 「쓰지 마라」와 「썼다」를 구별하지 못하고 그 유틸을 만들어 넣는다. 실제로
+ * `guards/no-ellipsis.test.ts` 의 목록 때문에 말줄임 유틸 둘이 번들에 들어가 있었다 —
+ * **금지한 것이 금지했다는 이유로 쓸 수 있게 된 것이다.** 제품 소스에는 없으니 가드는
+ * 초록이었고, 그래서 아무도 못 봤다.
+ *
+ * ⚠ 이 줄만으로는 모자란다. Tailwind 는 **입구 CSS 파일 자신도 훑고**, 입구는
+ * `@source not` 으로 뺄 수가 없다. 그래서 바로 이 주석이 한 번 같은 유틸을 되살렸다.
+ * ⇒ 규칙: **금지어는 «훑기지 않는 파일» 한 곳에만 글자로 둔다.** 그 한 곳이
+ * `guards/no-ellipsis.test.ts` 이고, 다른 자리는 그 파일을 «가리키기만» 한다.
+ * 이 주석에 금지된 클래스 이름이 하나도 안 적혀 있는 까닭이 그것이다.
+ *
+ * 가드는 파일을 제 손으로 읽으므로(`guards/_source.ts`) 여기서 빼도 하던 일을 그대로 한다. */
+@source not '../guards';
+/* ★★★ 2026-11-12 — **전 화면이 500** 이 됐다: `Parsing CSS source code failed`,
+ *   `.w-\[<깨진 글자>\]`. 씨앗은 **리포 루트 `diag/before/risk_loss_1440.png`** — PNG 바이트
+ *   안에 우연히 `w-[` 가 있고, Tailwind 가 리포 루트까지 훑어 그걸 클래스 후보로 주웠다.
+ *   ⚠ 두 번 틀리게 짚었다(`.next-check` 캐시 · `color-mix` 의 `var()`). 둘 다 지우고
+ *     되살려도 500 이 그대로였다 — **Tailwind 가 읽는 것과 똑같이**(UTF-8 로 풀어) 전 파일을
+ *     훑어 보고서야 PNG 가 나왔다. 글자 grep 은 이진 파일을 못 본다.
+ *   ⇒ 진단 산출물(스크린샷·JSON)은 **훑을 까닭이 없다** — 통째로 뺀다. dist 변종도 같이. */
+@source not '../../diag';
+@source not '../.next-check';
+@source not '../.next-prod';
+@source not '../.next-wt';
+
+/* 다크는 클래스가 아니라 `[data-scheme='dark']` 로 켠다 — 캐논과 가드가 그 이름을 읽는다. */
+@custom-variant dark (&:where([data-scheme='dark'], [data-scheme='dark'] *));
+
+@theme {
+  /* ── 지움 ─────────────────────────────────────────────────────────────── */
+  --spacing: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+  --color-*: initial;
+
+  /* ── 간격 — 일곱뿐 ────────────────────────────────────────────────────── */
+  /* 「여섯째 세로 눈금이 필요해 보이면 대개 안 맞춘 것이다」 */
+  --spacing-0: 0px;
+  --spacing-0\.5: 2px;
+  --spacing-1: 4px;
+  --spacing-1\.5: 6px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+
+  /* ── 세로 눈금 — 여섯뿐 ───────────────────────────────────────────────── */
+  /* 읽기만 하는 행 22 · 누를 수 있는 행 26(과녁은 판정으로 24 를 넘긴다) */
+  /* ── 세로 램프 — [OWNER 2026-11-05 명세] **고정 부품 치수** ────────────────
+     「list row 30 · table row 32 · table header 40 · card header 36 ·
+      ranking tile 26 · button 32」. 값 **다섯**(26·30·32·36·40), 토큰 여섯.
+     ⚠ 앞 판은 `28·32·22·20·20·18` 이었고 `tools/verify_plan.py` 의 `ROWS` 는 **첫
+       커밋부터** `40·32·26·22·20·18` 을 기대했다 — 검사기와 CSS 가 **같은 커밋에서
+       서로 어긋나게 태어나** `pnpm verify` 가 이 리포에서 **한 번도 초록이 아니었다**.
+       그래서 이 단계가 둘을 **같이** 고친다(한쪽만 고치면 또 영구 빨강이다).
+     ⚠ `--row-grid`(18)를 **지웠다** — 선언 한 줄뿐이고 쓰는 곳이 **0** 이었다. */
+  --row-colhead: 40px; /* 표 머리 */
+  --row-head: 36px; /* 카드(패널) 머리 */
+  --row-control: 32px; /* 단추·컨트롤 등고 */
+  --row-body: 32px; /* 표 한 줄 */
+  --row-list: 30px; /* 목록 한 줄(표가 아닌 목록) */
+  --row-tile: 26px; /* 순위 타일 */
+  /* ★★★ **그림 머리의 작은 칩** — 기간 탭과 계열 칩(2026-11-12).
+   *
+   * 왜 새 토큰인가: 둘 다 `--row-colhead`(**40px** · 표 머리)를 높이로 쓰고 있었다.
+   * 그 토큰이 틀린 자리로 간 것이고, 그래서 그림 위 두 줄이 **40·44px** 로 섰다.
+   * ⚠ 코드 주석 **셋**이 그 토큰을 「20px」이라 적어 두고 있었다(`ChartKey.tsx:17,83` ·
+   *   `DataTable.tsx:346`) — 토큰이 뒤에 40 으로 다시 매겨졌는데 **부르는 자리를 아무도
+   *   다시 재지 않았다.** 글이 코드보다 낡으면 다음 사람이 글을 믿는다.
+   * ⛔ `--row-colhead` 를 **못 내린다** — 표 머리 높이이고 `guards/curve-section.test.ts`
+   *   가 40 을 단언한다(명세 §7 고정 부품 치수). ⇒ **작은 변종을 따로** 둔다. */
+  --row-chip: 28px; /* 그림 머리 칩(기간 탭 · 계열 칩) */
+  /* 칩 좌우 안쪽 여백. ⚠ **간격 램프(0·2·4·6·8·12·16) 밖의 수**다 — 명세가 못박은
+     10px 이고, 램프 밖인 것을 아는 채로 **한 곳에만** 적는다(부르는 쪽엔 날 수가 없다). */
+  --chip-pad-x: 10px;
+  --chip-close: 16px; /* 칩의 × 과녁 — 램프의 간격 4단계와 같은 수다 */
+
+  /* ── 타이포 ──────────────────────────────────────────────────────────── */
+  /* 한글 10px 이하는 중량 500 부터 — 400 은 획이 뭉친다 */
+  --text-micro: 8px; /* 명세 §7 — 라틴 단위·코드 배지 **전용** */
+  --text-micro--line-height: 10px;
+  --text-micro--font-weight: 500;
+  --text-legal: 11px; /* 한글 하한 — 9~10px 한글은 윈도 100% 배율에서 뭉갠다(명세 §7) */
+  --text-legal--line-height: 14px; /* 11 × 1.25 ≈ 14 */
+  --text-legal--font-weight: 500;
+  --text-label: 11px;
+  --text-label--line-height: 14px; /* 11 × 1.25 ≈ 14 */
+  /* ★ 굵기를 «적는다». 안 적으면 400 으로 상속돼 라벨이 본문과 같은 목소리가 된다.
+     실측 2026-11-03: 우리 글자의 87%가 400 이었고 Valley 제품은 500 이 39.9%로 최다,
+     Koyfin 본문은 12px/500. 자료는 500 으로 서고 400 은 «물러나는 글»에만 남긴다. */
+  --text-label--font-weight: 500;
+  --text-body: 12px;
+  --text-body--line-height: 15px; /* 12 × 1.25 */
+  --text-body--font-weight: 500;
+  --text-strong: 12px;
+  --text-strong--line-height: 15px; /* 12 × 1.25 */
+  --text-strong--font-weight: 600;
+  --text-title: 14px; /* 명세 §7 — **탭·툴바 글자 단추 전용** */
+  --text-title--line-height: 18px; /* 14 × 1.25 ≈ 18 */
+  --text-title--font-weight: 600;
+  /* 커브 섹션이 더한 둘 — [OWNER 2026-11-04] 「existing ramp plus 13 and 15」.
+   * 칸 글자 13 은 12 보다 한 칸 크고(수가 빽빽한 표라 한 칸이 읽힘을 가른다),
+   * 패널 제목 15/700 은 14/600 보다 한 칸 굵다. **램프 밖 수가 아니라 램프가 늘었다.** */
+  --text-cell: 12px; /* 램프에서 13 을 뺐다 — 본문은 12 다(명세 §7) */
+  --text-cell--line-height: 15px; /* 12 × 1.25 */
+  --text-panel: 15px;
+  --text-panel--line-height: 19px; /* 15 × 1.25 ≈ 19 */
+  --text-panel--font-weight: 700;
+  /* 큰 수 — 「전부 12px 이라 위계가 없다」를 고치는 세 칸.
+   *
+   * [OWNER 2026-11-02] 강약은 Balyasny 와 같게. 재서 보니 그쪽은 위계를 색이나 테두리가
+   * 아니라 **크기와 중량이 벌어지는 폭**으로 만든다(본문 15px/400 옆에 표제 64px/700).
+   * 그래서 본문·라벨은 그대로 두고 **위 세 칸만 700 으로 올린다.** 밀도 램프는 안 건드린다 —
+   * 데스크 화면의 22/26px 행은 따로 잰 수치고 Balyasny 는 데스크가 아니다.
+   *
+   * ⚠ 700 은 Paperlogy-7Bold 가 «실제로 있는» 중량이다. 램프에 없는 수를 쓰면 브라우저가
+   * 합성해서 획이 뭉갠다. */
+  /* ★ [OWNER 2026-11-05 Q3] 「홈·오늘의 큰 수는 **20px** — 타이틀과 같은 칸.
+     20 위로는 없다.」 앞 판은 16·24·32 셋이었고, 24·32 는 **글자 가드가 「상자를 넘는
+     글자」로 집은 자리**이기도 하다(227건). 셋을 **20 하나로** 모은다 — 램프가
+     20·15·14·12·11·8 **여섯**으로 닫힌다. */
+  --text-stat: 20px;
+  --text-stat--line-height: 25px; /* 20 × 1.25 */
+  --text-stat--font-weight: 700;
+  --text-stat-lg: 20px;
+  --text-stat-lg--line-height: 25px;
+  --text-stat-lg--font-weight: 700;
+  --text-display: 20px;
+  --text-display--line-height: 25px;
+  --text-display--font-weight: 700;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-strong: 600;
+  --font-weight-display: 700;
+
+  /* 한 서체로 간다. 둘째 서체를 숫자에 두면 베이스라인과 메트릭이 둘이 되고, 한 칸에
+   * 라틴과 한글이 섞이는 보통의 경우에 서식 최대치로 잡아 둔 열 폭이 더는 안 맞는다.
+   * 모노는 **기계 식별자**(코드·ISIN·해시)에만 쓴다.
+   *
+   * ⚠ Paperlogy 에는 `tnum` 피처가 **없다.** 그런데도 표의 열이 안 떠는 것은 숫자 글립이
+   * 원래 전부 같은 폭(600/900)으로 설계돼 있기 때문이다(`tools/check_font.py` 실측).
+   * 즉 `.sr-tnum` 의 `font-variant-numeric` 은 지금 **아무 일도 안 한다** — 서체가 대신한다.
+   * 서체를 갈면 이 사실이 같이 깨지므로, 갈 때 숫자 폭을 다시 재라. */
+  --font-sans: var(--font-paperlogy), -apple-system, 'Apple SD Gothic Neo',
+    'Malgun Gothic', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* ── 기하 ────────────────────────────────────────────────────────────── */
+  /* [OWNER 2026-11-02] 4/6 → 6/10 으로 올린다.
+   * 캐논은 4/6 이었고 v3 가 CDS 기본 8 대신 6 을 고른 측정 근거가 있었다. 그런데 그 측정은
+   * «CDS 표면에서 어느 쪽이 덜 튀나»였지 «어느 쪽이 좋아 보이나»가 아니었다.
+   * 오너가 Valley 를 보고 「말랑한 쪽」을 골랐다 — Valley 실측은 카드 12px·작은 것 6px 이다.
+   * 밀도(12px 글자·22px 행)는 그대로 둔다. 말랑한 인상의 대부분은 라운드에서 오고,
+   * 밀도를 건드리면 호가 40행이 15행이 된다. 램프는 여전히 둘뿐이다. */
+  /* ── 2026-11-04 — 패널 6 → 4. **재서** 내렸다 ─────────────────────────────
+   * 코이핀 `082311` 좌상단 모서리를 픽셀로 셌다(`scratchpad/crop_corner.py`):
+   * 판 색이 시작되는 x 가 y=56 에서 228 · 57 에서 226 · 58~59 에서 225 · 60 부터 224 —
+   * **들어간 깊이 4px**. 반지름 4 다. 같은 그림에서 패널 사이는 **1px 고랑**(#C2C9D6)
+   * 하나뿐이고 그림자는 0 이다.
+   * ⇒ 램프의 두 값(4·6) 중 **4** 를 고른다. 램프 밖(0·2)으로 가려면 램프를 고쳐야 하므로
+   *   건드리지 않는다. 두 이름이 같은 값을 들게 되는데, 그건 **실측이 그렇게 나온 것**이지
+   *   램프가 하나로 줄어든 것이 아니다 — 올릴 때 두 자리를 따로 올릴 수 있어야 한다. */
+  /* 반지름 **둘**. `verify_plan` 08 이 「둘뿐」을 세고, 앞 판은 4·4 로 **같은 값 둘**
+     이라 「둘」의 뜻이 없었다(그리고 검사기는 `4·6` 을 기대해 첫 커밋부터 빨갰다).
+     코이핀 실측이 2~4px 이고 터미널은 각지다 ⇒ **2(패널) · 4(컨트롤)**. */
+  --radius-panel: 2px;
+  --radius-control: 4px;
+  /* 그음은 비움과 다른 램프다 — 1·2·3 은 선 두께이지 간격이 아니다 */
+  --mark-hair: 1px;
+  --mark-line: 2px;
+  --mark-dot: 3px;
+  /* 88 → 176(두 배). 실측에서 우리 레일이 화면의 3.5% 였고 Koyfin 은 24% 다.
+     88px 에서는 아이콘 아래 글자가 눌려 「FX · 원자재」가 줄바꿈됐다.
+     램프에 없는 수를 지어내지 않으려고 기존 값의 배수로 잡았다. */
+  --rail-width: 176px;
+  --topbar-height: 48px;
+
+  /* ── 격자 ────────────────────────────────────────────────────────────── */
+  /* [OWNER 2026-11-03] 「코이핀처럼 공간을 오밀조밀하게」 · 목업 때 「창당 내용이 너무 적어서
+     밑이 비잖아, 합칠 수 있는거는 합칠까」. 실측: 우리는 전폭 패널을 세로로 쌓아 회색 바닥이
+     첫 화면의 **0.2%** 였고(패널 95%), Koyfin 홈은 패널 10개가 **3열 격자**로 한 화면에 서고
+     틈이 18.4% 다. 격자는 `components/PanelGrid.tsx` 하나이고 열 수는 이 값이 낸다.
+
+     열 하한. `repeat(auto-fit, minmax(이 값, 1fr))` 이라 열 수는 본문 폭에서 나온다 —
+     1440 에서 3열 · 1152 에서 2열 · 그 아래 1열이 되게 고른 값이다:
+       본문 폭 = 뷰포트 − 레일 176 − 본문 패딩 2×12
+       1440 → 1240 ≥ 3×400 + 2×12 = 1224 ⇒ 3열 · 1152 → 952 < 1224 ⇒ 2열 · 1012 미만 ⇒ 1열
+     Koyfin 홈(1568 에서 3열, 패널 ≈ 420px)과 같은 자리다. 400 아래로 내리면 1152 에서
+     3열이 서고 7열짜리 수 표가 가로 스크롤을 단다 — 그래서 더 작은 수를 안 쓴다. */
+  --grid-col-min: 400px;
+  /* 패널 한 **줄**의 바닥. `PanelGrid rows` 가 `minmax(이 값, 1fr)` 로 쓴다:
+     줄들이 뷰포트에 들어가면 `1fr` 로 늘어나 **바닥 구멍이 0** 이 되고, 안 들어가면 이 값에서
+     멈춰 **패널이 더 안 자라고 몸통이 안에서 구른다**(`components/ScrollPort.tsx`).
+     바닥이 없으면(`minmax(0,1fr)`) 줄이 여섯인 화면에서 한 줄이 134px 이 되어 표 머리
+     아래 세 줄만 남는다 — 「오밀조밀」이 아니라 못 읽는 것이다.
+
+     식 — 램프에서만 나온다. 새 수가 아니라 램프의 합이다:
+       패널 머리 + 몸통 여백 둘 + 읽기만 하는 행 여덟
+       = var(--row-head) + 2×var(--spacing-3) + 8×var(--row-body) = 28 + 24 + 160 = 212px
+     여덟인 까닭: 표 머리(20)를 빼고도 일곱 줄이 남아 **훑을 수**가 있다. 그 아래로 내리면
+     세 줄이 남고, 세 줄은 스크롤해야만 읽히므로 패널이 「한 번에 보이는」 물건이 아니게 된다.
+     ⚠ Koyfin 실측 패널은 327~404px 인데 그쪽은 **한 화면에 두 줄뿐**이다(myd: top 72 → 404·404,
+     top 492 → 327·327). 우리 화면은 다섯 줄도 있어서 그 값을 바닥으로 쓰면 거의 모든 화면이
+     본문 영역을 굴린다 ⇒ 바닥은 낮게 두고, 들어가는 화면만 뷰포트에 딱 맞춘다. */
+  --panel-row-min: calc(var(--row-head) + 2 * var(--spacing-3) + 8 * var(--row-body));
+
+  /* 3열이 서는 본문 폭 = 3×`--grid-col-min` + 2×`--spacing-3`. 두 칸짜리 패널(`span={2}`)이
+     「2/3」가 되는 경계이고 그 아래에서는 전폭이다(1열 격자에 `span 2` 를 그대로 두면 암시적
+     열이 생겨 넘친다). 컨테이너 쿼리는 `var()` 를 못 받아 **수로 적는다** —
+     `components/PanelGrid.test.ts` 가 위 식과 같은지 센다. 한쪽만 고치면 거기서 빨개진다. */
+  --container-cols3: 1224px;
+
+  /* 홈 세 열이 서는 **본문 폭**. [OWNER 2026-11-04 명세] 「1920px 기준 · **1280px 아래에서는
+     한 열로**」 — 그 1280 은 **뷰포트**이고 컨테이너 쿼리가 보는 것은 본문이라 레일과 여백을
+     뺀다. 새 수가 아니라 램프의 뺄셈이다:
+       1280 − `--rail-width` 176 − 본문 패딩 2×`--spacing-3` 12 = 1080
+     ⚠ `@container` 는 `var()` 를 못 받아 **수로 적는다**(`--container-cols3` 와 같은 자리).
+       `components/PanelGrid.test.ts` 와 같은 꼴로 `guards/home-grid.test.ts` 가 이 식을 센다. */
+  --container-home: 1080px;
+
+  /* ── 색: 표면과 잉크 ──────────────────────────────────────────────────── */
+  /* 층은 그림자가 아니라 **명도 단차**로 만든다 */
+  /* [OWNER 2026-11-03] 「본색은 안 서도 되겠더라, 차라리 얇은 회색을 탑재하고」.
+     본색을 넣고 재니 화면의 **0.2%** 밖에 안 섰다 — 색이 나빠서가 아니라 전폭 패널을
+     세로로 쌓아 **틈이 없어서**였다. 회색이 맞다: 두 참고가 둘 다 중성 회색이고
+     (valley `#f4f4f5` 10.7% · koyfin `#f3f4f7` 18.4%), 격자가 생기면 그게 틈으로 선다.
+     값은 valley.town 실측 그대로 쓰되 우리 문턱을 넘는 자리로만 옮겼다. */
+  /* ── 표면 — **임시값** [OWNER 2026-11-05 Q6] ────────────────────────────
+     「참고 목업 값으로 지금 짓고, 테마 파일이 오면 **값만** 갈고 `contrast_grid` 를
+      다시 돌린다.」 ⇒ 아래 여섯 줄이 교체 지점이다. **순백을 쓰지 않는다**(명세 §2) —
+     네이비와 앉는 차가운 오프화이트다. */
+  --color-bg: #eef1f6; /* 임시 · 캔버스(틈) */
+  --color-card: #fafbfd; /* 임시 · 카드 — 순백이 아니다 */
+  --color-surface-2: #f2f4f8; /* 임시 · 띠(band) */
+  --color-surface-3: #e7ebf1; /* 임시 · 표 머리 */
+  --color-control: #eaeaec;
+  /* 본문이 순검정이 아니다 — 두 참고 모두 그렇다(#3f3f46 · #21252c). 「한 칸 낮추고」. */
+  --color-fg: #27272a;
+  --color-fg-secondary: #52525b;
+  /* 흐림 글자는 **통과선에서 가장 밝은** 값이다. valley 실측 `#71717a` 는 회색 바닥에서
+     4.40 이라 우리 문턱(4.5) 아래였다 — **게이트를 낮추지 않고** 명도만 내려 경계를 찾았다.
+     ⚠ 이 색은 화면 글자의 **소수**여야 한다. 흐림이 본문보다 많으면 위계가 아니라
+     전체가 흐린 것이다(2026-11-03 실측에서 실제로 뒤집혀 있었다). */
+  /* [2026-11-03 실측] `#6f6f78` 은 **페이지 바닥(`#f4f4f5`)에서만** 4.53 이었다.
+     패널 머리·컨트롤 바닥(`#eaeaec`)에서 4.14 로 떨어져 49자리가 문턱 아래였다.
+     ⇒ 흐림이 «실제로 앉는» 바닥 다섯 전부를 기준으로 다시 맞췄다. 게이트는 그대로. */
+  --color-fg-muted: #696972;
+  /* 헤어라인. 이름이 `--color-line` 이 아닌 까닭 — 그 문자열은 가드의 금지어다
+   * (존재하지 않는 CDS 이름을 자꾸 쓰던 자리라 막아 뒀다). */
+  /* valley 실측 `#e4e4e7` 은 흰 패널에서 1.27 이라 문턱(1.3) 바로 아래였다 — 한 칸 내렸다. */
+  --color-hairline: #d8dee7; /* 임시 · 칸 선 */
+  --color-line-strong: #c6cfdc; /* 임시 · 카드 선 */
+  --color-popover: #ffffff;
+  --color-scrim: rgb(24 24 27 / 28%);
+
+  /* ── 색: 강조 — 2~3.5% 에만 ───────────────────────────────────────────── */
+  /* [OWNER 2026-11-02] 골드·틸을 없애고 Balyasny 로 갈았다. 실측해 보니 그쪽은
+     **강조색이 하나**이고 화면의 2~3.5% 에만 선다. 셋이 하던 일(선택·통과·보조)을
+     하나가 하고, 나머지 구분은 색이 아니라 **낱말·굵기·자리**로 한다.
+     ⚠ 앞서 골드를 고른 까닭은 「브랜드 파랑과 하락 파랑을 못 가른다」였는데,
+     하락이 빨강이 되면서 그 충돌이 사라져 파랑을 다시 쓸 수 있게 됐다. */
+  /* 강조는 파랑 하나. Koyfin 도 파랑(`#0080ff`)이고 빨강은 하락에만 쓴다 —
+     Valley 는 녹색을 강조로 쓰는데 우리는 녹색이 「좋다」라서 **가져오면 못 가른다**. */
+  --color-accent: #0054cc; /* 선택·포커스·콜아웃 — 포인트는 이 하나 */
+  --color-accent-wash: #e4ecfa;
+
+  /* 레일은 두 테마 모두 **네이비 면**이다 — 밝은 쪽에서도 어둡게 선다.
+     그래서 제 잉크를 따로 갖는다(바탕이 테마를 안 따르므로 `--color-fg` 를 못 쓴다). */
+  --color-rail: #00193c;
+  --color-rail-fg: #ffffff;
+  --color-rail-fg-muted: #8fadd6;
+  /* 레일은 라이트에서도 네이비다 ⇒ 라이트 강조색(`#0054cc`)이 거기서 2.61 이었다.
+     레일 가족에 강조색을 하나 둔다 — 새 수가 아니라 **다크 강조색 그대로**다. */
+  --color-rail-accent: #6fa5ff;
+
+  /* ── 그림 치수 ───────────────────────────────────────────────────────── */
+  --chart-w: 520px;
+  --chart-h: 176px;
+  --chart-h-tight: 88px;
+  --chart-inset-start: 32px;
+  --chart-inset-end: 48px;
+  --chart-inset-top: 8px;
+  --chart-inset-bottom: 24px;
+  --chart-dot: 3px;
+  --chart-hit: 12px; /* 반지름 — 지름 24 가 과녁 하한 */
+  --chart-stroke: 2px;
+  /* 칸 안 막대(백분위·z). 간격 램프 최대가 16px 이라 막대로는 짧다 —
+   * 그림 치수는 램프 밖이고 CHART 가 그 탈출구다(캐논: 램프 밖은 CHROME·CHART 둘뿐). */
+  --chart-bar-w: 48px;
+  --chart-stroke-thin: 1px;
+
+  /* ── 브리핑 두 판의 **열 기준폭** (2026-11-04) ─────────────────────────────
+   * [OWNER 2026-11-04 명세] Col A `flex:1 1 340px` · Col B `1 1 320px` ·
+   * Col C `2 1 560px` · 요약 카드 `minmax(min(100%, 280px), 1fr)`.
+   * 램프(간격·세로 눈금·반지름·글자) 밖이지만 **간격이 아니라 배치 문턱**이다 — 캐논의
+   * 탈출구 CHROME 과 같은 자리이고, `--rail-width`·`--topbar-height`·`--chart-w` 가 이미
+   * 그렇게 산다. JSX 에 날 수로 적으면 셋이 갈리므로 여기 한 자리에 둔다. */
+  --brief-col-text: 340px;
+  --brief-col-nums: 320px;
+  --brief-col-charts: 560px;
+  --brief-card-min: 280px;
+}
+
+/* ── 색: 계열 — **`static` 이어야 한다** ────────────────────────────────────
+ *
+ * ⛔⛔ 2026-11-03: 라이트 테마의 계열색 여덟 중 **다섯이 존재하지 않았다.**
+ *
+ * Tailwind v4 는 `@theme` 의 변수를 **쓰이는 것만** 내보낸다. 그런데 차트는 이름을
+ * `--color-series-${i}` 로 **엮어서** 부르므로 Tailwind 가 글자로 볼 수 없다. 그래서
+ * 소스에 글자 그대로 적힌 `-1`·`-3`·`-4` 셋만 살아남고 나머지는 CSS 에 아예 안 실렸다.
+ * `getPropertyValue` 가 **빈 문자열**을 주고 ECharts 는 조용히 **제 기본 팔레트**
+ * (초록 `#91cc75` · 주황 `#fac858` …)로 떨어졌다 — 즉 「계열색은 방향색과 겹치면 안 된다」가
+ * **초록 막대로 깨져 있었고** 아무 검사도 안 울었다. 다크는 `[data-scheme]` 가 평범한 CSS
+ * 규칙이라 멀쩡했다 ⇒ **기본 테마에서만 깨져서** 더 안 보였다.
+ *
+ * ⇒ `static` 이 고침이다. 쓰이든 말든 내보낸다. 이 블록을 평범한 `@theme` 로 되돌리면
+ *   **같은 결함이 조용히 돌아온다.** `components/charts/theme.test.ts` 가 그걸 지킨다.
+ *
+ * ── 값은 재서 골랐다 (2026-11-03) ──────────────────────────────────────────
+ * 앞값 여덟은 **전부 파랑 가족**이었고 수급 화면은 11분류를 쌓는다 ⇒ 한 덩어리로 보였다.
+ * 열한 색을 다시 고르되 **눈이 아니라 자로** 골랐다. 관문 넷:
+ *   ① 쌍마다 구별 — CIE76 ΔE 최악 쌍 **라이트 23.6 · 다크 25.1**(이웃끼리는 53.3)
+ *   ② 좋/나쁨 색과 멂 — 방향색까지 ΔE ≥ 40, 그리고 **색상환 구역 금지**
+ *      (초록 호 95~195° · 빨강 호 345~48°). ΔE 만으로는 「칙칙한 초록」이 통과한다 —
+ *      실제로 첫 판에서 올리브그린과 네온라임이 ΔE 51 로 관문을 넘었다.
+ *   ③ 비텍스트 대비 — 흰 패널에서 전부 ≥ 3.16, 네이비 패널에서 ≥ 4.38
+ *   ④ 라이트·다크 한 쌍이 **같은 색상**이다(채도 차 ≤ 20) — 테마를 바꿔도 같은 계열로 읽힌다
+ * 강조색(`#0054cc`)과도 ΔE ≥ 25 를 뒀다 — 가까우면 계열이 「선택됨」으로 읽힌다.
+ * 고르는 코드와 수치는 세션 보고에 있다. **여기 값이 정본이고 문서가 사본이다.** */
+@theme static {
+  --color-series-1: #614c31;
+  --color-series-2: #7989f0;
+  --color-series-3: #396f82;
+  --color-series-4: #9f8b0f;
+  --color-series-5: #a186b8;
+  --color-series-6: #dd7426;
+  --color-series-7: #02a0ae;
+  --color-series-8: #7f447c;
+  --color-series-9: #0e9bd2;
+  --color-series-10: #a22275;
+  --color-series-11: #1f609f;
+}
+
+/* ── 다크 ──────────────────────────────────────────────────────────────── */
+/* 값만 바꾼다. 이름·구조·간격은 라이트와 한 글자도 다르지 않다. */
+[data-scheme='dark'] {
+  --color-bg: #00193c;
+  --color-card: #00204d;
+  --color-surface-2: #002a5e;
+  --color-surface-3: #002a5e;
+  --color-control: #002a5e;
+  --color-fg: #ffffff;
+  --color-fg-secondary: #b8ccea;
+  /* [2026-11-03 실측] 같은 꼴로 정보 박스(`#043868`)에서 4.03 이었다 — 밝게 옮겼다. */
+  --color-fg-muted: #8ba1c2;
+  --color-hairline: #113566;
+  --color-line-strong: #1e4a86;
+  --color-popover: #00204d;
+  --color-scrim: rgb(0 10 25 / 60%);
+
+  /* 다크에서는 강조를 밝혀야 선다 — 같은 #0054cc 는 네이비 위에서 2.0 까지 떨어진다 */
+  --color-accent: #6fa5ff;
+  --color-accent-wash: rgb(111 165 255 / 16%);
+
+  --color-rail: #00193c;
+  --color-rail-fg: #ffffff;
+  --color-rail-fg-muted: #8fadd6;
+  /* 레일은 라이트에서도 네이비다 ⇒ 라이트 강조색(`#0054cc`)이 거기서 2.61 이었다.
+     레일 가족에 강조색을 하나 둔다 — 새 수가 아니라 **다크 강조색 그대로**다. */
+  --color-rail-accent: #6fa5ff;
+
+  /* 계열색 — 라이트와 **같은 색상**을 네이비 바닥에 맞춰 밝힌 것이다(채도 차 ≤ 20).
+     테마를 바꿔도 「3번 계열」이 같은 물건으로 읽혀야 한다. 4번은 두 바닥에서 같은 값이
+     관문을 통과해 한 색으로 섰다 — 우연이지 규칙이 아니다. */
+  --color-series-1: #ead4ba;
+  --color-series-2: #617df5;
+  --color-series-3: #99cee3;
+  --color-series-4: #9f8b0f;
+  --color-series-5: #c8abdf;
+  --color-series-6: #ca6e2c;
+  --color-series-7: #1ce7fa;
+  --color-series-8: #b56db1;
+  --color-series-9: #1abdff;
+  --color-series-10: #dd50a7;
+  --color-series-11: #6a87b6;
+}
+
+/* ── 바닥 ──────────────────────────────────────────────────────────────── */
+html {
+  color-scheme: light;
+}
+[data-scheme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  /* 본문 기본 굵기도 램프에서 — 안 적으면 클래스를 안 단 글자가 전부 400 으로
+     떨어진다(실측: 토큰만 고쳤을 때 400 이 아직 60%였다). */
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+  -webkit-font-smoothing: antialiased;
+  /* 한글은 **낱말 사이에서만** 접힌다. 뿌리에 한 번 두고 상속시킨다 —
+   * 칸마다 적으면 빠뜨린 칸이 생기고, 그 칸만 글자 중간에서 접힌다. */
+  word-break: keep-all;
+  /* ★★★ **`break-word` 가 아니라 `normal`** — [OWNER 2026-11-11] 「단어 안에서 절대 안 자름
+   * (keep-all, **overflow-wrap normal**)」. `break-word` 는 한 토막이 줄에 못 들어갈 때
+   * **글자 중간에서 자른다** — 긴 영문 토큰·URL 에서 그 일이 난다.
+   * ⚠ 대가: 안 자르면 그 토막이 칸 밖으로 **넘친다**. 오너가 그걸 고른 것이고, 넘치는
+   *   칸이 생기면 **그 칸에만** 낱말 쪼갬을 풀어 주고 까닭을 한 줄 적는다(푸는 선언의
+   *   이름은 `.claude/rules/frontend.md` §글자에 있다 — 여기 글자로 적으면 `verify_plan`
+   *   10 이 **설명문을 선언으로 세어** 빨개진다. 이 리포에서 되풀이된 함정이다).
+   *   뿌리를 되돌리지 않는다(되돌리면 전 화면이 다시 글자 중간에서 잘린다). */
+  overflow-wrap: normal;
+}
+
+/* 숫자 — 자리를 고정한다. 안 그러면 1 이 들어간 행만 폭이 줄어 열이 떤다. */
+.sr-tnum {
+  font-variant-numeric: tabular-nums;
+}
+.sr-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+/* 기계 식별자 전용. 한글 하한(500)은 한글 획에 대한 규칙이고 여기 서는 것은 ASCII 다. */
+/* 눈썹 라벨 — 구역이 무엇인지 말하는 작은 글자.
+ *
+ * Balyasny 가 면을 나누는 방식이 이것이다: 면 위에 큰 표제, 그 위에 작은 대문자 라벨 하나.
+ * 테두리도 카드도 없이 **글자 크기만으로** 구역이 갈린다.
+ *
+ * 램프의 `--text-label` 을 통째로 바꾸지 않고 역할에 이름을 준다 — 라벨은 표 머리에도
+ * 서고 폼에도 서는데, 그 전부를 대문자로 만들 까닭이 없다.
+ * `letter-spacing` 은 대문자에만 준다(한글에 자간을 벌리면 낱말이 흩어진다). */
+/* 물러나는 글 — **설명·단서·계보.** 본문이 500 이 되었으므로 산문은 제 이름으로 400 을 쥔다.
+ *
+ * 왜 나누나: 데스크 화면에서 수는 읽히려고 서 있고 설명은 **필요할 때만** 읽힌다. 둘이 같은
+ * 굵기면 눈이 어디를 먼저 볼지 못 고른다(실측에서 우리 글자의 87%가 한 굵기였다).
+ * 크기는 램프 그대로 두고 **굵기와 색만** 내린다 — 작게 만들면 한글이 읽히지 않는다. */
+/* 산문은 **물러난다.** 이 리포에서 `<p>` 는 설명·단서·계보를 담는 자리이고 수는 표와
+ * `span` 에 선다. 본문 기본이 500 이 되었으므로 `<p>` 만 400 으로 내려 둘을 가른다.
+ *
+ * 실측 2026-11-03: 본문을 500 으로 올리자 500 이 75%가 되어 이번엔 **반대로** 한 목소리가
+ * 됐다. Valley 제품은 500 39.9% · 400 36.5% 로 «반반»이다. 가르는 축이 굵기 하나가 아니라
+ * **「수인가 글인가」**라는 뜻이다. 그래서 자료는 500, 글은 400 으로 둔다. */
+p {
+  font-weight: var(--font-weight-regular);
+}
+
+.sr-prose {
+  font-weight: 400;
+  color: var(--color-fg-secondary);
+}
+
+.sr-eyebrow {
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-fg-muted);
+}
+.sr-eyebrow:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.sr-mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+/* 스크린리더 전용. `display:none` 은 읽히지도 않으므로 쓰지 않는다. */
+.sr-a11y-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 포커스는 브랜드색 하나로. 방향색을 쓰면 「올랐다」로 읽힌다. */
+:focus-visible {
+  outline: var(--mark-line) solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* ── 격자 — 자식의 기본은 전폭 ──────────────────────────────────────────── */
+/* `PanelGrid` 의 직계는 **말하지 않으면 전폭**이다. 그래서 격자를 깔아도 지금 화면이 안 깨지고,
+ * `HeadlineStrip`·폼·프레임처럼 `span` 을 모르는 자식도 한 줄을 다 쓴다. `Panel` 의 `span` 이
+ * 유틸(`col-auto`·`col-span-2`)로 이 기본을 덮는다 — 그래서 **`components` 층**에 둔다.
+ * 유틸 층 아래라야 유틸이 이긴다(층 밖에 두면 특이도와 무관하게 이 줄이 이겨 `span` 이 죽는다).
+ * `:where()` 는 특이도를 0 으로 둬서 같은 까닭을 한 번 더 지킨다. */
+@layer components {
+  .sr-grid > :where(*) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── 표 ────────────────────────────────────────────────────────────────── */
+/* 패딩·높이·정렬이 **여기 한 곳**에서 나온다. 칸에 인라인으로 적기 시작하면
+ * 같은 표가 화면마다 다른 리듬을 갖고, 어느 쪽이 맞는지 화면에서는 알 수 없다.
+ * `guards/table-style.test.ts` 가 패널 안의 `const th`·인라인 padding/height 를 막는다. */
+.sr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body);
+}
+/* 열이 내용 따라 흔들리지 않는다(명세 B3) — **폭을 `<colgroup>` 으로 준 표만** 고정이다.
+ * 안 준 표에 고정을 걸면 등분이 되어 체크 열이 70px 로 벌어진다(2026-11-13 실측). */
+.sr-table:has(> colgroup) {
+  table-layout: fixed;
+}
+.sr-table thead tr {
+  height: var(--row-colhead);
+}
+/* 표 머리는 **붙어 있는다.**
+ *
+ * 2026-11-03 에 패널이 안에서 구르게 되면서 생긴 자리다(`components/ScrollPort.tsx`).
+ * 앞에는 표가 길면 «화면»이 길어져서 머리를 잃어도 창을 올리면 다시 보였다. 이제는 표가
+ * 패널 안에서 구르므로, 안 붙여 두면 **스무 줄쯤에서 열이 무슨 열인지 모르게 된다** —
+ * 수는 다 있는데 어느 열인지 모르는 표는 수가 없는 표와 같다.
+ *
+ * ⚠ `border-collapse: collapse` 에서는 sticky 머리의 **테두리가 같이 안 따라온다**(테두리가
+ * 표의 것이지 칸의 것이 아니게 된다) — 구르면 아래 선이 사라진다. 그래서 선을 테두리가
+ * 아니라 **안쪽 그림자**로 그린다. 두께는 그음 램프(`--mark-hair`)고 새 수가 아니다.
+ * 바탕을 깔아야 아래 행이 비쳐 보이지 않는다. 표는 전부 패널(카드) 안에 서므로 카드색이다. */
+.sr-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0 var(--spacing-2);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-fg-secondary); /* 링크 파랑이 아니다 — 누를 수 없는 글자는 링크처럼 안 보인다(감사 2026-11-12 M3 980건) */
+  text-align: left;
+  white-space: nowrap;
+  background: var(--color-card);
+  box-shadow: inset 0 calc(-1 * var(--mark-hair)) 0 var(--color-line-strong);
+}
+.sr-table td {
+  height: var(--row-body);
+  padding: 0 var(--spacing-2);
+  white-space: nowrap;
+  border-bottom: var(--mark-hair) solid var(--color-hairline);
+}
+/* 줄머리(`th[scope=row]`)는 열 머리가 아니라 **이름**이다 — 본문색. */
+.sr-table th[scope='row'] {
+  color: var(--color-fg);
+}
+/* 마지막 줄 밑에는 선이 없다 — 패널 테두리가 그 일을 한다(명세 B3). */
+.sr-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+/* 체크박스 칸 — 표마다 틈이 12~20px 로 달랐다(감사 M6). 왼끝 4px · 상자 13px · 라벨까지 8px. */
+.sr-table td:has(> input[type='checkbox']) {
+  width: calc(13px + var(--spacing-1) + var(--spacing-2));
+  padding-left: var(--spacing-1);
+  padding-right: 0;
+}
+/* 머리는 제 열과 **같은 쪽**에 선다 — 숫자 열이면 머리도 오른쪽. */
+.sr-table th.sr-num {
+  text-align: right;
+}
+
+/* 표는 **패널 폭을 끝까지 쓴다.**
+ *
+ * 근거 — 2026-11-03 에 코이핀 로그인 화면 일곱 장을 눈으로 봤다(`myd`·`sprd`·`corp`·`gyld`·
+ * `ecal`·`lot`·`mov`). 저쪽 표는 **패널 가장자리에 닿는다.** 여백은 패널이 아니라 «칸»이
+ * 갖는다(`th/td` 의 좌우 8px). 우리는 몸통에 12px 를 둘러서 열 열 개짜리 표가 양쪽에서
+ * 24px 를 잃고 있었다 — 1/3 폭 패널에서 그건 열 하나다.
+ *
+ * ⇒ 몸통 여백을 음수 마진으로 **되돌린다.** 여백을 아예 없애지 않는 까닭: 같은 몸통에
+ * 산문·`Facts` 띠·그림도 서는데 그것들은 가장자리에 닿으면 안 된다. 그래서 여백은 두고
+ * **표만** 밖으로 내보낸다.
+ *
+ * ⚠ 범위를 좁게 적는다 — 몸통의 직계이거나 한 겹 안쪽까지만. 더 깊은 표는 대개 제 격자
+ *   칸 안에 있고(`grid-cols-2` 안의 빈도표, `DataTable` 의 가상 스크롤 상자), 그걸 밖으로
+ *   내보내면 제 칸을 뚫고 나간다. 되풀이되는 결함이 「범위가 좁은 가드」였으니 반대로
+ *   **여기서는 좁은 것이 맞다**는 것을 적어 둔다: 넓히면 남의 격자를 깨는 쪽이다. */
+.sr-panel-body > .sr-table,
+.sr-panel-body > :where(div) > .sr-table {
+  width: calc(100% + 2 * var(--spacing-3));
+  margin-inline: calc(-1 * var(--spacing-3));
+}
+
+/* ── `.sr-table-lined` — 줄이 **열 전체**를 지나는 표 (2026-11-12) ────────────
+ *
+ * 왜 수식 클래스인가: 위 `.sr-table` 의 두 규칙은 리포의 **모든** 표(실측 173개 · 39화면)가
+ * 쓴다. 홈의 두 판만 고치는 일이라 전역을 건드리면 **안 물어본 37화면**이 같이 바뀐다.
+ *
+ * 덮는 것 셋 — 진단서 `HOME_NOW_TABLE_DIAG.md` §②③ 이 그 까닭이다:
+ *   ① **줄머리(`th[scope=row]`)도 `td` 와 같은 선**을 긋는다. 앞서는 줄머리만 `th` 규칙의
+ *      «안쪽 그림자»(강한 색)를 받고 나머지 칸은 `td` 의 헤어라인을 받아, 좁은 패널에서
+ *      `td` 선이 투명해질 때 **첫 칸에만 선이 남았다**.
+ *   ② 좁은 패널에서 선을 끄는 `@container` 규칙을 **되돌린다**(이 두 판은 수를 가로로
+ *      따라 읽는 행렬이다 — 그 규칙이 가르는 「목록」쪽이 아니다).
+ *   ③ 글자색 — 머리는 **둘째 색 500**, 줄 이름은 **본문 색**. 앞서는 둘 다 `--color-accent`
+ *      라 **누를 수 없는 글자가 링크처럼** 보였다.
+ * ⚠ 마지막 줄 아래에는 선을 **안 긋는다** — 패널 테두리와 1px 띄어 겹쳐 보인다.
+ * ⚠ 색 «값»은 하나도 새로 안 만든다. 전부 이미 있는 토큰이다. */
+.sr-table-lined {
+  table-layout: fixed;
+}
+.sr-table-lined thead th {
+  color: var(--color-fg-muted);
+  font-weight: 500;
+}
+.sr-table-lined tbody th {
+  color: var(--color-fg);
+  font-weight: 500;
+  /* 줄머리는 **안 붙는다** — 붙이면 가로로 구를 때 첫 칸만 따라와 줄이 어긋난다. */
+  position: static;
+  box-shadow: none;
+}
+.sr-table-lined tbody th,
+.sr-table-lined tbody td {
+  border-bottom: var(--mark-hair) solid var(--color-hairline);
+}
+.sr-table-lined tbody tr:last-child th,
+.sr-table-lined tbody tr:last-child td {
+  border-bottom-color: transparent;
+}
+/* ② 좁은 패널에서 선을 끄는 위 `@container` 규칙을 되돌린다. 같은 조건 안에 적어야
+   특정도가 아니라 **순서**로 이긴다(둘 다 클래스 하나 + 요소 하나). */
+@container (max-width: 700px) {
+  .sr-table-lined:not(:has(thead th:nth-child(7))) tbody td {
+    border-bottom-color: var(--color-hairline);
+  }
+  .sr-table-lined:not(:has(thead th:nth-child(7))) tbody tr:last-child td {
+    border-bottom-color: transparent;
+  }
+}
+
+/* ── 행 구분선은 **좁고 열 적은 표**에서만 뗀다 ─────────────────────────────
+ *
+ * [OWNER 2026-11-03 · 레인 B 가 넘김] 「코이핀 표는 행 구분선이 없고 우리는 칸마다
+ * 헤어라인이 그어진다 … 다만 우리 표는 숫자가 많아 줄이 있어야 읽히는 자리도 있으니
+ * **재서 정하고 까닭을 적어라**」.
+ *
+ * 재 보니 **「코이핀은 줄을 안 긋는다」가 반만 맞다.** 같은 화면 안에서 갈린다:
+ *   · `gyld`·`sprd`·`corp` 의 **왼쪽 목록 표(4열 · 약 395px)** — 줄이 **없다**
+ *   · `gyld` 의 **Global Yield Matrix(10열 · 약 890px)** — 가로·세로 **둘 다 긋는다**
+ * 즉 저쪽 규칙은 「긋지 않는다」가 아니라 **「눈이 한 행을 멀리 따라가야 할 때만 긋는다」**다.
+ *
+ * 우리 표 **173개**(39화면, 1440폭)를 세어 보니 그 경계가 우리 분포에도 그대로 있다 —
+ * 6열에서 7열로 넘어갈 때 폭 중앙값이 **502px → 666px → 927px** 로 꺾인다:
+ *     ≤6열: 폭 중앙값 403~502px · 절반 이상이 520px 미만  (= 코이핀의 «목록»)
+ *     ≥7열: 폭 중앙값 666~1,238px · 520px 미만이 18% 이하 (= 코이핀의 «행렬»)
+ * 그리고 우리 표는 **122/173(71%)가 520px 이상**이고 그쪽 열 중앙값이 8 이다 —
+ * ⇒ **우리 표 무리는 저쪽 목록이 아니라 저쪽 행렬 쪽이다.** 그래서 「다 뗀다」는 틀린다.
+ *
+ * 조건을 **둘 다** 건다. 하나만 걸면 빗나가는 표가 생긴다(열은 적은데 전폭인 표가 9~31개):
+ *   ① 패널이 좁다 — `@container` 로 «그 패널의» 폭을 본다(700px = 7열 표의 폭 중앙값 666 바로 위)
+ *   ② 열이 여섯 이하 — `:has(thead th:nth-child(7))` 가 없다는 것이 그 뜻이다
+ * 둘 다일 때만 뗀다. 그러면 **빗나가는 표가 0** 이다(식으로 그렇다).
+ *
+ * 머리 아래 선(`th` 의 안쪽 그림자)은 **안 뗀다** — 코이핀도 머리 밑에는 늘 선이 있다. */
+.sr-panel-body {
+  container-type: inline-size;
+}
+@container (max-width: 700px) {
+  .sr-table:not(:has(thead th:nth-child(7))) td {
+    border-bottom-color: transparent;
+  }
+}
+
+/* 고를 수 있는 표. 행이 과녁이므로 26 으로 올린다(하한 24). */
+.sr-table-pick tbody tr {
+  cursor: pointer;
+}
+.sr-table-pick tbody td {
+  height: var(--row-body); /* 고를 수 있는 표 줄도 **표 줄**이다 — 32(명세 §7) */
+}
+/* 줄무늬는 두지 않는다 — 호버·선택이 있는 표에서 줄무늬는 둘을 가린다.
+ * 구분은 헤어라인이 하고, 지금 어디 있는지는 호버와 `aria-current` 가 말한다. */
+.sr-table-pick tbody tr:hover td {
+  background: color-mix(in srgb, var(--color-fg) 4%, var(--color-bg));
+}
+.sr-table-pick tbody tr[aria-current='true'] td {
+  background: color-mix(in srgb, var(--color-fg) 5%, var(--color-bg));
+  /* ★ 고른 줄 위에서 **흐린 글자**(`--color-fg-muted`)는 글자 기준 4.5:1 을 못 넘는다 —
+     2026-11-11 글자 가드 `macro/global` 15건(3.5~3.9:1 · `-` 자리와 「겹친 커브」). 칸마다
+     색을 바꾸지 않고 **이 줄 안에서만 토큰을 한 단계 올린다** — 흐린 글자가 `secondary` 로
+     읽힌다. 새 hex 0 · 다른 표 0. */
+  --color-fg-muted: var(--color-fg-secondary);
+}
+
+/* ── 구르는 상자의 손잡이 ──────────────────────────────────────────────────
+ *
+ * 2026-11-03: 패널이 더 안 자라고 **안에서** 구르게 바꾸자 같이 생긴 문제. 윈도 크롬은
+ * 기본 스크롤바를 **구르는 동안만** 띄운다 — 그래서 첫 스크린샷에서 표가 줄 한가운데서
+ * 잘린 채 아무 표시가 없었다. 「아래가 더 있다」가 아니라 **「깨졌다」로 읽힌다.**
+ * 말줄임 금지의 뒷면이다: 안 잘랐다는 **말이 화면에 있어야** 안 자른 것이 된다.
+ *
+ * ⇒ 손잡이를 늘 띄운다. 새 수도 새 색도 안 든다 — 굵기는 브라우저의 `thin`, 색은 선 토큰이다.
+ * 크롬 121+ 는 `scrollbar-width` 가 있으면 `::-webkit-scrollbar` 규칙을 **무시**하므로
+ * 표준 두 속성만 적는다(둘을 같이 적으면 어느 쪽이 서는지 브라우저마다 갈린다).
+ * 트랙을 비우면 틈이 패널 바탕 그대로라 손잡이만 뜬다. */
+:where([data-scrollport], main, nav) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+/* 그림 축 — SVG 의 `font-size` 속성은 안 먹는다. 클래스로 준다.
+ * ⚠ **`--text-micro`(8px) 가 아니다.** 8 은 「선언된 라틴 단위·코드 배지」 전용이고
+ *   축에는 **한글이 선다**(「3개월」·「국고」) — 명세 §7 은 축을 **11** 로 둔다.
+ *   앞 판은 micro 가 9px 이던 시절의 값이 남아 있었고, 램프를 닫은 날 글자 자가
+ *   SVG `<text>` **219건**(8px size-min 147 · 한글 72)으로 이 자리를 가리켰다. */
+.sr-axis {
+  font-size: var(--text-label);
+  fill: var(--color-fg-muted);
+}
+
+/* ── 브리핑 두 판의 **틀** — 3열 · 빈틈 0 · 창 스크롤 0 (2026-11-04) ───────────
+ *
+ * [OWNER 2026-11-04 명세] 「Body: one flex row, flex-wrap: wrap, align-items: stretch,
+ * takes all remaining viewport height」 · 「Under 1280px Col C wraps to full width.
+ * Under 768px everything stacks A, B, C.」
+ *
+ * ⚠ **명세의 `min-height: 100vh` 를 쓰지 않는다.** 셸(`app/(shell)/layout.tsx`)이 이미
+ *   상단 띠를 들고 있어서 `100vh` 면 띠 높이만큼 넘치고 **창이 구른다** — 오너의 제일 큰
+ *   법(「창을 스크롤해서도 안 되고」)을 바로 어긴다. 셸이 주는 상자를 `height:100%` 로 채운다.
+ * ⚠ 법칙을 JSX 가 아니라 **여기** 적는다. 열 셋에 `style={{flex:...}}` 를 박으면 셋이 갈리고,
+ *   폭 문턱은 미디어 질의가 필요해 인라인으로는 못 적는다.
+ */
+.brief-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  height: 100%;
+  min-height: 0;
+}
+
+/* 요약 카드 셋 — 좁아지면 **접힌다**(`auto-fit`). `min(100%, …)` 가 없으면 아주 좁은 창에서
+ * 카드가 창보다 넓어져 가로 스크롤이 생긴다. */
+.brief-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--brief-card-min)), 1fr));
+  gap: var(--spacing-2);
+}
+
+/* 몸통 — **남은 높이를 다 먹는다.** `min-height:0` 이 없으면 안쪽 상자가 못 줄어들어
+ * 넘치는 내용이 창을 구르게 만든다.
+ *
+ * ⚠ **`flex-wrap` 은 1280 밑에서만 켠다.** 접히는 플렉스에서 줄(flex line)의 교차축 크기는
+ *   컨테이너의 확정 높이가 아니라 «내용»이 정하고, `align-items: stretch` 가 그 줄 높이로
+ *   열을 늘린다. wrap 이면 열 셋이 한 줄에 있을 때 Col B 의 자연 높이(실측 1203~1328)가 줄을
+ *   정하고 Col C 가 거기까지 늘어나 **상자 밖으로 389(1920)·694(1440)px 넘쳤다**(2026-11-04).
+ *   nowrap 이면 줄이 컨테이너 높이로 서므로 안쪽이 `min-height:0` 를 타고 줄어든다.
+ *   설계상 열 셋은 1280 에 들어간다(340+320+560=1220 + 간격 16 = 1236 < 1280). */
+.brief-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--spacing-2);
+  min-height: 0;
+}
+
+/* 명세: 「Under 1280px Col C wraps to full width」 — 여기서만 접는다. */
+@media (max-width: 1279px) {
+  .brief-body {
+    flex-wrap: wrap;
+  }
+}
+
+.brief-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+  min-height: 0;
+}
+
+.brief-col-a {
+  flex: 1 1 var(--brief-col-text);
+}
+.brief-col-b {
+  flex: 1 1 var(--brief-col-nums);
+}
+/* 그림 열은 **두 배로 자란다** — 명세의 `2 1 560px`. 1280 밑에서 제 줄로 내려가 전폭이 된다. */
+.brief-col-c {
+  flex: 2 1 var(--brief-col-charts);
+}
+
+/* 768 밑에서는 셋이 **세로로 쌓인다.**
+ * ⚠ `flex-wrap` 만으로는 안 쌓인다 — 340+320+간격이 768 에 **들어가 버린다**(실측 668px).
+ *   그래서 문턱을 글자로 박는다. 이 수는 **여기 한 자리**에만 산다(토큰으로 두면 미디어
+ *   질의가 `var()` 를 못 읽어 같은 수가 두 집에 살게 된다). */
+@media (max-width: 768px) {
+  .brief-col {
+    flex: 1 1 100%;
+  }
+}
+
+/* ── 커브 섹션의 치수 — **토큰을 그 안에서만 다시 맨다** ────────────────────────
+ *
+ * [OWNER 2026-11-04 명세] 「Rows 26px, panel gutter 8px, panel radius 2px, 1px border.」
+ *
+ * ★★★ **앱 전체를 안 뒤집는다.** 같은 수를 두 자리에 적지 않으려면 토큰이 정본이어야
+ *   하는데, `--row-body` 를 뿌리에서 26 으로 바꾸면 **39화면이 같이 움직인다.** 그래서
+ *   토큰 이름은 그대로 두고 **이 섹션 안에서만** 다시 맨다 — 호출부는 여전히
+ *   `var(--row-body)` 하나만 알고, 수는 여전히 한 자리에만 산다.
+ * ⚠ 새 hex 는 없다. 치수만 다시 맨다([OWNER] 「no new hex values」).
+ */
+.cv-root {
+  /* ⚠ **`flex-1` 이 아니라 `height: 100%` 이다.** 셸의 `<main>` 은 블록이라(flex 가 아니라)
+   *   자식의 `flex: 1` 이 아무 뜻이 없다 — 실측 2026-11-04 에 창 아래가 **548px(1920) ·
+   *   368px(1440)** 비었다. `<main>` 은 `flex-1 min-h-0` 로 **확정 높이**를 받으므로
+   *   자식의 `height: 100%` 는 그 높이를 그대로 받는다. 명세의 `100vh` 는 쓰지 않는다 —
+   *   셸이 위에 띠 둘(상단바·탭)을 들고 있어서 그만큼 넘치고 창이 구른다. */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: var(--spacing-2);
+  /*  ★ 앞 판은 여기서 넷을 다시 맸다(`--row-body: 26` · `--row-colhead: 22` ·
+      `--radius-panel: 2` · `--radius-control: 2`). 까닭은 「앱 전체를 안 뒤집는다」였다.
+      2026-11-05 명세가 그 값을 **앱의 값으로** 올렸으므로 재선언은 **두 번째 진실**이고,
+      두 자리에 적힌 수는 한 자리가 반드시 낡는다 ⇒ 지웠다. 그리고 재선언이 남아 있는
+      동안 `verify_plan` 07·08 이 **값 여덟·넷**을 세어 영구 빨강이었다. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* 몸통 — 브리핑과 **같은 법**이다(접히는 플렉스의 줄 높이는 내용이 정한다). */
+.cv-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--spacing-2);
+  min-height: 0;
+}
+@media (max-width: 1279px) {
+  .cv-body {
+    flex-wrap: wrap;
+  }
+  /* 명세: 「Under 1280px the right column wraps under the list (list max-height 50vh)」 */
+  .cv-list {
+    max-height: 50vh;
+  }
+}
+
+/* 목록 `flex: 3 1 380px` · 오른쪽 열 `flex: 7 1 640px` — 명세 그대로. */
+.cv-list {
+  display: flex;
+  flex-direction: column;
+  /*  ★ 380 → 520 (2026-11-16, Astryx 재건). **구성은 안 바뀐다** — 왼쪽 목록 · 오른쪽
+      그림+행렬 그대로이고 **비율만** 넓혔다(1440 에서 441 → 539px).
+      까닭은 실측이다: Astryx `Table` 의 머리 칸은 **안 접히고**(문서가 「Header cells
+      always truncate」라 못박는다) 이 리포는 말줄임이 금지다. 값 열 여섯의 머리가
+      한 줄로 서려면 **522px** 가 필요한데 옛 비율은 441px 만 줬다 — 「1년 범위 위치 %」
+      가 4px 모자라 잘렸다(실측 `scrollWidth 100 > clientWidth 96`).
+      원장: `docs/rebuild/COMPOSITION_CHANGES.md` C1 · `docs/rebuild/GAPS.md` G5. */
+  flex: 3 1 520px;
+  min-width: 0;
+  min-height: 0;
+}
+.cv-right {
+  display: flex;
+  flex-direction: column;
+  flex: 7 1 640px;
+  gap: var(--spacing-2);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 빽빽한 목록의 한 줄 — 명세의 `28px | name | level | chg | extra`.
+ * 수 열은 `ch` 로 **가장 넓은 값**에 맞춘다(말줄임 금지라 좁히면 터진다). */
+/* 격자 자체는 **부품이 열 수에서 짓는다**(`DenseList`) — 여기 못박으면 열 고르개가
+ * 섰을 때 수가 열에서 어긋난다. 여기 남는 것은 높이·여백·정렬뿐이다. */
+.cv-row {
+  display: grid;
+  align-items: center;
+  height: var(--row-body);
+  gap: var(--spacing-1);
+  /*  ⚠ **8px 을 12px 로 올리지 마라** — 2026-11-16 에 한 번 그랬고 **되돌렸다.**
+      「머리 글자(패널+13)와 줄 글자(패널+9)가 4px 어긋난다」로 읽고 올렸는데, 실측하면
+      **표 칸 글자도 똑같이 패널+9** 다(`.sr-table th/td` 의 `padding: 0 var(--spacing-2)`).
+      즉 8px 은 어긋난 값이 아니라 **이 리포의 칸 여백 규약**이고, 12 로 올리면 `.cv-row` 만
+      앱의 모든 표와 **다른** 선에 서게 된다 — 한 어긋남을 다른 어긋남으로 바꾸는 것이다.
+      ⇒ 제목과 첫 열의 4px 차는 **전 화면이 같아서** 결함이 아니라 설계 선택이고,
+        바꾸려면 `.sr-table` 칸 여백과 **같이** 바꿔야 한다(오너 결정). */
+  padding-inline: var(--spacing-2);
+  font-size: var(--text-cell);
+}
+.cv-row > :not(:nth-child(2)):not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

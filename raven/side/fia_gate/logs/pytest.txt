@@ -1,0 +1,14 @@
+.............................................                            [100%]
+============================== warnings summary ===============================
+..\..\..\..\..\..\..\Miniconda3\Lib\site-packages\exchange_calendars\exchange_calendar.py:65
+  C:\Users\<user>\Miniconda3\Lib\site-packages\exchange_calendars\exchange_calendar.py:65: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+    ONE_HOUR = pd.Timedelta("1h")
+
+tests/test_dv01_neutral.py::test_there_are_structures_in_every_lane
+tests/test_dv01_neutral.py::test_there_are_structures_in_every_lane
+tests/test_dv01_neutral.py::test_there_are_structures_in_every_lane
+  C:\Users\<user>\Miniconda3\Lib\site-packages\exchange_calendars\utils\pandas_utils.py:60: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+    delta = pd.Timedelta(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+45 passed, 4 warnings in 13.94s

@@ -1,0 +1,44 @@
+{
+  "name": "argus-landing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Raven - private front door: landing, login gate, Engine Console shell. Local only.",
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/compute-scale.mjs",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "scale": "node scripts/compute-scale.mjs",
+    "contrast": "node scripts/check-contrast.mjs",
+    "create-user": "node scripts/create-user.mjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.16",
+    "@astryxdesign/theme-neutral": "0.7.16",
+    "@stylexjs/stylex": "0.19.1",
+    "bcryptjs": "3.0.3",
+    "next": "15.5.29",
+    "next-auth": "5.0.0-beta.32",
+    "react": "19.1.2",
+    "react-dom": "19.1.2"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.16",
+    "@eslint/eslintrc": "3.3.7",
+    "@playwright/test": "1.64.1",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "24.19.2",
+    "@types/react": "19.1.17",
+    "@types/react-dom": "19.1.11",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.29",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

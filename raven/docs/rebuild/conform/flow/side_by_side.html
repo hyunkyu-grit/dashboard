@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>conform(flow) — 승인 목업 ↔ 지은 것 (1920×911)</title>
+<!--
+  병치 — **머지 규칙** [OWNER 2026-11-24 15:15] 「1920×911 스샷을 참조(목업 아트보드)와
+  나란히 두지 않으면 머지하지 않는다」.
+
+  왼쪽 = 승인 목업(`_overnight/mockups/raven_mockups/*.dc.html`, iframe 으로 **원본을 그대로**).
+  오른쪽 = 이 가지가 지은 화면의 **1920×911** 스샷(`after/`).
+  둘을 **같은 배율**(0.5)로 깔아 패널 자리와 폭이 눈으로 대조되게 한다.
+
+  ⚠ 목업은 `02_apps/_overnight/` 에 있고 이 리포 **밖**이다 — iframe 경로가 다섯 단계
+    올라간다. 폴더를 옮기면 왼쪽이 빈다(그러면 비었다는 것이 보이므로 조용히 틀리지 않는다).
+  ⚠ 목업의 수는 **예시 값**이다. 대조하는 것은 **자리·폭·키·꼴**이고 값이 아니다.
+-->
+<style>
+  :root { --mock: #8a6fa8; --built: #3e6496; }
+  body { margin: 0; font: 13px/1.5 system-ui, "Malgun Gothic", sans-serif; background: #f1f1f1; color: #1a1a1a; }
+  header { padding: 12px 16px; background: #fff; border-bottom: 1px solid #c8c8c3; }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  p { margin: 2px 0; color: #474747; }
+  .screen { padding: 16px; }
+  .screen > h2 { font-size: 14px; margin: 0 0 8px; }
+  .pair { display: flex; gap: 12px; align-items: flex-start; }
+  .col { background: #fff; border: 1px solid #c8c8c3; }
+  .col > figcaption { padding: 4px 8px; font-size: 11px; border-bottom: 1px solid #ecebe7; }
+  .mock > figcaption { color: var(--mock); }
+  .built > figcaption { color: var(--built); }
+  /*  0.5 배율 — 1920 둘이 한 화면에 들어가고 패널 경계가 아직 보이는 배율이다. */
+  .box { width: 960px; height: 456px; overflow: hidden; position: relative; }
+  .box > iframe, .box > img { position: absolute; top: 0; left: 0; width: 1920px; height: 911px;
+    border: 0; transform: scale(.5); transform-origin: top left; display: block; }
+  table { border-collapse: collapse; margin: 8px 0 0; background: #fff; font-size: 12px; }
+  th, td { border: 1px solid #c8c8c3; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #f1f1f1; font-weight: 600; }
+  .n { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+
+<header>
+  <h1>conform(flow) — 승인 목업(2026-11-24) ↔ 지은 것 · 묶는 창 <b>1920×911</b></h1>
+  <p>왼쪽 iframe = 목업 원본 · 오른쪽 = <code>after/</code> 스샷. 둘 다 0.5 배율이라 자리와 폭이 바로 대조된다.</p>
+  <p>목업의 수는 <b>예시 값</b>이다 — 대조하는 것은 자리·폭·키·꼴이고 값이 아니다.</p>
+</header>
+
+<section class="screen">
+  <h2>① /flow/recap ↔ FLOW.dc.html — 목업 격자 <code>1033px 826px</code> / 행 <code>36 · 420 · 1fr</code></h2>
+  <div class="pair">
+    <figure class="col mock" style="margin:0">
+      <figcaption>승인 목업 — FLOW.dc.html</figcaption>
+      <div class="box"><iframe src="../../../../../_overnight/mockups/raven_mockups/FLOW.dc.html" scrolling="no"></iframe></div>
+    </figure>
+    <figure class="col built" style="margin:0">
+      <figcaption>지은 것 — flow_recap_1920x911.png</figcaption>
+      <div class="box"><img src="after/flow_recap_1920x911.png" alt="flow/recap 1920x911"></div>
+    </figure>
+  </div>
+  <table>
+    <tr><th>목업 판</th><th>지은 판</th><th>자리·폭</th></tr>
+    <tr><td>① 이름 없는 고르개 띠 1871×36</td><td>전폭 띠 (칩 3)</td><td>칩 <b>7→3</b> — 테너별 현물 축이 창고에 없다(§6)</td></tr>
+    <tr><td>② Investor Monitor 1033×747</td><td><code>flow.monitor</code></td><td>폭 <b>912</b> (목업 1033) — 열 폭을 정의역에서 유도</td></tr>
+    <tr><td>③ Position - Dot Plot 826×420</td><td><code>flow.score</code></td><td>점 하나 — 빈 점·1년 띠는 공유 DotPlot 밖</td></tr>
+    <tr><td>④ Cumulative 60D and Daily 826×315</td><td><code>flow.flow</code></td><td>우위 음영이 <b>누적칸 안</b></td></tr>
+  </table>
+</section>
+
+<section class="screen">
+  <h2>② /flow/holdings ↔ FLOW_Holdings.dc.html — 목업 격자 <code>1033px 826px</code> / 행 <code>36 · 400 · 1fr</code> / ④ 안쪽 <code>386px 386px</code></h2>
+  <div class="pair">
+    <figure class="col mock" style="margin:0">
+      <figcaption>승인 목업 — FLOW_Holdings.dc.html</figcaption>
+      <div class="box"><iframe src="../../../../../_overnight/mockups/raven_mockups/FLOW_Holdings.dc.html" scrolling="no"></iframe></div>
+    </figure>
+    <figure class="col built" style="margin:0">
+      <figcaption>지은 것 — flow_holdings_1920x911.png</figcaption>
+      <div class="box"><img src="after/flow_holdings_1920x911.png" alt="flow/holdings 1920x911"></div>
+    </figure>
+  </div>
+  <table>
+    <tr><th>목업 판</th><th>지은 판</th><th>자리·폭</th></tr>
+    <tr><td>① 이름 없는 띠 1871×36</td><td>전폭 띠 (종목군·보기·창)</td><td>칩 <b>6→3</b> — <code>byType</code> 가 전체·국고·통안 셋뿐</td></tr>
+    <tr><td>② Holdings by Holder 1033×747</td><td><code>flow.holders</code> + 보기 넷</td><td>「By Issue」가 <b>판이 아니라 보기</b>(§7.1) · 열 6→3</td></tr>
+    <tr><td>③ Share of Listed Amount 826×400</td><td><code>flow.holddot</code></td><td>줄 <b>7→3</b> — 비중에 주체 축이 없다</td></tr>
+    <tr><td>④ Lending and Maturity Mix 826×335</td><td><code>flow.lendchart</code></td><td>왼=종목별 점 플롯 · 오른=없는 idiom(386px)</td></tr>
+  </table>
+</section>
+
+<section class="screen">
+  <h2>「By Issue」 보기 둘 — 목업에 그림이 없는 자리(야간 세션이 짚은, 시각 증거가 가장 적은 판)</h2>
+  <div class="pair">
+    <figure class="col built" style="margin:0">
+      <figcaption>잔고 — flow_holdings_byissue-hold_1920x911.png</figcaption>
+      <div class="box"><img src="after/flow_holdings_byissue-hold_1920x911.png" alt="by issue 잔고"></div>
+    </figure>
+    <figure class="col built" style="margin:0">
+      <figcaption>순매수 — flow_holdings_byissue-net_1920x911.png</figcaption>
+      <div class="box"><img src="after/flow_holdings_byissue-net_1920x911.png" alt="by issue 순매수"></div>
+    </figure>
+  </div>
+</section>

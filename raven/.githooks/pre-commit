@@ -1,0 +1,3 @@
+#!/bin/sh
+# tools/check_commit_scope.py 가 설치한 훅 — 지우지 말고 install_hooks 를 다시 돌려라.
+exec python "$(git rev-parse --show-toplevel)/tools/check_commit_scope.py"

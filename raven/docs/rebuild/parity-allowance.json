@@ -1,0 +1,319 @@
+{
+  "_why": "값 명세 대사에서 **의도한 차이**만 통과시킨다. 글로 적힌 예외는 `PARITY_EXCEPTIONS.md` 가 설명하고, 기계가 읽는 자리는 여기 하나다. 여기 없는 차이는 실패다.",
+  "_how": "bucket: text|controls|charts · side: gone(기준선에만)|new(새 판에만) · text(정확히 같은 글자) **또는** match(정규식) · max: 허용 개수 — **실측 개수에 딱 맞춘다**(하나만 더 사라져도 실패여야 한다) · screens: 걸리는 화면(`·` 로 여럿) · why: 까닭(필수 · 비면 자가 거부한다)",
+  "_recurring": "되풀이되는 모양 넷 — 화면마다 같은 까닭이라 줄만 늘어난다. ① 묶음 접기 글리프 `▾` → Astryx Icon ② 그림 축 글자(값 눈금·단위·날짜)가 캔버스로 가서 DOM 에 안 남음 ③ 계열 이름이 2회(끝 라벨+칩) → 1회(범례) ④ 빈 칸 → `-`",
+  "allow": [
+    {
+      "bucket": "text",
+      "side": "gone",
+      "text": "▾",
+      "max": 3,
+      "screens": "curve/rates",
+      "why": "①묶음 셋의 접기 글리프가 **글자 ▾ 에서 Astryx Icon(SVG)** 으로. 조작부와 접근 이름(`국고 그룹 접기`)은 그대로다."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "match": "^(-?[0-9][0-9,]*\\.?[0-9]*|%|bp|[0-9]{2}-[0-9]{2})$",
+      "max": 10,
+      "screens": "curve/rates",
+      "why": "②그림 축 글자 열(값 눈금 `3.000`~`4.500` 넷 · 단위 `%` · 날짜 다섯). 옛 FitChart 는 HTML 로 얹었고 **LWC 는 캔버스에 그린다** ⇒ DOM 에 안 남는다. 사람에게는 보인다(스샷). **축 눈금은 자이지 자료가 아니다.** `max` 가 실측 10 이라 **열한 번째가 사라지면 실패**다."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "text": "국고 3Y",
+      "max": 1,
+      "screens": "curve/rates",
+      "why": "③옛 판은 선 끝 이름표(HTML)+칩으로 2회였다. 새 판은 끝 **값**을 캔버스에, 이름은 **범례**가 글자로 ⇒ 1회."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "text": "국고 10Y",
+      "max": 1,
+      "screens": "curve/rates",
+      "why": "③위와 같다."
+    },
+    {
+      "bucket": "text",
+      "side": "new",
+      "text": "-",
+      "max": 6,
+      "screens": "curve/rates",
+      "why": "④국채선물 두 줄 × 없는 열 셋. 옛 `div` 격자는 그 칸을 **비워** 뒀다 — 캐논은 「못 잰 것은 `-`」(0 과 안 섞는다)."
+    },
+    {
+      "bucket": "controls",
+      "side": "gone",
+      "text": "국고 접기",
+      "max": 1,
+      "screens": "curve/rates",
+      "why": "Astryx 한국어 카탈로그 문구(`{그룹} 그룹 접기`). 부품이 제 글자를 쓰는 자리라 우리가 짓지 않는다."
+    },
+    {
+      "bucket": "controls",
+      "side": "gone",
+      "text": "IRS 접기",
+      "max": 1,
+      "screens": "curve/rates",
+      "why": "위와 같다."
+    },
+    {
+      "bucket": "controls",
+      "side": "gone",
+      "text": "국채선물 접기",
+      "max": 1,
+      "screens": "curve/rates",
+      "why": "위와 같다."
+    },
+    {
+      "bucket": "controls",
+      "side": "new",
+      "text": "국고 그룹 접기",
+      "max": 1,
+      "screens": "curve/rates",
+      "why": "위 셋의 새 이름."
+    },
+    {
+      "bucket": "controls",
+      "side": "new",
+      "text": "IRS 그룹 접기",
+      "max": 1,
+      "screens": "curve/rates",
+      "why": "위 셋의 새 이름."
+    },
+    {
+      "bucket": "controls",
+      "side": "new",
+      "text": "국채선물 그룹 접기",
+      "max": 1,
+      "screens": "curve/rates",
+      "why": "위 셋의 새 이름."
+    },
+    {
+      "bucket": "charts",
+      "side": "new",
+      "match": "^금리 이력 :: div .*$",
+      "max": 1,
+      "screens": "curve/rates",
+      "why": "옛 FitChart 에는 `role=\"img\"` 손잡이가 없어 **자에게 그림이 아니었다**. 생긴 것이 아니라 처음으로 세진 것."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "text": "▾",
+      "max": 4,
+      "screens": "curve/spreads",
+      "why": "①묶음 넷(커브·플라이·BSS·FSW)의 접기 글리프."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "match": "^(-?[0-9][0-9,]*\\.?[0-9]*|%|bp|[0-9]{2}-[0-9]{2})$",
+      "max": 11,
+      "screens": "curve/spreads",
+      "why": "②그림 축 글자(값 눈금 `0.0`~`80.0` 다섯 · 단위 `bp` · 날짜 다섯)."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "text": "3s10s",
+      "max": 1,
+      "screens": "curve/spreads",
+      "why": "③선 끝 이름표 → 범례(2회 → 1회)."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "text": "2s10s",
+      "max": 1,
+      "screens": "curve/spreads",
+      "why": "③위와 같다."
+    },
+    {
+      "bucket": "controls",
+      "side": "gone",
+      "match": "^(커브|플라이|본드스왑 BSS|퓨처스왑 FSW) 접기$",
+      "max": 4,
+      "screens": "curve/spreads",
+      "why": "Astryx 한국어 카탈로그 문구로 바뀜(`… 그룹 접기`)."
+    },
+    {
+      "bucket": "controls",
+      "side": "new",
+      "match": "^(커브|플라이|본드스왑 BSS|퓨처스왑 FSW) 그룹 접기$",
+      "max": 4,
+      "screens": "curve/spreads",
+      "why": "위 넷의 새 이름."
+    },
+    {
+      "bucket": "charts",
+      "side": "new",
+      "match": "^스프레드 이력 :: div .*$",
+      "max": 1,
+      "screens": "curve/spreads",
+      "why": "옛 FitChart 에 `role=\"img\"` 손잡이가 없었다 — 처음으로 세진 것."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "text": "▾",
+      "max": 10,
+      "screens": "curve/credit",
+      "why": "①묶음 열(섹터 일곱 + 쌍 셋)의 접기 글리프가 Astryx Icon 으로."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "match": "^(-?[0-9][0-9,]*\\.?[0-9]*|%|bp|[0-9]+(\\.[0-9]+)?(M|Y))$",
+      "max": 16,
+      "screens": "curve/credit",
+      "why": "②등급 커브의 축 글자 — 값 눈금 넷 · 단위 bp · **테너 눈금 열하나**(3M~10Y). 가로축이 만기라 눈금 글자도 테너다. 전부 캔버스로 갔다. max 16 은 실측이다."
+    },
+    {
+      "bucket": "text",
+      "side": "new",
+      "text": "×",
+      "max": 6,
+      "screens": "curve/credit",
+      "why": "③범례의 빼기 단추. **옛 크레딧 그림에는 칩 줄이 없었다**(FitChart 의 끝 이름표가 그 몫을 했고 그것은 캔버스로 갔다) ⇒ 브리프가 요구한 Astryx 범례가 그 자리를 대신하고, 끝 값도 이 줄이 글자로 적는다."
+    },
+    {
+      "bucket": "text",
+      "side": "new",
+      "text": "이름",
+      "max": 1,
+      "screens": "curve/credit",
+      "why": "★**옛 판에서는 그 글자가 아예 안 보였다.** 값 열 여덟이 격자를 다 먹어 이름 열(`1fr`)이 **폭 0** 으로 눌렸다(옛 스냅샷의 잎에 `이름` 이 없다). 새 표는 이름 열에 하한 104px 을 준다 ⇒ **사라진 것이 아니라 되살아난 것**이다."
+    },
+    {
+      "bucket": "controls",
+      "side": "gone",
+      "match": "^.+ 접기$",
+      "max": 10,
+      "screens": "curve/credit",
+      "why": "Astryx 한국어 카탈로그 문구(`… 그룹 접기`)로."
+    },
+    {
+      "bucket": "controls",
+      "side": "new",
+      "match": "^.+ 그룹 접기$",
+      "max": 10,
+      "screens": "curve/credit",
+      "why": "위 열의 새 이름."
+    },
+    {
+      "bucket": "controls",
+      "side": "new",
+      "match": "^.+ 빼기$",
+      "max": 8,
+      "screens": "curve/credit",
+      "why": "③범례의 빼기 단추 — 위 `×` 와 같은 자리."
+    },
+    {
+      "bucket": "charts",
+      "side": "new",
+      "match": "^등급 커브 :: div .*$",
+      "max": 1,
+      "screens": "curve/credit",
+      "why": "옛 FitChart 에 `role=\"img\"` 손잡이가 없었다 — 처음으로 세진 것."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "text": "▾",
+      "max": 2,
+      "screens": "curve/vol",
+      "why": "①묶음 둘(σ20·σ60)의 접기 글리프가 Astryx Icon 으로."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "match": "^(-?[0-9][0-9,]*\\.?[0-9]*|%|bp|σ20|σ250|[0-9]+(\\.[0-9]+)?(M|Y))$",
+      "max": 24,
+      "screens": "curve/vol",
+      "why": "②그림 축 글자 — 만기별 σ 의 테너 눈금 여덟 · 값 눈금 · 콘/추이의 눈금. 전부 캔버스로 갔다. 24 는 실측이다."
+    },
+    {
+      "bucket": "text",
+      "side": "gone",
+      "text": "2025-11-12 ~ 2026-11-13 · 248점",
+      "max": 1,
+      "screens": "curve/vol",
+      "why": "옛 `TimeSeries` 가 머리줄에 적던 **그린 구간 한 줄**. 새 판은 같은 사실을 그림 `aria-label` 에 적고(`… · 248점`) 끝 값은 범례가 글자로 적는다 ⇒ 사실이 사라진 것이 아니라 **자리를 옮겼다**."
+    },
+    {
+      "bucket": "text",
+      "side": "new",
+      "text": "σ20 3Y",
+      "max": 1,
+      "screens": "curve/vol",
+      "why": "③범례의 계열 이름. 옛 판은 같은 글자를 머리줄 한 줄에 **구간·값과 붙여** 적었다."
+    },
+    {
+      "bucket": "controls",
+      "side": "gone",
+      "match": "^σ(20|60) 접기$",
+      "max": 2,
+      "screens": "curve/vol",
+      "why": "Astryx 한국어 카탈로그 문구(`… 그룹 접기`)로."
+    },
+    {
+      "bucket": "controls",
+      "side": "new",
+      "match": "^σ(20|60) 그룹 접기$",
+      "max": 2,
+      "screens": "curve/vol",
+      "why": "위 둘의 새 이름."
+    },
+    {
+      "bucket": "charts",
+      "side": "gone",
+      "match": "^σ20 추이 — IRS .* :: div 시계열 .*$",
+      "max": 1,
+      "screens": "curve/vol",
+      "why": "그림 이름표의 **글자**가 바뀌었다(옛 `TimeSeries` 의 자동 문구 → 우리가 적는 문구). 같은 그림이고 그린 구간·점 수는 **글자까지 같다**(`… 2025-11-12 ~ 2026-11-13 · 248점`)."
+    },
+    {
+      "bucket": "charts",
+      "side": "new",
+      "match": "^σ20 추이 — IRS .* :: div σ20 추이 .*$",
+      "max": 1,
+      "screens": "curve/vol",
+      "why": "위의 새 이름표."
+    },
+    {
+      "bucket": "charts",
+      "side": "new",
+      "match": "^만기별 σ :: div .*$",
+      "max": 1,
+      "screens": "curve/vol",
+      "why": "옛 FitChart 에 `role=\"img\"` 손잡이가 없었다 — 처음으로 세진 것."
+    },
+    {
+      "bucket": "charts",
+      "side": "new",
+      "match": "^콘 — IRS .* :: div .*$",
+      "max": 1,
+      "screens": "curve/vol",
+      "why": "같은 까닭(콘 보기)."
+    },
+    {
+      "bucket": "charts",
+      "side": "gone",
+      "match": "^주성분 로딩 · IRS :: div 커브 PC1 .*$",
+      "max": 1,
+      "screens": "curve/factor",
+      "why": "그림 이름표의 **글자**가 바뀌었다(옛 CurveChart 가 계열 이름을 이어 붙여 짓던 문구 → 우리가 적는 문구). 같은 그림·같은 엔진(LWC)·같은 로그 자리(curveAxis)이고 계열 이름은 **범례가 글자로** 적는다."
+    },
+    {
+      "bucket": "charts",
+      "side": "new",
+      "match": "^주성분 로딩 · IRS :: div 주성분 로딩 .*$",
+      "max": 1,
+      "screens": "curve/factor",
+      "why": "위의 새 이름표 — 인자 수·테너 수·관측일을 적는다."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "route": "flow/holdings",
+  "vp": "1920x911",
+  "suffix": "_byissue-hold",
+  "title": "Holdings by Holder",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 1,
+  "painted_px": 54219,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x911",
+  "suffix": "_byissue-hold",
+  "title": "Share of Listed Amount - Dot Plot",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 18,
+  "painted_px": 9522,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x911",
+  "suffix": "_byissue-hold",
+  "title": "Lending and Maturity Mix - Dot Plot",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 11,
+  "painted_px": 27392,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x1080",
+  "suffix": "_byissue-hold",
+  "title": "Holdings by Holder",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 1,
+  "painted_px": 62776,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x1080",
+  "suffix": "_byissue-hold",
+  "title": "Share of Listed Amount - Dot Plot",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 18,
+  "painted_px": 8684,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x1080",
+  "suffix": "_byissue-hold",
+  "title": "Lending and Maturity Mix - Dot Plot",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 11,
+  "painted_px": 27730,
+  "ok": true
+ }
+]

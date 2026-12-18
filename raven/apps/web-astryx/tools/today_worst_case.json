@@ -1,0 +1,184 @@
+{
+ "_why": "SNAPSHOT 줄마다 **3년 최악의 수**(글자 길이가 가장 긴 것). `tools/check_today_rail.py --worst` 가 이 수를 칸에 꽂고 넘침·접힘·침범·편차·키를 다시 잰다 — 오늘 자료만으로는 «내일 더 긴 수»를 못 막는다.",
+ "_how": "수만 담고 **단위는 칸이 그날 쓰는 것**을 자가 붙인다 — 값 칸에서 단위를 빼도 고정물을 안 고쳐도 된다.",
+ "_synthetic": "⚠ `synthetic: true` 인 줄은 **3년 이력이 닿는 데 없어** 오늘 값에 정수 한 자리를 더한 것이다(22,617.73 → 122,617.73 꼴). 원격 `bbg_data.timeseries`(<mysql-host>)가 살아나면 **실측으로 갈아 끼워라** — 합성은 자리를 비워 두지 않으려는 것이지 사실이 아니다.",
+ "rows": {
+  "us2y": {
+   "level": "4.948",
+   "levelUnit": "",
+   "change": "-15.4",
+   "changeUnit": "",
+   "window": "infomax_daily UST2Y 2023-11-24~2026-11-20",
+   "n": 778,
+   "synthetic": false
+  },
+  "us10y": {
+   "level": "4.466",
+   "levelUnit": "",
+   "change": "-13.1",
+   "changeUnit": "",
+   "window": "infomax_daily UST10Y 2023-11-24~2026-11-20",
+   "n": 778,
+   "synthetic": false
+  },
+  "us30y": {
+   "level": "4.597",
+   "levelUnit": "",
+   "change": "-10.4",
+   "changeUnit": "",
+   "window": "infomax_daily UST30Y 2023-11-24~2026-11-20",
+   "n": 778,
+   "synthetic": false
+  },
+  "ust-2s10s": {
+   "level": "-48.2",
+   "levelUnit": "",
+   "change": "+12.0",
+   "changeUnit": "",
+   "window": "infomax_daily UST10Y−UST2Y 2023-11-24~2026-11-20",
+   "n": 778,
+   "synthetic": false
+  },
+  "ktb3y": {
+   "level": "3.980",
+   "levelUnit": "",
+   "change": "-11.2",
+   "changeUnit": "",
+   "window": "curve_hist 3Y 2023-11-02~2026-11-20",
+   "n": 750,
+   "synthetic": false
+  },
+  "fut3y": {
+   "level": "+27,304",
+   "levelUnit": "",
+   "change": "",
+   "changeUnit": "",
+   "window": "flow_futures 3선 외국인 2023-11-24~2026-11-20",
+   "n": 727,
+   "synthetic": false
+  },
+  "usdkrw": {
+   "level": "1,306.30",
+   "levelUnit": "",
+   "change": "-10.05",
+   "changeUnit": "",
+   "window": "infomax_daily USDKRW 2023-11-24~2026-11-20",
+   "n": 733,
+   "synthetic": false
+  },
+  "vix": {
+   "level": "12.46",
+   "levelUnit": "",
+   "change": "+13.78",
+   "changeUnit": "",
+   "window": "FRED VIXCLS 2023-11-24~2026-11-19",
+   "n": 771,
+   "synthetic": false
+  },
+  "dxy": {
+   "level": "103.403",
+   "levelUnit": "",
+   "change": "-0.20",
+   "changeUnit": "",
+   "window": "infomax_daily DXY 2023-11-24~2026-11-20",
+   "n": 775,
+   "synthetic": false
+  },
+  "wti": {
+   "level": "102.88",
+   "levelUnit": "",
+   "change": "+12.21",
+   "changeUnit": "",
+   "window": "infomax_daily WTI 2023-11-24~2026-11-20",
+   "n": 754,
+   "synthetic": false
+  },
+  "gold": {
+   "level": "2,003.00",
+   "levelUnit": "",
+   "change": "-11.37",
+   "changeUnit": "",
+   "window": "infomax_daily GOLD 2023-11-24~2026-11-20",
+   "n": 754,
+   "synthetic": false
+  },
+  "spx": {
+   "level": "4,559.34",
+   "levelUnit": "",
+   "change": "-0.20",
+   "changeUnit": "",
+   "window": "infomax_daily SPX 2023-11-24~2026-11-20",
+   "n": 752,
+   "synthetic": false
+  },
+  "ndx": {
+   "level": "14,250.85",
+   "levelUnit": "",
+   "change": "+12.16",
+   "changeUnit": "",
+   "window": "infomax_daily NDX 2023-11-24~2026-11-20",
+   "n": 752,
+   "synthetic": false
+  },
+  "kospi": {
+   "level": "14,869.96",
+   "levelUnit": "",
+   "change": "-15.21",
+   "changeUnit": "",
+   "window": "합성(로컬 3년 이력 없음 · 원격 bbg_data 불통)",
+   "n": 0,
+   "synthetic": true
+  },
+  "kosdaq": {
+   "level": "1,645.68",
+   "levelUnit": "",
+   "change": "-15.71",
+   "changeUnit": "",
+   "window": "합성(로컬 3년 이력 없음 · 원격 bbg_data 불통)",
+   "n": 0,
+   "synthetic": true
+  }
+ },
+ "_ticket": "오른쪽 칸의 **최악** — 캡까지 꽉 채운 본 콜 + 슬리브 다섯이 **모두** 뷰. `--worst` 가 이것을 꽂고 칸이 구르는지 본다. 캡은 **재서** 정했다 — 1440x810 에서 589px 칸에 들어가는 한계다(85자 근거 셋이면 78px 넘쳤다). ★ 본 콜의 슬리브는 띠에서 빠지므로 최악은 **넉 줄**이다. 근거 88자는 **번호를 글의 머리에 붙여야** 세 줄에 든다 — 칸으로 가르면 폭이 20px 줄어 네 줄이 되고 54px 넘친다(실측 2026-11-23).",
+ "ticket": {
+  "trade": "가나다라마바사아자차카타파하거너더러머버",
+  "thesis": "가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라",
+  "rationale": [
+   "가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라",
+   "가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라",
+   "가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라"
+  ],
+  "invalidation": "가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허가나",
+  "sleeves": [
+   {
+    "title": "듀레이션",
+    "line": "가나다라마바사아자차카타파하 스티프너",
+    "key": "가나다라마바사아자차카"
+   },
+   {
+    "title": "커브",
+    "line": "가나다라마바사아자차카타파하 스티프너",
+    "key": "가나다라마바사아자차카"
+   },
+   {
+    "title": "플라이",
+    "line": "가나다라마바사아자차카타파하 스티프너",
+    "key": "가나다라마바사아자차카"
+   },
+   {
+    "title": "스프레드",
+    "line": "가나다라마바사아자차카타파하 스티프너",
+    "key": "가나다라마바사아자차카"
+   }
+  ],
+  "caps": {
+   "trade": 20,
+   "thesis": 88,
+   "rationale": 88,
+   "invalidation": 58,
+   "instrument": 14,
+   "why": 90,
+   "keyText": 11
+  }
+ }
+}

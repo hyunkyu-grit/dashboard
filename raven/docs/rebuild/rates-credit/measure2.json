@@ -1,0 +1,713 @@
+{
+ "curve/spreads@1920x911": {
+  "win": {
+   "v": 0,
+   "h": 0
+  },
+  "panels": [
+   {
+    "id": null,
+    "title": "Spreads1D1W1MYTD1Y←→탐색isim_portfolio.credit_matrix · 750영업일",
+    "source": null,
+    "x": 24,
+    "y": 133,
+    "w": 416,
+    "h": 754,
+    "vOver": 111,
+    "hOver": 58,
+    "worstV": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "worstH": "LABEL.astryx-field-label x78zum5 x6s0dn4 xzye2",
+    "canvases": [],
+    "paintedTotal": 0,
+    "axisNodes": 0,
+    "ths": [
+     "이름",
+     "수준 bp",
+     "Δ 1D bp",
+     "1Y 자리 %",
+     "3M C+R bp"
+    ]
+   },
+   {
+    "id": null,
+    "title": "Spreads history기준 2026-11-27 · bpMTD1MQTD3M6MYTD1Y3Y5Y←→탐색",
+    "source": "기준 2026-11-27 · bp",
+    "x": 448,
+    "y": 133,
+    "w": 1448,
+    "h": 521,
+    "vOver": 2,
+    "hOver": 0,
+    "worstV": "SPAN.x3nfvp2 x6s0dn4 xl56j7k x2lah0s xcdlrvm ",
+    "worstH": "",
+    "canvases": [
+     {
+      "w": 1322,
+      "h": 370,
+      "px": 39460
+     },
+     {
+      "w": 1322,
+      "h": 370,
+      "px": 0
+     },
+     {
+      "w": 100,
+      "h": 370,
+      "px": 1850
+     },
+     {
+      "w": 100,
+      "h": 370,
+      "px": 0
+     },
+     {
+      "w": 1322,
+      "h": 28,
+      "px": 3084
+     },
+     {
+      "w": 1322,
+      "h": 28,
+      "px": 0
+     },
+     {
+      "w": 100,
+      "h": 28,
+      "px": 1
+     }
+    ],
+    "paintedTotal": 44395,
+    "axisNodes": 0,
+    "ths": []
+   },
+   {
+    "id": null,
+    "title": "Spread matrix · IRS · col − rowi칸을 누르면 그 줄의 국고 계열이 그림에 선다 · 못 잰 칸은 회색 ",
+    "source": "기준 2026-11-27 · 커브 일곱 × 레인 5",
+    "x": 448,
+    "y": 662,
+    "w": 1448,
+    "h": 225,
+    "vOver": 12,
+    "hOver": 12,
+    "worstV": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "worstH": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "canvases": [],
+    "paintedTotal": 0,
+    "axisNodes": 0,
+    "ths": [
+     "행",
+     "1Y bp",
+     "2Y bp",
+     "3Y bp",
+     "5Y bp",
+     "10Y bp"
+    ]
+   }
+  ],
+  "overlay_closed": {
+   "portals": 1,
+   "nodes": [
+    "div [data-nextjs-toast=true]",
+    "button [data-nextjs-dev-tools-button=true] aria=\"Open Next.js Dev Tools\""
+   ],
+   "text": "",
+   "counts": []
+  },
+  "overlay_opened": {
+   "portals": 1,
+   "nodes": [
+    "div aria=\"Next.js Dev Tools Items\"",
+    "div [data-nextjs-route-type=dynamic]",
+    "span :: Route",
+    "span :: Dynamic",
+    "span :: Bundler",
+    "span :: Turbopack",
+    "span :: Route Info",
+    "span :: Preferences",
+    "div [data-nextjs-toast=true]",
+    "button [data-nextjs-dev-tools-button=true] aria=\"Close Next.js Dev Tools\""
+   ],
+   "text": "",
+   "counts": []
+  },
+  "console": [
+   "info| %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+   "log| [HMR] connected",
+   "warning| Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/theme.css';\n\nFor custom themes, run `npx @astryxdesign/cli theme build <file>` to generate the built artifacts."
+  ]
+ },
+ "curve/rates@1920x911": {
+  "win": {
+   "v": 0,
+   "h": 0
+  },
+  "panels": [
+   {
+    "id": null,
+    "title": "Rates기준 2026-11-30 · 수준·범위 자리 % · Δ·3M C+R bp1D1W1MYTD1Y←→탐색i국고 수준·1년 ",
+    "source": "기준 2026-11-30 · 수준·범위 자리 % · Δ·3M C+R bp",
+    "x": 24,
+    "y": 133,
+    "w": 476,
+    "h": 754,
+    "vOver": 16,
+    "hOver": 53,
+    "worstV": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "worstH": "LABEL.astryx-field-label x78zum5 x6s0dn4 xzye2",
+    "canvases": [],
+    "paintedTotal": 0,
+    "axisNodes": 0,
+    "ths": [
+     "이름",
+     "수준 %",
+     "Δ 1D bp",
+     "1Y 자리 %",
+     "3M C+R bp"
+    ]
+   },
+   {
+    "id": "rates.history",
+    "title": "Rates history기준 2026-11-30 · %MTD1MQTD3M6MYTD1Y3Y5Y←→탐색",
+    "source": "기준 2026-11-30 · %",
+    "x": 508,
+    "y": 133,
+    "w": 1388,
+    "h": 567,
+    "vOver": 2,
+    "hOver": 0,
+    "worstV": "SPAN.x3nfvp2 x6s0dn4 xl56j7k x2lah0s xcdlrvm ",
+    "worstH": "",
+    "canvases": [
+     {
+      "w": 1234,
+      "h": 416,
+      "px": 31025
+     },
+     {
+      "w": 1234,
+      "h": 416,
+      "px": 0
+     },
+     {
+      "w": 128,
+      "h": 416,
+      "px": 1573
+     },
+     {
+      "w": 128,
+      "h": 416,
+      "px": 0
+     },
+     {
+      "w": 1234,
+      "h": 28,
+      "px": 2987
+     },
+     {
+      "w": 1234,
+      "h": 28,
+      "px": 0
+     },
+     {
+      "w": 128,
+      "h": 28,
+      "px": 1
+     }
+    ],
+    "paintedTotal": 35586,
+    "axisNodes": 0,
+    "ths": []
+   },
+   {
+    "id": null,
+    "title": "Rates matrix · 묶음 × 테너i칸은 그 묶음·테너의 수준(%)이고 색 알약이 1D 변화(bp)와 1년 범위 자리(%",
+    "source": "기준 2026-11-30 · 수준 % · 테너 10",
+    "x": 508,
+    "y": 708,
+    "w": 1388,
+    "h": 179,
+    "vOver": 12,
+    "hOver": 12,
+    "worstV": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "worstH": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "canvases": [],
+    "paintedTotal": 0,
+    "axisNodes": 0,
+    "ths": [
+     "묶음",
+     "6M %",
+     "9M %",
+     "1Y %",
+     "1.5Y %",
+     "2Y %",
+     "3Y %",
+     "4Y %",
+     "5Y %",
+     "7Y %",
+     "10Y %"
+    ]
+   }
+  ],
+  "overlay_closed": {
+   "portals": 1,
+   "nodes": [
+    "div [data-nextjs-toast=true]",
+    "button [data-nextjs-dev-tools-button=true] aria=\"Open Next.js Dev Tools\""
+   ],
+   "text": "",
+   "counts": []
+  },
+  "overlay_opened": {
+   "portals": 1,
+   "nodes": [
+    "div aria=\"Next.js Dev Tools Items\"",
+    "div [data-nextjs-route-type=dynamic]",
+    "span :: Route",
+    "span :: Dynamic",
+    "span :: Bundler",
+    "span :: Turbopack",
+    "span :: Route Info",
+    "span :: Preferences",
+    "div [data-nextjs-toast=true]",
+    "button [data-nextjs-dev-tools-button=true] aria=\"Close Next.js Dev Tools\""
+   ],
+   "text": "",
+   "counts": []
+  },
+  "console": [
+   "info| %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+   "log| [HMR] connected",
+   "warning| Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/theme.css';\n\nFor custom themes, run `npx @astryxdesign/cli theme build <file>` to generate the built artifacts.",
+   "log| [Fast Refresh] rebuilding",
+   "log| [Fast Refresh] done in 117ms"
+  ]
+ },
+ "curve/credit@1920x911": {
+  "win": {
+   "v": 0,
+   "h": 0
+  },
+  "panels": [
+   {
+    "id": null,
+    "title": "Credit기준 2026-11-27 · 수준·Δ bp · 범위 자리 %1D1W1MMTD←→탐색i벌어짐 — 창 252일 · 바닥",
+    "source": "기준 2026-11-27 · 수준·Δ bp · 범위 자리 %",
+    "x": 24,
+    "y": 133,
+    "w": 476,
+    "h": 754,
+    "vOver": 183,
+    "hOver": 92,
+    "worstV": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "worstH": "LABEL.astryx-field-label x78zum5 x6s0dn4 xzye2",
+    "canvases": [],
+    "paintedTotal": 0,
+    "axisNodes": 0,
+    "ths": [
+     "이름",
+     "수준 bp",
+     "Δ 1D bp",
+     "1Y 자리 %"
+    ]
+   },
+   {
+    "id": "credit.curve",
+    "title": "Credit curvei고른 줄의 섹터가 선으로 선다 — 가로축은 만기이고 자리는 로그다. credit_curve 에 섹터·만",
+    "source": "기준 2026-11-27 · 국고 대비 bp",
+    "x": 508,
+    "y": 133,
+    "w": 1388,
+    "h": 449,
+    "vOver": 2,
+    "hOver": 0,
+    "worstV": "SPAN.x3nfvp2 x6s0dn4 xl56j7k x2lah0s xcdlrvm ",
+    "worstH": "",
+    "canvases": [
+     {
+      "w": 1230,
+      "h": 274,
+      "px": 19569
+     },
+     {
+      "w": 1230,
+      "h": 274,
+      "px": 0
+     },
+     {
+      "w": 132,
+      "h": 274,
+      "px": 1284
+     },
+     {
+      "w": 132,
+      "h": 274,
+      "px": 0
+     },
+     {
+      "w": 1230,
+      "h": 28,
+      "px": 1896
+     },
+     {
+      "w": 1230,
+      "h": 28,
+      "px": 0
+     },
+     {
+      "w": 132,
+      "h": 28,
+      "px": 1
+     }
+    ],
+    "paintedTotal": 22750,
+    "axisNodes": 0,
+    "ths": []
+   },
+   {
+    "id": null,
+    "title": "Credit matrix · 섹터 × 테너i칸은 그 섹터·테너의 국고 대비 스프레드(bp)이고 색 알약이 1D 변화(bp)와 ",
+    "source": "기준 2026-11-27 · 국고 대비 bp · 섹터 6 × 테너 8",
+    "x": 508,
+    "y": 590,
+    "w": 1388,
+    "h": 297,
+    "vOver": 12,
+    "hOver": 12,
+    "worstV": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "worstH": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "canvases": [],
+    "paintedTotal": 0,
+    "axisNodes": 0,
+    "ths": [
+     "섹터",
+     "3M bp",
+     "6M bp",
+     "9M bp",
+     "1Y bp",
+     "1.5Y bp",
+     "2Y bp",
+     "2.5Y bp",
+     "3Y bp"
+    ]
+   }
+  ],
+  "overlay_closed": {
+   "portals": 1,
+   "nodes": [
+    "div [data-nextjs-toast=true]",
+    "button [data-nextjs-dev-tools-button=true] aria=\"Open Next.js Dev Tools\""
+   ],
+   "text": "",
+   "counts": []
+  },
+  "overlay_opened": {
+   "portals": 1,
+   "nodes": [
+    "div aria=\"Next.js Dev Tools Items\"",
+    "div [data-nextjs-route-type=dynamic]",
+    "span :: Route",
+    "span :: Dynamic",
+    "span :: Bundler",
+    "span :: Turbopack",
+    "span :: Route Info",
+    "span :: Preferences",
+    "div [data-nextjs-toast=true]",
+    "button [data-nextjs-dev-tools-button=true] aria=\"Close Next.js Dev Tools\""
+   ],
+   "text": "",
+   "counts": []
+  },
+  "console": [
+   "info| %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+   "log| [HMR] connected",
+   "warning| Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/theme.css';\n\nFor custom themes, run `npx @astryxdesign/cli theme build <file>` to generate the built artifacts."
+  ]
+ },
+ "curve/rates@1920x1080": {
+  "win": {
+   "v": 0,
+   "h": 0
+  },
+  "panels": [
+   {
+    "id": null,
+    "title": "Rates기준 2026-11-30 · 수준·범위 자리 % · Δ·3M C+R bp1D1W1MYTD1Y←→탐색i국고 수준·1년 ",
+    "source": "기준 2026-11-30 · 수준·범위 자리 % · Δ·3M C+R bp",
+    "x": 24,
+    "y": 133,
+    "w": 476,
+    "h": 923,
+    "vOver": 12,
+    "hOver": 53,
+    "worstV": "DIV.astryx-stack-item x2lwn1j xeuugli x1c4vz",
+    "worstH": "LABEL.astryx-field-label x78zum5 x6s0dn4 xzye2",
+    "canvases": [],
+    "paintedTotal": 0,
+    "axisNodes": 0,
+    "ths": [
+     "이름",
+     "수준 %",
+     "Δ 1D bp",
+     "1Y 자리 %",
+     "3M C+R bp"
+    ]
+   },
+   {
+    "id": "rates.history",
+    "title": "Rates history기준 2026-11-30 · %MTD1MQTD3M6MYTD1Y3Y5Y←→탐색",
+    "source": "기준 2026-11-30 · %",
+    "x": 508,
+    "y": 133,
+    "w": 1388,
+    "h": 736,
+    "vOver": 2,
+    "hOver": 0,
+    "worstV": "SPAN.x3nfvp2 x6s0dn4 xl56j7k x2lah0s xcdlrvm ",
+    "worstH": "",
+    "canvases": [
+     {
+      "w": 1234,
+      "h": 586,
+      "px": 48786
+     },
+     {
+      "w": 1234,
+      "h": 586,
+      "px": 0
+     },
+     {
+      "w": 128,
+      "h": 586,
+      "px": 2984
+     },
+     {
+      "w": 128,
+      "h": 586,
+      "px": 0
+     },
+     {
+      "w": 1234,
+      "h": 28,
+      "px": 2987
+     },
+     {
+      "w": 1234,
+      "h": 28,
+      "px": 0
+     },
+     {
+      "w": 128,
+      "h": 28,
+      "px": 1
+     }
+    ],
+    "paintedTotal": 54758,
+    "axisNodes": 0,
+    "ths": []
+   },
+   {
+    "id": null,
+    "title": "Rates matrix · 묶음 × 테너i칸은 그 묶음·테너의 수준(%)이고 색 알약이 1D 변화(bp)와 1년 범위 자리(%",
+    "source": "기준 2026-11-30 · 수준 % · 테너 10",
+    "x": 508,
+    "y": 877,
+    "w": 1388,
+    "h": 179,
+    "vOver": 12,
+    "hOver": 12,
+    "worstV": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "worstH": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "canvases": [],
+    "paintedTotal": 0,
+    "axisNodes": 0,
+    "ths": [
+     "묶음",
+     "6M %",
+     "9M %",
+     "1Y %",
+     "1.5Y %",
+     "2Y %",
+     "3Y %",
+     "4Y %",
+     "5Y %",
+     "7Y %",
+     "10Y %"
+    ]
+   }
+  ],
+  "overlay_closed": {
+   "portals": 1,
+   "nodes": [
+    "div [data-nextjs-toast=true]",
+    "button [data-nextjs-dev-tools-button=true] aria=\"Open Next.js Dev Tools\""
+   ],
+   "text": "",
+   "counts": []
+  },
+  "overlay_opened": {
+   "portals": 1,
+   "nodes": [
+    "div aria=\"Next.js Dev Tools Items\"",
+    "div [data-nextjs-route-type=dynamic]",
+    "span :: Route",
+    "span :: Dynamic",
+    "span :: Bundler",
+    "span :: Turbopack",
+    "span :: Route Info",
+    "span :: Preferences",
+    "div [data-nextjs-toast=true]",
+    "button [data-nextjs-dev-tools-button=true] aria=\"Close Next.js Dev Tools\""
+   ],
+   "text": "",
+   "counts": []
+  },
+  "console": [
+   "info| %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+   "log| [HMR] connected",
+   "warning| Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/theme.css';\n\nFor custom themes, run `npx @astryxdesign/cli theme build <file>` to generate the built artifacts."
+  ]
+ },
+ "curve/credit@1920x1080": {
+  "win": {
+   "v": 0,
+   "h": 0
+  },
+  "panels": [
+   {
+    "id": null,
+    "title": "Credit기준 2026-11-27 · 수준·Δ bp · 범위 자리 %1D1W1MMTD←→탐색i벌어짐 — 창 252일 · 바닥",
+    "source": "기준 2026-11-27 · 수준·Δ bp · 범위 자리 %",
+    "x": 24,
+    "y": 133,
+    "w": 476,
+    "h": 923,
+    "vOver": 14,
+    "hOver": 92,
+    "worstV": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "worstH": "LABEL.astryx-field-label x78zum5 x6s0dn4 xzye2",
+    "canvases": [],
+    "paintedTotal": 0,
+    "axisNodes": 0,
+    "ths": [
+     "이름",
+     "수준 bp",
+     "Δ 1D bp",
+     "1Y 자리 %"
+    ]
+   },
+   {
+    "id": "credit.curve",
+    "title": "Credit curvei고른 줄의 섹터가 선으로 선다 — 가로축은 만기이고 자리는 로그다. credit_curve 에 섹터·만",
+    "source": "기준 2026-11-27 · 국고 대비 bp",
+    "x": 508,
+    "y": 133,
+    "w": 1388,
+    "h": 618,
+    "vOver": 2,
+    "hOver": 0,
+    "worstV": "SPAN.x3nfvp2 x6s0dn4 xl56j7k x2lah0s xcdlrvm ",
+    "worstH": "",
+    "canvases": [
+     {
+      "w": 1230,
+      "h": 444,
+      "px": 28673
+     },
+     {
+      "w": 1230,
+      "h": 444,
+      "px": 0
+     },
+     {
+      "w": 132,
+      "h": 444,
+      "px": 1998
+     },
+     {
+      "w": 132,
+      "h": 444,
+      "px": 0
+     },
+     {
+      "w": 1230,
+      "h": 28,
+      "px": 1896
+     },
+     {
+      "w": 1230,
+      "h": 28,
+      "px": 0
+     },
+     {
+      "w": 132,
+      "h": 28,
+      "px": 1
+     }
+    ],
+    "paintedTotal": 32568,
+    "axisNodes": 0,
+    "ths": []
+   },
+   {
+    "id": null,
+    "title": "Credit matrix · 섹터 × 테너i칸은 그 섹터·테너의 국고 대비 스프레드(bp)이고 색 알약이 1D 변화(bp)와 ",
+    "source": "기준 2026-11-27 · 국고 대비 bp · 섹터 6 × 테너 8",
+    "x": 508,
+    "y": 759,
+    "w": 1388,
+    "h": 297,
+    "vOver": 12,
+    "hOver": 12,
+    "worstV": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "worstH": "DIV.astryx-stack x78zum5 xdt5ytf xak3so x1x7",
+    "canvases": [],
+    "paintedTotal": 0,
+    "axisNodes": 0,
+    "ths": [
+     "섹터",
+     "3M bp",
+     "6M bp",
+     "9M bp",
+     "1Y bp",
+     "1.5Y bp",
+     "2Y bp",
+     "2.5Y bp",
+     "3Y bp"
+    ]
+   }
+  ],
+  "overlay_closed": {
+   "portals": 1,
+   "nodes": [
+    "div [data-nextjs-toast=true]",
+    "button [data-nextjs-dev-tools-button=true] aria=\"Open Next.js Dev Tools\""
+   ],
+   "text": "",
+   "counts": []
+  },
+  "overlay_opened": {
+   "portals": 1,
+   "nodes": [
+    "div aria=\"Next.js Dev Tools Items\"",
+    "div [data-nextjs-route-type=dynamic]",
+    "span :: Route",
+    "span :: Dynamic",
+    "span :: Bundler",
+    "span :: Turbopack",
+    "span :: Route Info",
+    "span :: Preferences",
+    "div [data-nextjs-toast=true]",
+    "button [data-nextjs-dev-tools-button=true] aria=\"Close Next.js Dev Tools\""
+   ],
+   "text": "",
+   "counts": []
+  },
+  "console": [
+   "info| %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+   "log| [HMR] connected",
+   "warning| Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/theme.css';\n\nFor custom themes, run `npx @astryxdesign/cli theme build <file>` to generate the built artifacts."
+  ]
+ }
+}

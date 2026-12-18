@@ -1,0 +1,4 @@
+#!/bin/sh
+# 커밋 제목과 본문을 검사한다. 새 클론에서 한 번 켠다:
+#   git config core.hooksPath .githooks
+exec python rateslab/tools/ko_check.py commit-msg "$1"

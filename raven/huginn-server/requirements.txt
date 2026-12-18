@@ -1,0 +1,32 @@
+# Huginn Server — 실행에 필요한 것. **고정 핀**이다(응용이고 라이브러리가 아니다).
+#
+# ⚠ `03_data/collect/dbro.py` 를 import 하지 않는다. 그 모듈은 `BW_MYSQL_*` 로 붙고
+#   (이 판의 지시가 그 자격을 금지한다) 옆 폴더의 `keys.py` 를 sys.path 로 받아야 해서
+#   이 리포에서 그냥 import 되지 않는다(실측: ModuleNotFoundError: No module named 'keys').
+#   가져온 것은 **읽기 전용 규율**이고 코드는 `huginn/db.py` 에 독립으로 있다.
+
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+
+# LangGraph — **그래프 뼈대만** 쓴다(상태 · 노드 · 조건 간선 · 체크포인터).
+# 노드 **안에서는** Anthropic SDK 를 직접 부른다 [D3 · OWNER 2026-11-24] — LangChain 모델
+# 래퍼나 prebuilt agent 를 끼우면 프롬프트 글자·캐시 끊는 자리·토큰 상한이 우리 손을
+# 벗어난다. 지키는 자: `tests/test_pass31.py::test_langgraph_is_skeleton_only`.
+#
+# ⚠ 이 파일의 머리말은 「**고정 핀**이다」인데 **이 줄만 범위**다 [OWNER 2026-11-24].
+#   까닭: 1.x 안에서는 그래프 API 가 안 깨지고, 우리가 쓰는 면이 `StateGraph`·`END`·
+#   `get_stream_writer` **셋뿐**이라 좁다. 2.0 은 **열어 두지 않는다** — 그때는 사람이
+#   읽고 올린다. 다른 핀을 이 줄을 근거로 풀지 마라.
+langgraph>=1.2,<2.0
+
+anthropic==2.13.0
+
+# MariaDB 읽기. `dbro.py` 와 같은 드라이버(mysql+pymysql)의 밑동이다.
+PyMySQL==1.2.4
+
+# config.toml — 3.11+ 는 표준에 tomllib 이 있어 읽기는 공짜다. 쓰기는 안 한다.
+
+# 시험. 핀은 **짐작하지 않았다** — PyPI 가 지금 내주는 가장 높은 판을 물어서 적었다
+# (처음에 손으로 적은 일곱 중 일곱이 없는 판이었다).
+pytest==9.2.0
+httpx==0.28.1

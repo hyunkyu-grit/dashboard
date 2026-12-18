@@ -1,0 +1,864 @@
+{
+ "cal/events@1920x911": {
+  "overlayNodes": 0,
+  "overlayText": [],
+  "console": [
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the"
+  ],
+  "scroll": {
+   "win": 0,
+   "winX": 0
+  },
+  "panels": [
+   {
+    "id": "cal.week.grid",
+    "x": 24,
+    "y": 133,
+    "w": 1872,
+    "h": 314,
+    "dy": 0,
+    "dx": 0,
+    "blank": 46
+   },
+   {
+    "id": "cal.week.releases",
+    "x": 24,
+    "y": 455,
+    "w": 1068,
+    "h": 432,
+    "dy": 0,
+    "dx": 12,
+    "blank": 0
+   },
+   {
+    "id": "cal.week.react",
+    "x": 1100,
+    "y": 455,
+    "w": 796,
+    "h": 432,
+    "dy": 0,
+    "dx": 0,
+    "blank": 0
+   }
+  ],
+  "tone": {
+   "blind": [],
+   "tinted": 19,
+   "tintSample": [
+    {
+     "tone": "bad",
+     "text": "+3.0"
+    },
+    {
+     "tone": "bad",
+     "text": "+3.5"
+    },
+    {
+     "tone": "bad",
+     "text": "+2.7"
+    },
+    {
+     "tone": "bad",
+     "text": "+3.9"
+    },
+    {
+     "tone": "bad",
+     "text": "+6.0"
+    },
+    {
+     "tone": "good",
+     "text": "-1.8"
+    },
+    {
+     "tone": "good",
+     "text": "-0.2"
+    },
+    {
+     "tone": "bad",
+     "text": "+9.3"
+    },
+    {
+     "tone": "bad",
+     "text": "+13.5"
+    },
+    {
+     "tone": "bad",
+     "text": "+6.7"
+    },
+    {
+     "tone": "bad",
+     "text": "+11.4"
+    },
+    {
+     "tone": "bad",
+     "text": "+2.2"
+    }
+   ],
+   "inked": 0,
+   "inkedWhat": []
+  },
+  "text": {
+   "axes": [
+    {
+     "panel": "cal.week.releases",
+     "ticks": 12
+    },
+    {
+     "panel": "cal.week.react",
+     "ticks": 12
+    }
+   ],
+   "devText": []
+  },
+  "grid": {
+   "rows": 14,
+   "plus": 2
+  }
+ },
+ "cal/moef@1920x911": {
+  "overlayNodes": 0,
+  "overlayText": [],
+  "console": [
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the",
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the"
+  ],
+  "scroll": {
+   "win": 0,
+   "winX": 0
+  },
+  "panels": [
+   {
+    "id": "cal.moef.ops",
+    "x": 24,
+    "y": 133,
+    "w": 1051,
+    "h": 226,
+    "dy": 0,
+    "dx": 0,
+    "blank": 26
+   },
+   {
+    "id": "cal.moef.auctions",
+    "x": 24,
+    "y": 367,
+    "w": 1051,
+    "h": 520,
+    "dy": 0,
+    "dx": 12,
+    "blank": 17
+   },
+   {
+    "id": "cal.moef.tga",
+    "x": 1083,
+    "y": 133,
+    "w": 813,
+    "h": 226,
+    "dy": 0,
+    "dx": 0,
+    "blank": 80
+   },
+   {
+    "id": "cal.moef.net",
+    "x": 1083,
+    "y": 367,
+    "w": 813,
+    "h": 520,
+    "dy": 0,
+    "dx": 0,
+    "blank": 0
+   }
+  ],
+  "tone": {
+   "blind": [],
+   "tinted": 14,
+   "tintSample": [
+    {
+     "tone": "bad",
+     "text": "0.2조"
+    },
+    {
+     "tone": "bad",
+     "text": "0.6조"
+    },
+    {
+     "tone": "bad",
+     "text": "0.5조"
+    },
+    {
+     "tone": "bad",
+     "text": "0.1조"
+    },
+    {
+     "tone": "good",
+     "text": "-2.0"
+    },
+    {
+     "tone": "good",
+     "text": "-0.7"
+    },
+    {
+     "tone": "good",
+     "text": "-1.5"
+    },
+    {
+     "tone": "bad",
+     "text": "+10.5"
+    },
+    {
+     "tone": "good",
+     "text": "-1.2"
+    },
+    {
+     "tone": "good",
+     "text": "-5.7"
+    },
+    {
+     "tone": "bad",
+     "text": "+8.9"
+    },
+    {
+     "tone": "bad",
+     "text": "+3.0"
+    }
+   ],
+   "inked": 0,
+   "inkedWhat": []
+  },
+  "text": {
+   "axes": [
+    {
+     "panel": "cal.moef.net",
+     "ticks": 8
+    }
+   ],
+   "devText": []
+  },
+  "grid": {
+   "rows": 4,
+   "plus": 0
+  }
+ },
+ "cal/bok@1920x911": {
+  "overlayNodes": 0,
+  "overlayText": [],
+  "console": [
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the",
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the",
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the"
+  ],
+  "scroll": {
+   "win": 0,
+   "winX": 0
+  },
+  "panels": [
+   {
+    "id": "cal.bok.ops",
+    "x": 24,
+    "y": 133,
+    "w": 1051,
+    "h": 248,
+    "dy": 0,
+    "dx": 0,
+    "blank": 30
+   },
+   {
+    "id": "cal.bok.recent",
+    "x": 24,
+    "y": 389,
+    "w": 1051,
+    "h": 498,
+    "dy": 0,
+    "dx": 12,
+    "blank": 25
+   },
+   {
+    "id": "cal.bok.netliq",
+    "x": 1083,
+    "y": 133,
+    "w": 813,
+    "h": 248,
+    "dy": 0,
+    "dx": 0,
+    "blank": 18
+   },
+   {
+    "id": "cal.bok.change",
+    "x": 1083,
+    "y": 389,
+    "w": 813,
+    "h": 498,
+    "dy": 0,
+    "dx": 0,
+    "blank": 0
+   }
+  ],
+  "tone": {
+   "blind": [],
+   "tinted": 21,
+   "tintSample": [
+    {
+     "tone": "bad",
+     "text": "0.6조"
+    },
+    {
+     "tone": "bad",
+     "text": "0.6조"
+    },
+    {
+     "tone": "good",
+     "text": "11.0조"
+    },
+    {
+     "tone": "good",
+     "text": "0.6조"
+    },
+    {
+     "tone": "bad",
+     "text": "0.6조"
+    },
+    {
+     "tone": "good",
+     "text": "+33.3"
+    },
+    {
+     "tone": "bad",
+     "text": "+9.0"
+    },
+    {
+     "tone": "good",
+     "text": "+191.0"
+    },
+    {
+     "tone": "good",
+     "text": "-0.5"
+    },
+    {
+     "tone": "good",
+     "text": "+176.5"
+    },
+    {
+     "tone": "good",
+     "text": "-8.5"
+    },
+    {
+     "tone": "good",
+     "text": "+0.6"
+    }
+   ],
+   "inked": 0,
+   "inkedWhat": []
+  },
+  "text": {
+   "axes": [
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.change",
+     "ticks": 11
+    }
+   ],
+   "devText": []
+  },
+  "grid": {
+   "rows": 5,
+   "plus": 1
+  }
+ },
+ "cal/events@1920x1080": {
+  "overlayNodes": 0,
+  "overlayText": [],
+  "console": [
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the"
+  ],
+  "scroll": {
+   "win": 0,
+   "winX": 0
+  },
+  "panels": [
+   {
+    "id": "cal.week.grid",
+    "x": 24,
+    "y": 133,
+    "w": 1872,
+    "h": 314,
+    "dy": 0,
+    "dx": 0,
+    "blank": 46
+   },
+   {
+    "id": "cal.week.releases",
+    "x": 24,
+    "y": 455,
+    "w": 1068,
+    "h": 601,
+    "dy": 0,
+    "dx": 12,
+    "blank": 0
+   },
+   {
+    "id": "cal.week.react",
+    "x": 1100,
+    "y": 455,
+    "w": 796,
+    "h": 601,
+    "dy": 0,
+    "dx": 0,
+    "blank": 0
+   }
+  ],
+  "tone": {
+   "blind": [],
+   "tinted": 29,
+   "tintSample": [
+    {
+     "tone": "bad",
+     "text": "+3.0"
+    },
+    {
+     "tone": "bad",
+     "text": "+3.5"
+    },
+    {
+     "tone": "bad",
+     "text": "+2.7"
+    },
+    {
+     "tone": "bad",
+     "text": "+3.9"
+    },
+    {
+     "tone": "bad",
+     "text": "+6.0"
+    },
+    {
+     "tone": "good",
+     "text": "-1.8"
+    },
+    {
+     "tone": "good",
+     "text": "-0.2"
+    },
+    {
+     "tone": "bad",
+     "text": "+9.3"
+    },
+    {
+     "tone": "bad",
+     "text": "+13.5"
+    },
+    {
+     "tone": "bad",
+     "text": "+6.7"
+    },
+    {
+     "tone": "bad",
+     "text": "+11.4"
+    },
+    {
+     "tone": "bad",
+     "text": "+2.2"
+    }
+   ],
+   "inked": 0,
+   "inkedWhat": []
+  },
+  "text": {
+   "axes": [
+    {
+     "panel": "cal.week.releases",
+     "ticks": 11
+    },
+    {
+     "panel": "cal.week.react",
+     "ticks": 12
+    }
+   ],
+   "devText": []
+  },
+  "grid": {
+   "rows": 14,
+   "plus": 2
+  }
+ },
+ "cal/moef@1920x1080": {
+  "overlayNodes": 0,
+  "overlayText": [],
+  "console": [
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the",
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the"
+  ],
+  "scroll": {
+   "win": 0,
+   "winX": 0
+  },
+  "panels": [
+   {
+    "id": "cal.moef.ops",
+    "x": 24,
+    "y": 133,
+    "w": 1051,
+    "h": 226,
+    "dy": 0,
+    "dx": 0,
+    "blank": 26
+   },
+   {
+    "id": "cal.moef.auctions",
+    "x": 24,
+    "y": 367,
+    "w": 1051,
+    "h": 689,
+    "dy": 0,
+    "dx": 12,
+    "blank": 6
+   },
+   {
+    "id": "cal.moef.tga",
+    "x": 1083,
+    "y": 133,
+    "w": 813,
+    "h": 226,
+    "dy": 0,
+    "dx": 0,
+    "blank": 80
+   },
+   {
+    "id": "cal.moef.net",
+    "x": 1083,
+    "y": 367,
+    "w": 813,
+    "h": 689,
+    "dy": 0,
+    "dx": 0,
+    "blank": 0
+   }
+  ],
+  "tone": {
+   "blind": [],
+   "tinted": 18,
+   "tintSample": [
+    {
+     "tone": "bad",
+     "text": "0.2조"
+    },
+    {
+     "tone": "bad",
+     "text": "0.6조"
+    },
+    {
+     "tone": "bad",
+     "text": "0.5조"
+    },
+    {
+     "tone": "bad",
+     "text": "0.1조"
+    },
+    {
+     "tone": "good",
+     "text": "-2.0"
+    },
+    {
+     "tone": "good",
+     "text": "-0.7"
+    },
+    {
+     "tone": "good",
+     "text": "-1.5"
+    },
+    {
+     "tone": "bad",
+     "text": "+10.5"
+    },
+    {
+     "tone": "good",
+     "text": "-1.2"
+    },
+    {
+     "tone": "good",
+     "text": "-5.7"
+    },
+    {
+     "tone": "bad",
+     "text": "+8.9"
+    },
+    {
+     "tone": "bad",
+     "text": "+3.0"
+    }
+   ],
+   "inked": 0,
+   "inkedWhat": []
+  },
+  "text": {
+   "axes": [
+    {
+     "panel": "cal.moef.net",
+     "ticks": 8
+    }
+   ],
+   "devText": []
+  },
+  "grid": {
+   "rows": 4,
+   "plus": 0
+  }
+ },
+ "cal/bok@1920x1080": {
+  "overlayNodes": 0,
+  "overlayText": [],
+  "console": [
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the",
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the",
+   "warning: Theme: \"raven\" is using runtime style injection. For better performance, use the pre-built theme:\n\n  import {ravenTheme} from '@astryxdesign/theme-raven/built';\n  import '@astryxdesign/theme-raven/the"
+  ],
+  "scroll": {
+   "win": 0,
+   "winX": 0
+  },
+  "panels": [
+   {
+    "id": "cal.bok.ops",
+    "x": 24,
+    "y": 133,
+    "w": 1051,
+    "h": 248,
+    "dy": 0,
+    "dx": 0,
+    "blank": 30
+   },
+   {
+    "id": "cal.bok.recent",
+    "x": 24,
+    "y": 389,
+    "w": 1051,
+    "h": 667,
+    "dy": 0,
+    "dx": 12,
+    "blank": 194
+   },
+   {
+    "id": "cal.bok.netliq",
+    "x": 1083,
+    "y": 133,
+    "w": 813,
+    "h": 248,
+    "dy": 0,
+    "dx": 0,
+    "blank": 18
+   },
+   {
+    "id": "cal.bok.change",
+    "x": 1083,
+    "y": 389,
+    "w": 813,
+    "h": 667,
+    "dy": 0,
+    "dx": 0,
+    "blank": 0
+   }
+  ],
+  "tone": {
+   "blind": [],
+   "tinted": 21,
+   "tintSample": [
+    {
+     "tone": "bad",
+     "text": "0.6조"
+    },
+    {
+     "tone": "bad",
+     "text": "0.6조"
+    },
+    {
+     "tone": "good",
+     "text": "11.0조"
+    },
+    {
+     "tone": "good",
+     "text": "0.6조"
+    },
+    {
+     "tone": "bad",
+     "text": "0.6조"
+    },
+    {
+     "tone": "good",
+     "text": "+33.3"
+    },
+    {
+     "tone": "bad",
+     "text": "+9.0"
+    },
+    {
+     "tone": "good",
+     "text": "+191.0"
+    },
+    {
+     "tone": "good",
+     "text": "-0.5"
+    },
+    {
+     "tone": "good",
+     "text": "+176.5"
+    },
+    {
+     "tone": "good",
+     "text": "-8.5"
+    },
+    {
+     "tone": "good",
+     "text": "+0.6"
+    }
+   ],
+   "inked": 0,
+   "inkedWhat": []
+  },
+  "text": {
+   "axes": [
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.recent",
+     "ticks": 0
+    },
+    {
+     "panel": "cal.bok.change",
+     "ticks": 11
+    }
+   ],
+   "devText": []
+  },
+  "grid": {
+   "rows": 5,
+   "plus": 1
+  }
+ }
+}

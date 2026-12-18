@@ -1,0 +1,96 @@
+{
+ "_dump": {
+  "dumpId": "4b8bdb1089382373",
+  "dumpAsof": "2026-11-30T14:16:02",
+  "files": 37,
+  "root": "data",
+  "codeId": "4db0ccafb5910147",
+  "codeFiles": 11,
+  "formatId": "5b257970b6ca1e33",
+  "formatFiles": 7
+ },
+ "_width": 1440,
+ "tabs": {
+  "home": [
+   "home/now"
+  ],
+  "today": [
+   "today/home"
+  ],
+  "curve": [
+   "curve/factor",
+   "curve/factor?v=decomp",
+   "curve/curve",
+   "curve/rates",
+   "curve/spreads",
+   "curve/credit",
+   "curve/vol"
+  ],
+  "scan": [
+   "scan/rv",
+   "scan/rv?v=carry",
+   "scan/mr",
+   "scan/mr?v=plan",
+   "scan/sleeve",
+   "scan/sleeve?v=sleeve",
+   "scan/ta",
+   "scan/ta?v=ta",
+   "scan/ta?v=bars",
+   "scan/ta?v=intraday"
+  ],
+  "risk": [
+   "risk/backtest",
+   "risk/sim"
+  ],
+  "flow": [
+   "flow/recap",
+   "flow/holdings"
+  ],
+  "cal": [
+   "cal/events",
+   "cal/moef",
+   "cal/bok",
+   "cal/auction",
+   "cal/issuance",
+   "cal/ust",
+   "cal/policy",
+   "cal/decisions"
+  ],
+  "macro": [
+   "macro/dash",
+   "macro/ind",
+   "macro/korea",
+   "macro/fin",
+   "macro/global",
+   "macro/moves",
+   "macro/policy",
+   "macro/decomp",
+   "macro/fomc",
+   "macro/mpc",
+   "macro/mpclog"
+  ],
+  "fx": [
+   "fx/fx",
+   "fx/ccy",
+   "fx/reer",
+   "fx/basis",
+   "fx/basishist",
+   "fx/commodity",
+   "fx/gold",
+   "fx/metal",
+   "fx/ags"
+  ],
+  "news": [
+   "news/live",
+   "news/feeds",
+   "news/archive",
+   "news/watch",
+   "news/registry"
+  ],
+  "admin": [
+   "admin/data-status"
+  ]
+ },
+ "screens": 57,
+ "failed": []
+}

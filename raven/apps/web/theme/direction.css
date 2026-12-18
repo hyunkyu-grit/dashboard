@@ -1,0 +1,131 @@
+/* 좋/나쁨 색 — 값이 사는 «단 하나»의 파일.
+ *
+ * [OWNER 2026-11-02] **「우리한테 좋은 건 초록색, 나쁜 건 빨간색」.**
+ *
+ * 이 한 줄이 앞 설계를 바꿨다. 앞서는 색이 **「적힌 수가 올랐나 내렸나」**를 말했고
+ * (한국 관례 상승 빨강 / 미국 관례 상승 녹), `[data-conv]` 로 둘을 골랐다. 이제 색은
+ * **「우리에게 좋은가」**를 말한다. 그래서:
+ *
+ *   · 관례 스위치가 **쓸 자리를 잃었다.** 좋은 것은 늘 초록이다 ⇒ `[data-conv]` 삭제.
+ *   · 이름이 바뀌어야 한다. `--sr-up` 이 초록을 들고 있으면 「오름=초록」으로 읽히는데
+ *     **금리가 오르면 빨갛다.** 뜻이 바뀐 이름은 거짓말을 하므로 `--sr-good`/`--sr-bad` 다.
+ *   · ⚠ **화살표는 같이 안 뒤집는다.** ↗↘ 는 «수»가 어디로 갔는지를 말한다. 금리가 3bp
+ *     내리면 **↘ 가 초록**이다 — 수는 내렸고, 그건 강세라 우리에게 좋다. 색과 글리프가
+ *     서로 다른 것을 말하는 것이 결함이 아니라 **설계**다. 둘을 같이 뒤집으면 화살표가
+ *     거짓말을 하고, 그러면 수를 읽을 수가 없다.
+ *
+ * `guards/direction-color.test.ts` 가 이 파일을 정규식으로 읽는다. 지켜야 할 셋:
+ *   ① 좋/나쁨 hex 는 여기에만 있다(다른 파일에 적으면 가드가 빨개진다).
+ *   ② `--sr-surface` 는 **딱 두 곳**에서 정의한다 — 기본, 그리고 고른 행(`aria-current`).
+ *   ③ 틴트에 `transparent` 를 쓰지 않는다(밑에 뭐가 깔렸는지 모르면 대비를 못 잰다).
+ *
+ * 값의 근거 = `tools/contrast_grid.py` (2026-11-02 실측, 「US 내린 안」).
+ *   물려받지 않고 **Argus 표면에서 다시 쟀다.** 라이트 바닥이 #F2F2F2 라 흰 바닥에서
+ *   통과하던 쌍이 24칸 중 21칸 떨어졌다. 이 쌍은 **표면을 하나도 안 건드리고 8/8 통과**,
+ *   최악 4.60 이다 — 색을 고치는 것이 표면을 고치는 것보다 파급이 작다.
+ *
+ * 규칙(캐논): 좋/나쁨 색은 **«변화분»에만** 쓴다. 수준(레벨)은 잉크다.
+ * 브랜드색(골드·틸·네이비)을 수에 쓰지 않는 것도 같은 까닭이다 — 브랜드 파랑과
+ * 좋/나쁨 색이 한 수에 같이 서면 읽는 사람이 둘을 못 가른다.
+ */
+
+:root {
+  --sr-good: #07663d;
+  --sr-bad: #ab1a28;
+  --sr-ref: #9b702a;
+}
+
+[data-scheme='dark'] {
+  --sr-good: #3cc085;
+  --sr-bad: #f68d95;
+  --sr-ref: #b3872d;
+}
+
+/* 틴트가 앉는 바탕. ② — 정의는 여기 둘뿐이다. */
+:root {
+  --sr-surface: var(--color-bg);
+}
+[aria-current] {
+  --sr-surface: color-mix(in srgb, var(--color-fg) 5%, var(--color-bg));
+}
+
+/* 글자 */
+.sr-good {
+  color: var(--sr-good);
+}
+.sr-bad {
+  color: var(--sr-bad);
+}
+.sr-flat {
+  color: var(--color-fg-muted);
+}
+
+/* 바탕 틴트 — 11%. 글자색과 같은 색을 묽게 깐다. */
+.sr-good-tint {
+  background: color-mix(in srgb, var(--sr-good) 11%, var(--sr-surface));
+}
+.sr-bad-tint {
+  background: color-mix(in srgb, var(--sr-bad) 11%, var(--sr-surface));
+}
+.sr-flat-tint {
+  background: var(--sr-surface);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+ * 역할 이름 — **명세 둘이 부르는 이름을 이 축 위에 얹는다.** (2026-11-12)
+ *
+ * Flow 명세는 `FLOW_BUY`/`FLOW_SELL` 을, 커브 명세는 `CHANGE_UP`/`CHANGE_DOWN` 과
+ * `FAVORABLE`/`UNFAVORABLE` 을 「토큰으로 정의하고 그것만 쓰라」고 요구한다.
+ *
+ * ★★★ **그런데 넷 다 이미 있는 축의 «다른 이름»이다.**
+ *   · 커브 「금리·스프레드 오르면 빨강, 내리면 초록」      = `good='down'` (지금 규약)
+ *   · 커브 「크레딧 좁혀지면 초록(유리)」                   = 〃
+ *   · Flow 「순매수 초록 · 순매도 빨강」                    = 「우리에게 좋은가」의 매수판
+ * ⇒ 새 hex 를 넷 더 만들면 **방향색이 두 체계**가 되고, `guards/direction-color.test.ts`
+ *   가 「좋/나쁨 hex 는 이 파일에만」으로 막는다(막는 것이 맞다 — 두 체계는 어느 날
+ *   한쪽만 바뀐다). **별칭으로 둔다.** 오너가 색을 바꾸면 위 두 줄만 고치면 넷이 따라온다.
+ * ⚠ 별칭은 **이름을 주는 것이지 축을 늘리는 것이 아니다.** 「오르면 빨강」인지
+ *   「내리면 빨강」인지는 여전히 칸마다 `good` 이 정한다(`lib/format.ts::toneOf`).
+ * ══════════════════════════════════════════════════════════════════════════════ */
+:root {
+  --flow-buy: var(--sr-good);
+  --flow-sell: var(--sr-bad);
+  --change-up: var(--sr-bad);      /* 금리·스프레드가 «오르면» 불리 ⇒ 빨강 */
+  --change-down: var(--sr-good);   /* 내리면 유리 ⇒ 초록 */
+  --favorable: var(--sr-good);
+  --unfavorable: var(--sr-bad);
+}
+
+/* 4단 틴트 램프 — **지문 칸·행렬·랭킹 막대가 같이 쓴다.**
+ *
+ * 세 자리가 각자 농도를 고르면 같은 「3단계」가 화면마다 다른 짙기가 된다.
+ * 단계는 `lib/stats.ts::tintStep` 이 **수로** 고르고(0‥3), 색은 여기서 고른다 —
+ * 수와 색을 갈라 두면 시험이 단계를 숫자로 걸 수 있다.
+ * ⚠ 섞는 바탕이 `--sr-surface` 다(투명이 아니다) — 밑에 뭐가 깔렸는지 모르면 대비를 못 잰다. */
+:root {
+  --tint-1: 8%;
+  --tint-2: 18%;
+  --tint-3: 28%;
+  --tint-4: 40%;
+}
+
+/* 지문 칸 — 4단 램프 × 매수/매도. **`lib/stats.ts::tintStep` 이 고른 단계(0‥3)**가
+ * 그대로 이름이 된다. 수와 색을 갈라 둬서 시험이 단계를 숫자로 걸 수 있다.
+ * ⚠ 중립(0 이거나 못 잰 날)은 **이 목록에 없다** — 부품이 바탕 토큰을 쓴다.
+ *
+ * ★★★ **퍼센트를 `var(--tint-N)` 로 못 쓴다 — 리터럴이어야 한다.** 2026-11-12 에
+ *   `color-mix(in srgb, var(--flow-buy) var(--tint-1), …)` 로 썼다가 **전 화면이 500** 이
+ *   됐다(Lightning CSS 가 `color-mix` 를 **파싱 때** 검사하는데 퍼센트 자리의 `var()` 를
+ *   안 받는다 · `Parsing CSS source code failed`).
+ *   ⇒ 위 `--tint-1..4` 는 **선언만 되고 쓰인 적이 없었다** — 내가 첫 소비자였고 그래서
+ *     이 함정이 여태 안 터졌다. 아래 수 넷은 그 토큰과 **같은 값이어야 한다**(8·18·28·40).
+ *     토큰을 고치면 여기도 같이 고쳐라 — 한 자리에 못 모으는 것이 이 파서의 한계다.
+ */
+.sr-fp-buy-0 { background: color-mix(in srgb, var(--flow-buy) 8%, var(--sr-surface)); }
+.sr-fp-buy-1 { background: color-mix(in srgb, var(--flow-buy) 18%, var(--sr-surface)); }
+.sr-fp-buy-2 { background: color-mix(in srgb, var(--flow-buy) 28%, var(--sr-surface)); }
+.sr-fp-buy-3 { background: color-mix(in srgb, var(--flow-buy) 40%, var(--sr-surface)); }
+.sr-fp-sell-0 { background: color-mix(in srgb, var(--flow-sell) 8%, var(--sr-surface)); }
+.sr-fp-sell-1 { background: color-mix(in srgb, var(--flow-sell) 18%, var(--sr-surface)); }
+.sr-fp-sell-2 { background: color-mix(in srgb, var(--flow-sell) 28%, var(--sr-surface)); }
+.sr-fp-sell-3 { background: color-mix(in srgb, var(--flow-sell) 40%, var(--sr-surface)); }

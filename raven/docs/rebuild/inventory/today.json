@@ -1,0 +1,190 @@
+{
+ "_tab": "today",
+ "_dump": {
+  "dumpId": "4b8bdb1089382373",
+  "dumpAsof": "2026-11-30T14:16:02",
+  "files": 37,
+  "root": "data",
+  "codeId": "4db0ccafb5910147",
+  "codeFiles": 11,
+  "formatId": "5b257970b6ca1e33",
+  "formatFiles": 7
+ },
+ "_width": 1440,
+ "screens": [
+  {
+   "route": "today/home",
+   "panels": [
+    {
+     "id": "today.head",
+     "title": "(제목 없음)",
+     "source": "",
+     "info": "",
+     "badge": "",
+     "tables": [],
+     "charts": [],
+     "controls": [],
+     "leaves": [
+      "2026-11-30 장전",
+      "지표만 — 작성기 실패"
+     ],
+     "volatile": []
+    },
+    {
+     "id": "today.snapshot",
+     "title": "SNAPSHOT",
+     "source": "2026-11-27 종가 · 외인 3선 계약",
+     "info": "외인 3선은 계약 수다. 이 화면에서 시장 수가 서는 유일한 칸이다. 단위는 줄 이름이 말한다 — 금리는 %, 커브는 bp, 외인 3선은 계약(순매수), 나머지는 지수·가격이다. 색은 «우리에게 좋은가»를 말한다 — 금리가 내리면 초록. 환율·지수·커브 기울기·수급은 좋/나쁨이 없어 부호만 적고 색을 안 입힌다.",
+     "badge": "",
+     "tables": [],
+     "charts": [],
+     "controls": [],
+     "leaves": [
+      "美 국채",
+      "미 2Y",
+      "4.704%",
+      "+6.2bp",
+      "미 10Y",
+      "4.930%",
+      "+7.5bp",
+      "미 30Y",
+      "5.321%",
+      "+7.3bp",
+      "미 2s10s",
+      "22.6bp",
+      "+1.3bp",
+      "국내",
+      "국고 3Y",
+      "3.685%",
+      "+7.3bp",
+      "외인 3선",
+      "+8,051",
+      "KOSPI",
+      "4,915.68",
+      "+4.34%",
+      "KOSDAQ",
+      "708.99",
+      "+8.13%",
+      "환율",
+      "달러원",
+      "1,338.55",
+      "-5.50",
+      "달러지수",
+      "104.014",
+      "+0.23%",
+      "원자재",
+      "WTI",
+      "83.08",
+      "-2.16%",
+      "금",
+      "3,639.60",
+      "+2.06%",
+      "美 지수",
+      "S&P500",
+      "7,297.49",
+      "+1.60%",
+      "나스닥",
+      "24,129.50",
+      "+2.31%",
+      "VIX",
+      "23.81",
+      "-15.84%"
+     ],
+     "volatile": []
+    },
+    {
+     "id": "today.ahead",
+     "title": "LOOKING AHEAD",
+     "source": "",
+     "info": "일정 탭(캘린더 › 이번 주)과 같은 자료를 지난다 — 지표·국고 입찰·정책 회의. 「휴장」 줄은 그쪽에 공휴일이 꿰이면 같이 선다.",
+     "badge": "",
+     "tables": [],
+     "charts": [],
+     "controls": [],
+     "leaves": [
+      "오늘",
+      "Chicago PMI (Nov) · 국고 2년",
+      "12-01 화",
+      "CPI (전년비) (11월) · S&P글로벌 제조업 PMI (11월) 외 1건",
+      "12-02 수",
+      "ISM 제조업 PMI (11월) · ISM Manufacturing Prices (Nov) 외 2건",
+      "12-03 목",
+      "원유재고 · 신규 실업수당 청구 외 1건",
+      "12-04 금",
+      "ISM Non-Manufacturing PMI (Nov) · ISM Non-Manufacturing Prices (Nov) 외 3건"
+     ],
+     "volatile": []
+    },
+    {
+     "id": "today.overnight",
+     "title": "OVERNIGHT",
+     "source": "",
+     "info": "숫자 17/17 · 지적 0건 — 그날 글의 숫자가 토큰과 맞는지 검증한 결과다(자료 품질 계기).",
+     "badge": "",
+     "tables": [],
+     "charts": [],
+     "controls": [],
+     "leaves": [
+      "작성기가 실패해 지표만 보냅니다. 문장은 다음 회차에 복구됩니다."
+     ],
+     "volatile": []
+    },
+    {
+     "id": "today.read",
+     "title": "READ",
+     "source": "",
+     "info": "그날 글이 읽은 기사와, 글의 칸별 본문. 상자에 통째로 드는 만큼씩 **쪽으로** 선다 — 자르지도 숨기지도 않는다. 링크가 없는 기사는 매체가 링크를 안 준 것이다.",
+     "badge": "빈칸",
+     "tables": [],
+     "charts": [],
+     "controls": [],
+     "leaves": [],
+     "volatile": []
+    },
+    {
+     "id": "today.rates",
+     "title": "RATES VIEW",
+     "source": "2026-11-30",
+     "info": "오늘 국고에 무엇을 거는가. 근거 그림은 밤사이 美 2년과 어제 국고 3년의 전일 대비를 «같은 눈금»에 얹은 것이다 — 낙폭 차이가 이 콜의 근거다.",
+     "badge": "빈칸",
+     "tables": [],
+     "charts": [],
+     "controls": [],
+     "leaves": [
+      "No call",
+      "슬리브 검증을 두 번 지나지 못해 오늘은 부르지 않는다(sleeves 칸이 없다).",
+      "I 작성기가 실패해 지표만 보냅니다. 문장은 다음 회차에 복구됩니다.",
+      "II 작성기가 실패해 지표만 보냅니다. 문장은 다음 회차에 복구됩니다.",
+      "III 작성기가 실패해 지표만 보냅니다. 문장은 다음 회차에 복구됩니다.",
+      "Risk · Invalidation",
+      "작성기가 실패해 지표만 보냅니다. 문장은 다음 회차에 복구됩니다.",
+      "no view - 듀레이션 - 커브 - 플라이 - 스프레드 - 크레딧"
+     ],
+     "volatile": []
+    }
+   ],
+   "chrome": {
+    "charts": 0,
+    "nav": [
+     "RAVEN",
+     "MUNINN",
+     "HOME",
+     "TODAY",
+     "CURVE",
+     "SCAN",
+     "SCENARIO",
+     "FLOW",
+     "CALENDAR",
+     "GLOBAL",
+     "FICC",
+     "ORDERBOOK",
+     "FIX",
+     "HUGINN",
+     "오늘오늘",
+     "아카이브아카이브"
+    ],
+    "title": "Raven"
+   }
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+  "backtest@1440x1000": {
+    "inner": [
+      1440,
+      1000
+    ],
+    "docScrollH": 1000,
+    "pageScroll": 0,
+    "panels": 7,
+    "clipped": 2,
+    "kpis": [
+      "A",
+      "158",
+      "-97",
+      "255",
+      "-513",
+      "50"
+    ],
+    "tables": 2
+  },
+  "sim@1440x1000": {
+    "inner": [
+      1440,
+      1000
+    ],
+    "docScrollH": 1000,
+    "pageScroll": 0,
+    "panels": 6,
+    "clipped": 0,
+    "kpis": [
+      "A",
+      "-524"
+    ],
+    "tables": 3
+  },
+  "backtest@1920x1080": {
+    "inner": [
+      1920,
+      1080
+    ],
+    "docScrollH": 1080,
+    "pageScroll": 0,
+    "panels": 7,
+    "clipped": 2,
+    "kpis": [
+      "A",
+      "158",
+      "-97",
+      "255",
+      "-513",
+      "50"
+    ],
+    "tables": 2
+  },
+  "sim@1920x1080": {
+    "inner": [
+      1920,
+      1080
+    ],
+    "docScrollH": 1080,
+    "pageScroll": 0,
+    "panels": 6,
+    "clipped": 0,
+    "kpis": [
+      "A",
+      "-524"
+    ],
+    "tables": 3
+  }
+}

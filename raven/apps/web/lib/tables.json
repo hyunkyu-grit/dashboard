@@ -1,0 +1,762 @@
+{
+ "_": "표 등록부 — 창고의 표마다 «박자»와 «누가 읽나»가 사는 단 하나의 자리. 값의 정의는 registry.json 이고 여기는 **표**다.",
+ "_왜": "묵음을 «30일» 한 수로 재면 월간·분기·이벤트 표가 멀쩡한데 빨개지고, 매일 와야 하는 표가 29일 묵어도 초록이다. 박자를 표마다 적어 두고 그 박자로 잰다.",
+ "_박자": {
+  "daily": "거래일마다. 1거래일 넘게 비면 묵음.",
+  "weekly": "주마다.",
+  "monthly": "달마다.",
+  "quarterly": "분기마다.",
+  "annual": "해마다.",
+  "event": "일이 있을 때만 — 입찰·만기·바이백·지표지정. **안 왔다고 묵은 것이 아니다.** 묵음은 «일이 있었는데 안 들어온 것»으로만 판정한다(가능하면 교차 원천으로).",
+  "forward": "앞날 일정표 — 마지막 날짜가 **미래**인 것이 정상이다.",
+  "reference": "달력·마스터·코드표. 날짜로 안 잰다."
+ },
+ "_읽는법": "`tools/tables.py`(파이썬) · 화면은 안 읽는다(덤프와 자가 읽는다).",
+ "version": 2,
+ "updated": "2026-11-26",
+ "tables": {
+  "kbond.krx_main_bond": {
+   "cadence": "event",
+   "datecol": "date",
+   "what": "KRX 지표종목 **지정 이력** — 테너마다 한 줄, `main_yn='Y'` 가 현재 지표. `sec` 별 날짜 내림차순 rank0=지표·rank1=직전.",
+   "readers": [
+    "apps/web/scripts/orderbook_core.py"
+   ],
+   "note": "거울 둘(`DB_FI(by ky).krx_main_bond` · `Mirae_DB_통합.국고통안 KRX 지표종목`)이 같은 162줄이다 — **원본인 kbond 쪽**을 쓴다. ⚠ Huginn 허용목록에는 `kbond` 가 없다(오너 2026-11-25) — 덤프만 읽는다."
+  },
+  "infomax.국채_발행정보": {
+   "cadence": "forward",
+   "datecol": "발행일",
+   "what": "국고 발행 마스터 — `종목명` 이 **맨 코드**(`26-12`)이고 `표준코드` 가 ISIN, `만기일` 포함. 앞날 발행까지 든다.",
+   "readers": [
+    "apps/web/scripts/dump_cal_mof.py",
+    "apps/web/scripts/orderbook_core.py"
+   ],
+   "note": "⚠ `종목명` 에 `국고03625-2912(26-12)` 꼴을 기대하면 0건이 나온다 — **맨 코드**다."
+  },
+  "infomax.ontherun_schedule": {
+   "cadence": "event",
+   "datecol": "일자",
+   "status": "stale",
+   "what": "옛 지표지정 이력. **2026-09-10 에서 멈췄다** — 그 뒤 KRX 가 10-01·10-15·11-19 에 지정했는데 한 줄도 안 들어왔다.",
+   "readers": [
+    "apps/web/scripts/orderbook_core.py (꼬리만)"
+   ],
+   "note": "지표 판정에서 **뺐다**(2026-11-26 D1). 2001~2002년 옛 종목 60개의 코드→ISIN 만 이 표에만 있어 **역사 꼬리**로만 남긴다."
+  },
+  "bbg_data.timeseries": {
+   "cadence": "daily",
+   "datecol": "trade_date",
+   "what": "글로벌 계열 창고 — 247계열. 금리·환율·지수·원자재·FF 선물.",
+   "readers": [
+    "apps/web/scripts/dump_macro_bbg.py",
+    "apps/web/scripts/dump_fx_bbg.py",
+    "apps/web/scripts/dump_curve_hist.py"
+   ]
+  },
+  "sim_portfolio.mkt_irs_close": {
+   "cadence": "daily",
+   "datecol": "irs_date",
+   "what": "IRS 종가 6M~10Y + call·cd. **10Y 에서 끊긴다** — 긴 쪽은 `infomax_API.irs_infomax`.",
+   "readers": [
+    "apps/web/scripts/dump_curve_hist.py"
+   ]
+  },
+  "sim_portfolio.credit_matrix": {
+   "cadence": "daily",
+   "datecol": "bas_dt",
+   "what": "섹터 커브 12종 × 13테너. 등급 축이 없다 — 등급은 `kofia_siga_matrix`.",
+   "readers": [
+    "apps/web/scripts/dump_credit_curve.py"
+   ]
+  },
+  "kbond.marketvalue": {
+   "cadence": "daily",
+   "datecol": "bonddate",
+   "what": "종목별 시가평가(3사평균 포함).",
+   "readers": [
+    "apps/web/scripts/orderbook_core.py"
+   ]
+  },
+  "infomax.daily_ktb_price": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "3년 국채선물 일봉·미결제.",
+   "readers": [
+    "apps/web/scripts/dump_flow_futures.py"
+   ]
+  },
+  "infomax.daily_lktb_price": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "10년 국채선물 일봉·미결제.",
+   "readers": [
+    "apps/web/scripts/dump_flow_futures.py"
+   ]
+  },
+  "infomax.daily_ktb_positions": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "3년 선물 투자자 포지션.",
+   "readers": [
+    "apps/web/scripts/dump_flow_futures.py"
+   ]
+  },
+  "infomax.daily_lktb_positions": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "10년 선물 투자자 포지션.",
+   "readers": [
+    "apps/web/scripts/dump_flow_futures.py"
+   ]
+  },
+  "infomax.intraday_ktb_m_price": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "3년 선물 1분봉.",
+   "readers": [
+    "apps/web/scripts/dump_scan_intraday.py"
+   ]
+  },
+  "infomax.intraday_lktb_m_price": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "10년 선물 1분봉.",
+   "readers": [
+    "apps/web/scripts/dump_scan_intraday.py"
+   ]
+  },
+  "infomax_API.future_tick_2025": {
+   "cadence": "daily",
+   "datecol": "deal_date",
+   "what": "국채선물 **틱**(오더북2). 3년 `A65*` · 10년 `A67*` · **30년 `A70*`** 셋 다 산다 — 월물마다 한 코드.",
+   "readers": [],
+   "note": "★★★ D2 가 이 표를 `ignore_dead` 에 **`(170W*)` 접두사째로** 적고 「30년 틱만 멈췄다(2025-12-15)」고 썼는데 **틀렸다**(D5 실측 2026-11-30 · `docs/SOURCE_SEARCH_2026-11-30.md`). `170W*` 가 끝난 **다음 거래일 2025-12-16** 에 `A70*` 가 시작한다 — **종목코드 체계가 바뀐 것**이고 3·10년도 같은 날 같이 바뀌었다(`165W*`→`A65*` · `167W*`→`A67*`). `A706C000` 이 2026-11-27 까지 산다. ⇒ **접두사의 끝을 계열의 끝으로 읽지 마라.** 무시 목록은 정의상 아무도 다시 안 보므로 거짓 사망이 영구가 된다. ⚠ 30년 **오더북**(`ktbf_live`)은 진짜로 없다 — 거기 상품은 3·10년 둘뿐이다."
+  },
+  "infomax_API.check_fut_investor_daily": {
+   "cadence": "daily",
+   "datecol": "trade_date",
+   "what": "선물 투자자별 일별. `product` 에 **KTB3·KTB5·KTB10·KTB30** 넷이 다 있다 — 화면은 3·10 만 쓴다.",
+   "readers": [
+    "apps/web/scripts/dump_flow_futures.py"
+   ]
+  },
+  "infomax_API.check_fut_investor_30s": {
+   "cadence": "daily",
+   "datecol": "trade_date",
+   "what": "선물 투자자별 30초.",
+   "readers": [
+    "apps/web/scripts/dump_flow_intraday.py"
+   ]
+  },
+  "infomax_API.investor_intra": {
+   "cadence": "daily",
+   "datecol": "deal_date",
+   "what": "장중 투자자별.",
+   "readers": [
+    "apps/web/scripts/dump_flow_intraday.py"
+   ]
+  },
+  "infomax_API.bis_otc_investor_daily": {
+   "cadence": "daily",
+   "datecol": "bonddate",
+   "what": "장외 투자자별 일별.",
+   "readers": [
+    "apps/web/scripts/dump_flow_daily.py"
+   ]
+  },
+  "infomax_API.ktb_investor": {
+   "cadence": "daily",
+   "datecol": "deal_date",
+   "what": "국고 투자자별.",
+   "readers": [
+    "huginn-server"
+   ]
+  },
+  "infomax_API.swap_hist": {
+   "cadence": "daily",
+   "datecol": "trade_date",
+   "what": "스왑 시계열 — **IRS 와 CRS 를 같이 든다**(`swap_basic.jcode` 로 가른다). 서울외국환 IRS/CRS USD/KRW 06M~20Y 15테너가 여기 있다.",
+   "readers": [
+    "tools/check_asof.py"
+   ]
+  },
+  "infomax_API.ktb_auction_result": {
+   "cadence": "event",
+   "datecol": "created_at",
+   "what": "국고 입찰 결과 — 입찰일에만 는다.",
+   "readers": [
+    "apps/web/scripts/dump_issuance.py",
+    "huginn-server"
+   ]
+  },
+  "ecos.series": {
+   "cadence": "daily",
+   "datecol": "trade_date",
+   "what": "ECOS 거울. 앞날 라벨이 있어 마지막이 미래일 수 있다.",
+   "readers": [
+    "huginn-server"
+   ],
+   "note": "앞날 날짜가 정상이다 — `forward` 섞임."
+  },
+  "infomax_API.check_fut_bar10s": {
+   "cadence": "daily",
+   "datecol": "trade_date",
+   "what": "선물 10초봉.",
+   "readers": [
+    "huginn-server"
+   ]
+  },
+  "infomax_API.금투협_체결호가": {
+   "cadence": "daily",
+   "datecol": "deal_date",
+   "what": "금투협 장외 체결호가.",
+   "readers": [
+    "huginn-server"
+   ],
+   "note": "⚠ 날짜 열은 `deal_date` 다 — 내가 `bas_dt`/`date` 로 적었다가 자가 잡았다."
+  },
+  "infomax.국고통_상장잔액": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 상장잔액.",
+   "readers": [
+    "apps/web/scripts/dump_cal_mof.py",
+    "apps/web/scripts/dump_ktb_redemption.py",
+    "huginn-server"
+   ]
+  },
+  "infomax_API.bond_basic_info": {
+   "cadence": "reference",
+   "datecol": null,
+   "what": "채권 마스터.",
+   "readers": [
+    "huginn-server"
+   ]
+  },
+  "kbond.채권_막무가내": {
+   "cadence": "daily",
+   "datecol": "deal_date",
+   "what": "메신저 호가방.",
+   "readers": [
+    "huginn-server(차단)"
+   ],
+   "note": "⚠ 날짜 열은 `deal_date` 다 — 내가 `bas_dt`/`date` 로 적었다가 자가 잡았다."
+  },
+  "kbond.채권_블커본드": {
+   "cadence": "daily",
+   "datecol": "deal_date",
+   "what": "메신저 호가방.",
+   "readers": [
+    "huginn-server(차단)"
+   ],
+   "note": "⚠ 날짜 열은 `deal_date` 다 — 내가 `bas_dt`/`date` 로 적었다가 자가 잡았다."
+  },
+  "infomax_API.tick_info": {
+   "cadence": "daily",
+   "datecol": "bonddate",
+   "what": "국고 현물 틱 — **1,418,062행 · 살아 있다**(실측 2026-11-30).",
+   "readers": [],
+   "note": "★★★ **「비었다」가 아니라 «안 쓴다»는 결정이다** [OWNER 2026-11-09] — 같은 결정이 봉을 「일봉 + 1분봉까지」로 닫았다. 앞 판이 이 표를 `status: empty` · 「0줄」로 적어 뒀는데 **틀렸다**: 행이 1,418,062개다. 「안 쓴다」와 「없다」를 섞으면 다음 사람이 행수를 세고 「살아 있는데 왜 안 쓰지」로 되돌린다. ⚠ `huginn-server/huginn/tools.py` 는 이 표를 **질의하지 않는다** — 그 파일에서 이 이름은 **거부(DENY) 열쇠로 한 번** 나올 뿐이고 「무엇을 대신 쓰라」를 적는 자리다. 앞 판이 **「거부 목록에 이름이 있다」를 「읽는 자가 있다」로 읽었다** (실측 2026-11-30 · Huginn 5.4 가 잡았다). 대신 쓸 것: 현물 수준은 `sim_portfolio.credit_matrix` · 장중 주체는 `infomax_API.investor_intra`.",
+   "status": "declined"
+  },
+  "sim_portfolio.mkt_bond_curve": {
+   "cadence": "reference",
+   "datecol": null,
+   "what": "채권 커브 — **0줄**이다(실측 2026-11-30 · 그대로).",
+   "readers": [],
+   "note": "**0줄은 맞다.** 그런데 읽는 자는 **없다** — ⚠ `huginn-server/huginn/tools.py` 는 이 표를 **질의하지 않는다** — 그 파일에서 이 이름은 **거부(DENY) 열쇠로 한 번** 나올 뿐이고 「무엇을 대신 쓰라」를 적는 자리다. 앞 판이 **「거부 목록에 이름이 있다」를 「읽는 자가 있다」로 읽었다** (실측 2026-11-30 · Huginn 5.4 가 잡았다). 대신 쓸 것: `sim_portfolio.credit_matrix`(등급 축이 필요하면 `infomax_API.kofia_siga_matrix`).",
+   "status": "empty"
+  },
+  "sim_portfolio.mkt_futures_curve": {
+   "cadence": "reference",
+   "datecol": null,
+   "what": "선물 커브 — **0줄**이다(실측 2026-11-30 · 그대로).",
+   "readers": [],
+   "note": "**0줄은 맞다.** 그런데 읽는 자는 **없다** — ⚠ `huginn-server/huginn/tools.py` 는 이 표를 **질의하지 않는다** — 그 파일에서 이 이름은 **거부(DENY) 열쇠로 한 번** 나올 뿐이고 「무엇을 대신 쓰라」를 적는 자리다. 앞 판이 **「거부 목록에 이름이 있다」를 「읽는 자가 있다」로 읽었다** (실측 2026-11-30 · Huginn 5.4 가 잡았다). 대신 쓸 것: `infomax.daily_ktb_price`(3선) · `infomax.daily_lktb_price`(10선) · 연결 종가는 `sim_portfolio.mkt_futures_investor_close`.",
+   "status": "empty"
+  },
+  "sim_portfolio.mkt_irs_curve": {
+   "cadence": "reference",
+   "datecol": null,
+   "what": "IRS 커브 — **0줄**이다(실측 2026-11-30 · 그대로).",
+   "readers": [],
+   "note": "**0줄은 맞다.** 그런데 읽는 자는 **없다** — ⚠ `huginn-server/huginn/tools.py` 는 이 표를 **질의하지 않는다** — 그 파일에서 이 이름은 **거부(DENY) 열쇠로 한 번** 나올 뿐이고 「무엇을 대신 쓰라」를 적는 자리다. 앞 판이 **「거부 목록에 이름이 있다」를 「읽는 자가 있다」로 읽었다** (실측 2026-11-30 · Huginn 5.4 가 잡았다). 대신 쓸 것: `sim_portfolio.mkt_irs_close`(6M~10Y) · 11Y 이상은 `infomax_API.irs_infomax`(6M~30Y · 장중 `irs_time`).",
+   "status": "empty"
+  },
+  "sim_portfolio.pos_futures": {
+   "cadence": "reference",
+   "datecol": null,
+   "what": "선물 포지션 — **0줄**이다(실측 2026-11-30 · 그대로).",
+   "readers": [],
+   "note": "**0줄은 맞다.** 그런데 읽는 자는 **없다** — ⚠ `huginn-server/huginn/tools.py` 는 이 표를 **질의하지 않는다** — 그 파일에서 이 이름은 **거부(DENY) 열쇠로 한 번** 나올 뿐이고 「무엇을 대신 쓰라」를 적는 자리다. 앞 판이 **「거부 목록에 이름이 있다」를 「읽는 자가 있다」로 읽었다** (실측 2026-11-30 · Huginn 5.4 가 잡았다). 대신 쓸 것: 투자자별 선물 순포지션은 `infomax_API.check_fut_investor_daily`. 우리 북의 포지션은 **DB 에 없다**.",
+   "status": "empty"
+  },
+  "infomax_API.kofia_siga_matrix": {
+   "cadence": "daily",
+   "datecol": "bas_dt",
+   "what": "KOFIA 시가평가 — **48 코드 × 27 등급 × 21 테너**(3M~50Y, 4Y·15Y·50Y 포함).",
+   "note": "지금 쓰는 `credit_matrix`(12종·등급 없음)의 **윗판**이다. 죽은 `infomax.matrix_*` 의 후계.",
+   "target": "CURVE 크레딧",
+   "readers": [
+    "apps/web/scripts/dump_curve_src.py"
+   ]
+  },
+  "Mirae_DB_통합.크레딧 스프레드 Matrix (주요 종목)": {
+   "cadence": "daily",
+   "datecol": "기준일",
+   "what": "크레딧 **스프레드** 원천 6종 × 3M~50Y.",
+   "note": "⚠ **거울 쪽만 있다** — `infomax`/`infomax_API` 에 같은 내용을 못 찾았다. 그래서 거울을 쓴다.",
+   "target": "CURVE 크레딧"
+  },
+  "infomax_API.irs_infomax": {
+   "cadence": "daily",
+   "datecol": "irs_date",
+   "what": "IRS 6M~**30Y**(11Y·12Y·15Y·20Y·25Y·30Y 추가) + `irs_time` 장중.",
+   "target": "CURVE 금리·스프레드",
+   "readers": [
+    "apps/web/scripts/dump_curve_src.py"
+   ]
+  },
+  "Mirae_DB_통합.국고통안_IRS_CD_레포_국채선물_미국_독일_프랑스_일본_원달러_달러인덱스": {
+   "cadence": "daily",
+   "datecol": "index",
+   "what": "한 장짜리 일별 — 국고 2Y~50Y · 통안 · IRS · CD3M · 레포 · **KOFR** · **OIS 1W~10Y 16테너** · 해외 10Y · DXY.",
+   "note": "⚠ **거울 쪽만 있다**(OIS·KOFR 를 이 꼴로 주는 원본을 못 찾았다).",
+   "target": "CURVE 금리 · GLOBAL 정책"
+  },
+  "infomax.국고통_발행액": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 발행/상장 잔액 917k줄.",
+   "target": "CALENDAR 기재부"
+  },
+  "infomax.국채_입찰": {
+   "cadence": "forward",
+   "datecol": "입찰일",
+   "what": "국고 입찰 일정 — **앞날까지** 든다.",
+   "target": "CALENDAR 기재부",
+   "readers": [
+    "apps/web/scripts/dump_cal_mof.py"
+   ]
+  },
+  "infomax_API.msb_auction_schedule": {
+   "cadence": "forward",
+   "datecol": "created_at",
+   "what": "통안 입찰 일정.",
+   "target": "CALENDAR 한국은행"
+  },
+  "infomax_API.msb_buyback_result": {
+   "cadence": "event",
+   "datecol": "created_at",
+   "what": "통안 바이백 결과.",
+   "target": "CALENDAR 한국은행",
+   "readers": [
+    "apps/web/scripts/dump_cal_bok.py"
+   ]
+  },
+  "infomax_API.msb_regular_result": {
+   "cadence": "event",
+   "datecol": "created_at",
+   "what": "통안 정례 결과.",
+   "target": "CALENDAR 한국은행"
+  },
+  "infomax.통안채_발행정보": {
+   "cadence": "event",
+   "datecol": "발행일",
+   "what": "통안 발행정보.",
+   "target": "CALENDAR 한국은행",
+   "readers": [
+    "apps/web/scripts/dump_cal_bok.py"
+   ]
+  },
+  "infomax_API.check_rp_hist": {
+   "cadence": "daily",
+   "datecol": "trade_date",
+   "what": "RP 일별 83k줄.",
+   "target": "CALENDAR 한국은행",
+   "readers": [
+    "apps/web/scripts/dump_cal_bok.py"
+   ]
+  },
+  "infomax_API.check_rp_intraday": {
+   "cadence": "daily",
+   "datecol": "trade_date",
+   "what": "RP 장중.",
+   "target": "CALENDAR 한국은행",
+   "readers": [
+    "apps/web/scripts/dump_cal_bok.py"
+   ]
+  },
+  "DB_FI(by ky).CD 발행내역(일별)": {
+   "cadence": "daily",
+   "datecol": "기준일",
+   "what": "CD 발행내역.",
+   "note": "⚠ **거울 스키마에만** 있다 — `infomax` 쪽에 같은 표가 없다. ⚠ **2026-11-13 에서 멈췄다(13일).** 박자를 잘못 적은 것이 아니다 — 날짜 간격 중앙값이 **1일**이라 진짜 daily 다. D4 가 이 둘을 쓰기 전에 원천이 왜 멈췄는지 봐야 한다.",
+   "target": "CALENDAR 한국은행",
+   "status": "stale",
+   "readers": [
+    "apps/web/scripts/dump_cal_bok.py"
+   ]
+  },
+  "DB_FI(by ky).MMF 잔고(일별)": {
+   "cadence": "daily",
+   "datecol": "기준일",
+   "what": "MMF 잔고.",
+   "note": "⚠ **거울 스키마에만** 있다. ⚠ **2026-11-13 에서 멈췄다(13일).** 박자를 잘못 적은 것이 아니다 — 날짜 간격 중앙값이 **1일**이라 진짜 daily 다. D4 가 이 둘을 쓰기 전에 원천이 왜 멈췄는지 봐야 한다.",
+   "target": "CALENDAR 한국은행",
+   "status": "stale",
+   "readers": [
+    "apps/web/scripts/dump_cal_bok.py"
+   ]
+  },
+  "infomax_API.credit_supply_daily": {
+   "cadence": "forward",
+   "datecol": "bas_dt",
+   "what": "크레딧 발행·만기·순증·잔액 — 만기표라 **앞날(2027-12-31)** 까지 간다.",
+   "target": "CALENDAR 발행·만기 (추천)",
+   "readers": [
+    "apps/web/scripts/dump_cal_supply.py"
+   ],
+   "note": "[OWNER D4] 「FLOW or CALENDAR, your recommendation」 → **CALENDAR**. 까닭: 표가 `bas_dt` 2027-12-31 까지 들고 앞날 줄에 **확정 만기**가 있다 — 실적 막대만 서는 수급 판에는 올릴 자리가 없다. 달력에는 같은 물음의 이웃(`ktb_redemption`)이 이미 있다. ⚠ 앞날 줄의 `bal` 은 마지막 실적 잔액의 복사다(덤프가 안 담는다)."
+  },
+  "infomax.국고통_은행_잔고수량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 은행 보유잔고.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_holdings.py",
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_보험기금_잔고수량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 보험기금 보유잔고.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_holdings.py",
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_투신_잔고수량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 투신 보유잔고.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_holdings.py",
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_외국인_잔고수량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 외국인 보유잔고.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_holdings.py",
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_개인_잔고수량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 개인 보유잔고.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_holdings.py",
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_사모펀드_잔고수량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 사모펀드 보유잔고.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_holdings.py",
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_종금_잔고수량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 종금 보유잔고.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_holdings.py",
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_정부_잔고수량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 정부 보유잔고.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_holdings.py",
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_기타법인_잔고수량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 기타법인 보유잔고.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_holdings.py",
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_전체_순매수거래량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 전체 순매수.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_은행_순매수거래량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 은행 순매수.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_보험기금_순매수거래량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 보험기금 순매수.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_외국인_순매수거래량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 외국인 순매수.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_개인_순매수거래량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 개인 순매수.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_정부_순매수거래량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 정부 순매수.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_종금_순매수거래량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 종금 순매수.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_운용사공모_순매수거래량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 운용사공모 순매수.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_운용사사모_순매수거래량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 운용사사모 순매수.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_src.py"
+   ]
+  },
+  "infomax.국고통_당일대차잔량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 당일대차잔량.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_lending.py"
+   ]
+  },
+  "infomax.국고통_전일대차잔량": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 전일대차잔량.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_lending.py"
+   ]
+  },
+  "infomax.국고통_당일대차거래": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 당일대차거래.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_lending.py"
+   ]
+  },
+  "infomax.국고통_당일대차상환": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "종목별 당일대차상환.",
+   "target": "FLOW 보유",
+   "readers": [
+    "apps/web/scripts/dump_flow_lending.py"
+   ]
+  },
+  "infomax.입찰수급_2년": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "2년 지표물·선매출의 **일별** 투자자 열 열 + 입찰이 있는 날만 응찰률·부분낙찰률·낙찰금리",
+   "target": "CALENDAR 기재부",
+   "readers": [
+    "apps/web/scripts/dump_cal_mof.py"
+   ],
+   "note": "⚠ **D2 에서 `event` 로 잘못 적었다.** 열어 보니 일자당 두 줄(지표·선매출)이 **매일** 선다 — 입찰 결과 열만 입찰일에 찬다. 박자는 daily 다."
+  },
+  "infomax.입찰수급_3년": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "3년 지표물·선매출의 **일별** 투자자 열 열 + 입찰이 있는 날만 응찰률·부분낙찰률·낙찰금리",
+   "target": "CALENDAR 기재부",
+   "readers": [
+    "apps/web/scripts/dump_cal_mof.py"
+   ],
+   "note": "⚠ **D2 에서 `event` 로 잘못 적었다.** 열어 보니 일자당 두 줄(지표·선매출)이 **매일** 선다 — 입찰 결과 열만 입찰일에 찬다. 박자는 daily 다."
+  },
+  "infomax.입찰수급_5년": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "5년 지표물·선매출의 **일별** 투자자 열 열 + 입찰이 있는 날만 응찰률·부분낙찰률·낙찰금리",
+   "target": "CALENDAR 기재부",
+   "readers": [
+    "apps/web/scripts/dump_cal_mof.py"
+   ],
+   "note": "⚠ **D2 에서 `event` 로 잘못 적었다.** 열어 보니 일자당 두 줄(지표·선매출)이 **매일** 선다 — 입찰 결과 열만 입찰일에 찬다. 박자는 daily 다."
+  },
+  "infomax.입찰수급_10년": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "10년 지표물·선매출의 **일별** 투자자 열 열 + 입찰이 있는 날만 응찰률·부분낙찰률·낙찰금리",
+   "target": "CALENDAR 기재부",
+   "readers": [
+    "apps/web/scripts/dump_cal_mof.py"
+   ],
+   "note": "⚠ **D2 에서 `event` 로 잘못 적었다.** 열어 보니 일자당 두 줄(지표·선매출)이 **매일** 선다 — 입찰 결과 열만 입찰일에 찬다. 박자는 daily 다."
+  },
+  "infomax.입찰수급_20년": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "20년 지표물·선매출의 **일별** 투자자 열 열 + 입찰이 있는 날만 응찰률·부분낙찰률·낙찰금리",
+   "target": "CALENDAR 기재부",
+   "readers": [
+    "apps/web/scripts/dump_cal_mof.py"
+   ],
+   "note": "⚠ **D2 에서 `event` 로 잘못 적었다.** 열어 보니 일자당 두 줄(지표·선매출)이 **매일** 선다 — 입찰 결과 열만 입찰일에 찬다. 박자는 daily 다."
+  },
+  "infomax.입찰수급_30년": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "30년 지표물·선매출의 **일별** 투자자 열 열 + 입찰이 있는 날만 응찰률·부분낙찰률·낙찰금리",
+   "target": "CALENDAR 기재부",
+   "readers": [
+    "apps/web/scripts/dump_cal_mof.py"
+   ],
+   "note": "⚠ **D2 에서 `event` 로 잘못 적었다.** 열어 보니 일자당 두 줄(지표·선매출)이 **매일** 선다 — 입찰 결과 열만 입찰일에 찬다. 박자는 daily 다."
+  },
+  "infomax.입찰수급_50년": {
+   "cadence": "daily",
+   "datecol": "일자",
+   "what": "50년 지표물·선매출의 **일별** 투자자 열 열 + 입찰이 있는 날만 응찰률·부분낙찰률·낙찰금리",
+   "target": "CALENDAR 기재부",
+   "readers": [
+    "apps/web/scripts/dump_cal_mof.py"
+   ],
+   "note": "⚠ **D2 에서 `event` 로 잘못 적었다.** 열어 보니 일자당 두 줄(지표·선매출)이 **매일** 선다 — 입찰 결과 열만 입찰일에 찬다. 박자는 daily 다."
+  },
+  "infomax.daily_data_pool_v3": {
+   "cadence": "daily",
+   "datecol": "index",
+   "what": "OIS 1W~10Y · KOFR · CD3개월 · 레포 · 국고·통안·IRS 커브를 한 줄에 담은 일별 풀",
+   "readers": [
+    "apps/web/scripts/dump_curve_src.py"
+   ],
+   "target": "CURVE 금리 · GLOBAL 정책",
+   "note": "★ **원본이다.** 2026-11-26 인벤토리가 OIS/KOFR 을 「`Mirae_DB_통합` 거울에만 있다」고 적었는데 틀렸다 — 열 이름으로 다시 찾으니 `infomax` 에 같은 표가 있다. 거울(`Mirae_DB_통합`·`DB_FI(by ky)`)에도 같은 줄이 있지만 이쪽을 쓴다."
+  },
+  "DB_FI(by ky).크레딧스프레드(daily)": {
+   "cadence": "daily",
+   "datecol": "기준일",
+   "what": "원천이 적어 주는 섹터별 크레딧 스프레드(bp) — 종류 여섯 × 테너 16",
+   "readers": [
+    "apps/web/scripts/dump_curve_src.py"
+   ],
+   "target": "CURVE 크레딧 (증인으로만)",
+   "note": "⚠ **거울을 쓴다** — 「크레딧」이 든 표가 다른 스키마에 0개다(실측 2026-11-26). ⚠⚠ **화면의 셈을 이것으로 갈지 않는다**: 2.5Y 이상은 섹터 다섯 × 테너 일곱이 0.0bp 로 같고, 2Y 아래는 원천이 **통안을 기준선**으로 쓴다(국고가 아니다). 그리고 원천의 「회사채」는 **공모 무보증 AA** 이고 우리 CB1 은 AAA 다. 자세한 근거는 `dump_curve_src.py` 머리말과 `spreads.compare`."
+  },
+  "infomax.통안채_입찰": {
+   "cadence": "event",
+   "datecol": "입찰일",
+   "what": "통안채 입찰·조기환매·정례모집 결과 — 발행예정·낙찰·응찰률",
+   "readers": [
+    "apps/web/scripts/dump_cal_bok.py"
+   ],
+   "target": "CALENDAR 한국은행",
+   "note": "⛔ **2026-04-27 에서 멈췄다**(213일 · 실측 2026-11-26). 지난 입찰은 들었지만 앞날 일정은 없다. 읽는 자가 생겼으므로 【표 박자】가 이 줄을 센다 — 이벤트 표라 빨강은 아니지만 덤프의 `blocked` 가 까닭과 함께 적는다."
+  }
+ },
+ "ignore_dead": {
+  "_": "박자를 넘겼고 **읽는 자가 0** 인 표. 자가 안 본다. 되살리려면 여기서 뺀다.",
+  "infomax.matrix_*": {
+   "last": "2026-01-23",
+   "why": "여덟 표 전부 멈췄다. 후계는 `infomax_API.kofia_siga_matrix`(등급 축까지 있다) — D4 가 그쪽을 쓴다."
+  },
+  "infomax.{공사,카드,캐피탈,통안} 스왑 {스프레드,롤}": {
+   "last": "2024-12-17 ~ 2025-01-03",
+   "why": "여덟 표, 약 700일. 읽는 자 0."
+  },
+  "infomax.단기금리": {
+   "last": "2026-03-20",
+   "why": "251일. 대체는 `check_rp_hist`·`mkt_irs_close`."
+  },
+  "infomax.irs_intra": {
+   "last": "2024-08-08",
+   "why": "840일. 대체는 `irs_infomax.irs_time`."
+  },
+  "infomax.국고통_은행{대여량,차입량}": {
+   "last": "2026-04-28",
+   "why": "212일. 대차는 `국고통_*대차*` 가 산다."
+  },
+  "global_bond.futures_us_*": {
+   "last": "2024-10-10",
+   "why": "여섯 표, 777일. 읽는 자 0."
+  },
+  "kbond.swap{,_daily,_new}": {
+   "last": "2025-02 ~ 2025-03",
+   "why": "대체는 `infomax_API.swap_hist`."
+  }
+ }
+}

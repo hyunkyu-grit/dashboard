@@ -1,0 +1,134 @@
+[
+ {
+  "route": "flow/recap",
+  "vp": "1920x911",
+  "suffix": "",
+  "title": "Investor Monitor",
+  "svg": 37,
+  "canvas": 0,
+  "marks": 79,
+  "painted_px": 58256,
+  "ok": true
+ },
+ {
+  "route": "flow/recap",
+  "vp": "1920x911",
+  "suffix": "",
+  "title": "Position - Dot Plot",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 25,
+  "painted_px": 8453,
+  "ok": true
+ },
+ {
+  "route": "flow/recap",
+  "vp": "1920x911",
+  "suffix": "",
+  "title": "Cumulative 60D and Daily",
+  "svg": 0,
+  "canvas": 11,
+  "marks": 0,
+  "painted_px": 49693,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x911",
+  "suffix": "",
+  "title": "Holdings by Holder",
+  "svg": 28,
+  "canvas": 0,
+  "marks": 40,
+  "painted_px": 57801,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x911",
+  "suffix": "",
+  "title": "Share of Listed Amount - Dot Plot",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 18,
+  "painted_px": 9522,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x911",
+  "suffix": "",
+  "title": "Lending and Maturity Mix - Dot Plot",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 11,
+  "painted_px": 27394,
+  "ok": true
+ },
+ {
+  "route": "flow/recap",
+  "vp": "1920x1080",
+  "suffix": "",
+  "title": "Investor Monitor",
+  "svg": 37,
+  "canvas": 0,
+  "marks": 79,
+  "painted_px": 58256,
+  "ok": true
+ },
+ {
+  "route": "flow/recap",
+  "vp": "1920x1080",
+  "suffix": "",
+  "title": "Position - Dot Plot",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 28,
+  "painted_px": 8531,
+  "ok": true
+ },
+ {
+  "route": "flow/recap",
+  "vp": "1920x1080",
+  "suffix": "",
+  "title": "Cumulative 60D and Daily",
+  "svg": 0,
+  "canvas": 11,
+  "marks": 0,
+  "painted_px": 58565,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x1080",
+  "suffix": "",
+  "title": "Holdings by Holder",
+  "svg": 30,
+  "canvas": 0,
+  "marks": 43,
+  "painted_px": 58661,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x1080",
+  "suffix": "",
+  "title": "Share of Listed Amount - Dot Plot",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 18,
+  "painted_px": 8684,
+  "ok": true
+ },
+ {
+  "route": "flow/holdings",
+  "vp": "1920x1080",
+  "suffix": "",
+  "title": "Lending and Maturity Mix - Dot Plot",
+  "svg": 1,
+  "canvas": 0,
+  "marks": 11,
+  "painted_px": 27730,
+  "ok": true
+ }
+]

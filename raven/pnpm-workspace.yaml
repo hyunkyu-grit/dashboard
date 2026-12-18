@@ -1,0 +1,15 @@
+packages:
+  - 'apps/web'
+  - 'apps/web-astryx'
+  - 'packages/*'
+# Astryx 는 **배포 패키지가 미리 컴파일돼** 온다 — postinstall 을 안 돌려도 `astryx doctor`
+# 가 초록이고 부품 스타일(`astryx.css`)이 다 들어 있다 ⇒ 둘 다 **false**(승인하지 않는다).
+# 승인하면 네트워크를 타는 설치 스크립트가 커밋 게이트 밖에서 돈다. [브리프 2026-11-16]
+allowBuilds:
+  '@astryxdesign/cli': false
+  '@astryxdesign/core': false
+  '@swc/core': true
+minimumReleaseAgeExclude:
+  - '@tanstack/react-virtual@3.14.25'
+  - '@tanstack/virtual-core@3.19.10'
+  - react-resizable-panels@4.16.1

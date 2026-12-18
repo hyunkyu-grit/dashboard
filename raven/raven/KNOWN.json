@@ -1,0 +1,63 @@
+{
+ "screens": {
+  "huginn/t/th_step7_lan|console": "error: Failed to load resource: the server responded with a status of  · huginn-t-console-404-1 [deferred]"
+ },
+ "tips": {
+  "curve/factor": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "curve/curve": "말풍선 없는 그림 2 · curve-curve-chart-tooltip-1 [deferred]",
+  "curve/rates": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "curve/spreads": "말풍선 없는 그림 2 · curve-spreads-chart-tooltip-1 [deferred]",
+  "curve/credit": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "curve/vol": "말풍선 없는 그림 4 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "scan/rv": "말풍선 없는 그림 2 · scan-rv-chart-tooltip-1 [deferred]",
+  "scan/mr": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "flow/holdings": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "cal/events": "말풍선 없는 그림 1 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "cal/moef": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "cal/auction": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "cal/issuance": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "cal/ust": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "cal/policy": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "cal/decisions": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/dash": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/ind": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/korea": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/fin": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/global": "말풍선 없는 그림 4 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/moves": "말풍선 없는 그림 4 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/policy": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/decomp": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/fomc": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/mpc": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "macro/mpclog": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "fx/fx": "말풍선 없는 그림 4 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "fx/ccy": "말풍선 없는 그림 4 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "fx/reer": "말풍선 없는 그림 4 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "fx/basis": "말풍선 없는 그림 4 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "fx/basishist": "말풍선 없는 그림 4 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "fx/commodity": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "fx/gold": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "fx/metal": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "fx/ags": "말풍선 없는 그림 2 · all-chart-tooltip-app-wide-1 [deferred] (전 화면)",
+  "orderbook": "말풍선 없는 그림 1 · orderbook-chart-tooltip-1 [deferred]"
+ },
+ "data": {
+  "curve_src 스프레드 대사": "curve_src 스프레드 대사                원천에 2026-12-07 줄이 없다 — 그날로는 못 댄다 · data-curve-src-spread-recon-1 [deferred]"
+ },
+ "freshness": {
+  "ecos-103Y002": "내용 2026-09-30 · 69일(기대 65) · cal-bok-staleness-1 [deferred]",
+  "ecos-814Y001": "내용 2026-08-31 · 99일(기대 95) · cal-bok-staleness-1 [deferred]",
+  "cd-issue-daily": "내용 2026-11-13 · 17일(기대 2) · cal-bok-staleness-1 [deferred]",
+  "mmf-balance-daily": "내용 2026-11-13 · 17일(기대 2) · cal-bok-staleness-1 [deferred]"
+ },
+ "gap": {
+  "flow.holders": "빈자리 300px (안쪽 916 · 표 616) · flow-holdings-font-and-fit-1 [batch]",
+  "cal.week.releases": "빈자리 593px (안쪽 1068 · 표 475) · cal-events-empty-gap-1 [deferred]",
+  "cal.moef.auctions": "빈자리 383px (안쪽 1051 · 표 668) · cal-moef-font-and-fit-1 [batch]",
+  "macro.policyrates": "빈자리 524px (안쪽 952 · 표 428) · macro-policy-empty-gap-1 [deferred]",
+  "fx.monthly": "빈자리 530px (안쪽 1050 · 표 520) · fx-fx-empty-gap-1 [deferred]",
+  "news.registry": "빈자리 1402px (안쪽 1858 · 표 456) · OWNER 가 바로 면제한 패널 [exempt · 항목 세우지 않음]",
+  "news.discovery": "빈자리 362px (안쪽 1858 · 표 1496) · OWNER 가 바로 면제한 패널 [exempt · 항목 세우지 않음]",
+  "news.health": "빈자리 722px (안쪽 1858 · 표 1136) · OWNER 가 바로 면제한 패널 [exempt · 항목 세우지 않음]"
+ }
+}

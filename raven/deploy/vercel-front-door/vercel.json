@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {"src": "^/v2(?:/.*)?$", "status": 404, "dest": "/404.html"},
+    {"src": "^/kbond(?:/.*)?$", "status": 404, "dest": "/404.html"},
+    {"src": "^/(.*)$", "dest": "https://machine.tailnet.ts.net/$1"}
+  ]
+}

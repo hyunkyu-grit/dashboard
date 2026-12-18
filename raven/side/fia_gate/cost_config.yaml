@@ -1,0 +1,78 @@
+# FIA-Gate 비용 가정 — **자리값. 데스크 확인 필요.**
+#
+# ────────────────────────────────────────────────────────────────────────────
+# 대사 하나를 먼저 적는다 — 내 첫 설계가 오너 규약과 어긋났다.
+# ────────────────────────────────────────────────────────────────────────────
+# 내가 처음 적은 것: 다리마다 왕복 비용을 매기고 `Σ|w_i|·c_i` 로 더한다.
+#   ⇒ 플라이(다리 셋)는 왕복이 3bp 가 된다.
+# 오너가 이미 정한 것: **「1틱(₩10,000) 왕복 = 한 포지션당. 다리 수로 곱하지
+#   않는다. 커브·플라이도 한 포지션이므로 한 왕복이다. 현물·IRS 는 1 rate bp.」**
+#   [OWNER 2026-10-19] — `01_research/ktbf-mft/feedback-trade-cost-one-per-trade.md`
+#   그리고 메모 `feedback-trade-cost-one-per-trade`(2026-10-15):
+#   「아웃라이트·커브·플라이 다 같고 왕복 1bp」.
+# 또 하나의 선례: `krw-bss-r0/specs/LEDGER.md` 의 `FLY_v2_*` 는 **다리 셋에 0.90bp**
+#   왕복을 등록했다 — 이것도 다리합이 아니라 포지션 단위에 가깝다.
+#
+# ⇒ **구속력 있는 것은 오너 규약이다.** `per_position` 을 정본으로 둔다.
+#   다리합(`leg_sum`)은 **버리지 않고 보수적 대조열로 같이 찍는다** — 플라이에서
+#   둘의 차가 3배라 판정이 거기 걸릴 수 있고, 그 사실 자체가 데스크 확인 항목이다.
+# ────────────────────────────────────────────────────────────────────────────
+
+meta:
+  status: PLACEHOLDER
+  label: "to be confirmed by desk"
+  as_of: "2026-11-03"
+  owner_rulings:
+    - "[OWNER 2026-10-19] 선물 1틱(₩10,000) 왕복 = 포지션당. 다리 수로 곱하지 않는다. (ktbf-mft/feedback-trade-cost-one-per-trade.md)"
+    - "[OWNER 2026-10-15] 아웃라이트·커브·플라이 다 같고 왕복 1bp. (memory: feedback-trade-cost-one-per-trade)"
+    - "[OWNER 2026-09-07] 체결비용 편도 0.5bp 고정, 전 상품 — 「실측이 아니라 결정이다」. (03_data/krw-crs/README.md)"
+
+# 어느 모형으로 셈하나. 판정은 `primary` 로 하고 `also_report` 는 같이 찍는다.
+model:
+  primary: per_position      # 오너 규약
+  also_report: [leg_sum]     # 내 분해 — 보수적 대조
+
+per_position:
+  # 「한 포지션 왕복」 — 그 포지션의 **지배적 다리 종류**로 값을 고른다.
+  futures_only_round_trip_ticks: 1.0      # 선물만으로 짜인 포지션(커브·플라이 포함)
+  rate_round_trip_bp: 1.0                 # 현물·IRS 가 섞인 포지션의 왕복 (rate bp)
+  credit_round_trip_bp: 2.0               # 크레딧 현물이 든 포지션
+  crs_round_trip_bp: 3.0                  # CRS 가 든 포지션 — 추정. 판정 근거로 쓰지 않는다.
+
+legs:
+  # `leg_sum` 모형이 쓰는 다리별 «왕복» 값.
+  futures:
+    round_trip_ticks: 1.0
+    tick_points: 0.01      # KRX 국채선물 호가단위. 3년·10년 **둘 다** 0.01,
+                           # 액면 1억원 ⇒ 1틱 = ₩10,000.
+                           # 출처: 03_data/ktb-futures/research/ktbdata.py:27-31,
+                           #       sauron-v2/backend/app/futures.py:265-266,
+                           #       sauron-v2/backend/app/flow.py:337-338
+    note: "1틱의 bp 값은 듀레이션으로 환산한다 — 실측 3Y 0.350bp/틱 · 10Y 0.119bp/틱 (flow.py:531-538)."
+  irs:
+    bid_offer_bp: 1.0
+  crs:
+    bid_offer_bp: 3.0
+    note: "FX 스왑 접근이 전제. 폭은 추정."
+  cash_govt:
+    bid_offer_bp: 1.0
+  cash_credit:
+    bid_offer_bp: 2.0
+    note: "실측 데스크 LCS 0.70bp 왕복 (krw-credit-port/NEXT_PROMPT.md §5). 2.0 은 보수적 자리값."
+
+stress:
+  multipliers: [1.0, 2.0]
+
+# 조달 — 현물 롱의 캐리에 들어간다.
+funding:
+  # 선례가 둘이고 서로 다르다. 둘 다 적고 정본을 고른다.
+  #   krw-bss-r0/data/schema.md 결정 2 · 03_data/krw-crs/README.md : BOK 기준금리 + 10bp
+  #   01_research/krw-curve-rv/src/monitor/carry.py                : 콜 O/N
+  #   01_research/ktb5y-rv/rv/ktb5y_rv.py:321-337                  : CD91
+  primary: "CD91"               # 이 레인의 정본 — 데스크 레포의 가장 가까운 시장 대리
+  spread_bp: 0.0                # CD91 위에 더하는 폭. 0 = 순수 CD91.
+  alternatives: ["call_on", "repo", "bok_base_plus_10bp", "KOFR"]
+  day_count: 365                # ACT/365 **달력일**. 영업일로 세면 금요일 매수가 이틀 공짜가 된다.
+                                #   출처: sauron-v2/backend/app/funding.py:48-52
+  futures_funding_rate: 0.0     # 선물 다리는 조달하지 않는다 (krw-bss-r0/data/schema.md 결정 2)
+  note: "레포 실제 조달금리는 데스크 확인 필요. 레인은 민감도로 네 후보를 다 돌린다."

@@ -1,0 +1,5 @@
+edf574c467af9e23d45dc07e30f3defb  backtest
+13a422166bbd3da72247fdd61a0243d4  sim_base
+804d319f3afeb2f6b218bc1b89952e85  sim_bull
+318ce931dfe750c25fada5e080c66832  sim_bear
+1af6594a03fb1a3fc7fe39ce4fc0be2d  sim_crisis

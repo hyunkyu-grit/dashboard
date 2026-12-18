@@ -1,0 +1,116 @@
+{
+ "risk/backtest#0": [
+  {
+   "t": "Book, typed in",
+   "canvas": 0,
+   "painted": 0,
+   "svg": 6,
+   "marks": 10
+  }
+ ],
+ "risk/backtest#1": [
+  {
+   "t": "Cumulative P&L (만원)",
+   "canvas": 7,
+   "painted": 30521,
+   "svg": 0,
+   "marks": 0
+  },
+  {
+   "t": "Result",
+   "canvas": 0,
+   "painted": 0,
+   "svg": 4,
+   "marks": 8
+  },
+  {
+   "t": "Drawdown (만원)",
+   "canvas": 7,
+   "painted": 6110,
+   "svg": 0,
+   "marks": 0
+  }
+ ],
+ "risk/backtest#2": [
+  {
+   "t": "P&L by row (만원)",
+   "canvas": 0,
+   "painted": 0,
+   "svg": 16,
+   "marks": 32
+  },
+  {
+   "t": "Component waterfall (만원)",
+   "canvas": 0,
+   "painted": 0,
+   "svg": 1,
+   "marks": 7
+  }
+ ],
+ "risk/backtest#3": [
+  {
+   "t": "Reconciliation by tenor",
+   "canvas": 0,
+   "painted": 0,
+   "svg": 480,
+   "marks": 954
+  }
+ ],
+ "risk/sim#0": [
+  {
+   "t": "Book, typed in",
+   "canvas": 0,
+   "painted": 0,
+   "svg": 5,
+   "marks": 2
+  }
+ ],
+ "risk/sim#1": [
+  {
+   "t": "Scenarios",
+   "canvas": 0,
+   "painted": 0,
+   "svg": 4,
+   "marks": 4
+  },
+  {
+   "t": "Shock curve, Base",
+   "canvas": 7,
+   "painted": 5867,
+   "svg": 0,
+   "marks": 0
+  },
+  {
+   "t": "Edit, Base",
+   "canvas": 0,
+   "painted": 0,
+   "svg": 2,
+   "marks": 1
+  },
+  {
+   "t": "Path (bp)",
+   "canvas": 7,
+   "painted": 6487,
+   "svg": 0,
+   "marks": 0
+  }
+ ],
+ "risk/sim#2": [
+  {
+   "t": "Results (만원)",
+   "canvas": 7,
+   "painted": 31041,
+   "svg": 16,
+   "marks": 32
+  }
+ ],
+ "risk/sim#3": [
+  {
+   "t": "Detail, Base (만원)",
+   "canvas": 0,
+   "painted": 0,
+   "svg": 1,
+   "marks": 6
+  }
+ ]
+}

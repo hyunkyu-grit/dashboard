@@ -1,0 +1,26 @@
+# 줄끝 — Windows 에서 가장 조용히 아픈 자리.
+#
+# Git for Windows 기본이 `autocrlf=true` 라 체크아웃 때 전부 CRLF 가 된다. 그 상태로
+# Biome 의 `lineEnding: "lf"` 를 돌리면 **모든 파일이 포맷 실패**로 뜬다. 그래서 텍스트는
+# LF 로 못박는다.
+#
+# .ps1 만 반대다 — PowerShell 5.1 은 BOM 없는 .ps1 을 CP949 로 읽어서
+# **깨진 한글 주석이 개행을 삼키고 다음 코드 줄까지 주석으로 먹는다**(2026-10-20 실측).
+# rc 0 으로 조용히 틀린 답을 내므로 CRLF + BOM 을 유지한다.
+* text=auto eol=lf
+
+*.ps1 text eol=crlf working-tree-encoding=UTF-8
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 바이너리 — 손대지 않는다
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.parquet binary
+*.xlsx binary
+*.jks binary

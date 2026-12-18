@@ -1,0 +1,33 @@
+#!/bin/sh
+# 밀기 전에 **올리는 커밋 전부**에서 샌 것을 찾는다. 마지막 트리만 보지 않는다.
+#
+# 새 클론에서 한 번 켠다:
+#   git config core.hooksPath .githooks
+#
+# 왜 있나. 2026-12-17 에 올라간 커밋 하나('docs: Drop the DB account request and
+# name the tables')가 이 PC 의 윈도 사용자 경로를 한 줄 담고 있었다. 바로 다음
+# 커밋이 치환본으로 덮어서 **트리는 깨끗했고** 그때 돌린 검사도 마지막 트리만
+# 봤기 때문에 0 이었다. 끊긴 내용은 해시를 아는 사람에게 열린다. 다시 그 모양이
+# 못 올라가게 여기서 막는다.
+#
+# ⚠ 그 커밋을 **해시로 적지 않는다**. 2026-12-18 11:10 오너 결정으로 그날의
+#   역사를 한 번 다시 썼고 그 해시는 사라졌다. 날짜와 제목은 다시 써도 남는다.
+#
+# 검사기는 이 저장소 **밖**에 산다(scrub_rules 를 내보내기와 함께 쓴다).
+# 기본 자리는 클론의 한 단 위다. 다르면 PUBLIC_EXPORT_DIR 로 준다.
+# 못 찾으면 **밀지 않는다** — 조용히 통과시키지 않는다.
+top=$(git rev-parse --show-toplevel)
+scan="${PUBLIC_EXPORT_DIR:-$top/..}/prepush_leak_scan.py"
+if [ ! -f "$scan" ]; then
+  echo "pre-push: 검사기를 못 찾았다: $scan" >&2
+  echo "pre-push: 찾을 때까지 밀지 않는다. PUBLIC_EXPORT_DIR 를 주면 된다." >&2
+  exit 1
+fi
+rc=0
+zero=0000000000000000000000000000000000000000
+while read -r lref lsha rref rsha; do
+  [ "$lsha" = "$zero" ] && continue
+  if [ "$rsha" = "$zero" ]; then range="$lsha"; else range="$rsha..$lsha"; fi
+  python "$scan" "$top" "$range" || rc=1
+done
+exit $rc

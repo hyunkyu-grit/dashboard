@@ -1,0 +1,685 @@
+{
+ "_": "레지스트리 — 값 하나의 정의가 사는 단 하나의 자리. 이 파일이 정본이다.",
+ "_읽는곳": [
+  "apps/web/lib/registry.ts (타입+로더)",
+  "02_apps/imx-brief (같은 파일을 읽는다)"
+ ],
+ "_색": "계열색은 여기 없다 — 지도는 apps/web/components/charts/series.ts 하나이고 값은 globals.css 다.",
+ "_영어레이블": "label 이 null = 아직 안 정했다(오너 검토 대기). 「없다」가 아니다 — 화면은 labelKo 를 쓴다.",
+ "version": 1,
+ "updated": "2026-11-05",
+ "direction": {
+  "rate": "down-good",
+  "price": "up-good",
+  "unknown": "none",
+  "curve": "magnitude"
+ },
+ "staleMultiple": 2,
+ "cadenceSpanBusinessDays": {
+  "intraday": 1,
+  "daily": 1,
+  "weekly": 5,
+  "monthly": 21
+ },
+ "kinds": {
+  "rateLevel": {
+   "unit": "%",
+   "decimals": 3,
+   "signed": false,
+   "direction": "rate",
+   "cadence": "daily"
+  },
+  "spreadLevel": {
+   "unit": "bp",
+   "decimals": 1,
+   "signed": false,
+   "direction": "rate",
+   "cadence": "daily"
+  },
+  "changeBp": {
+   "unit": "bp",
+   "decimals": 1,
+   "signed": true,
+   "direction": "rate",
+   "cadence": "daily"
+  },
+  "curveChangeBp": {
+   "unit": "bp",
+   "decimals": 1,
+   "signed": true,
+   "direction": "curve",
+   "cadence": "daily"
+  },
+  "price": {
+   "unit": "",
+   "decimals": 3,
+   "signed": false,
+   "direction": "price",
+   "cadence": "intraday"
+  },
+  "ratio": {
+   "unit": "x",
+   "decimals": 2,
+   "signed": false,
+   "direction": "unknown",
+   "cadence": "daily"
+  },
+  "zscore": {
+   "unit": "z",
+   "decimals": 2,
+   "signed": true,
+   "direction": "unknown",
+   "cadence": "daily"
+  },
+  "sigma": {
+   "unit": "σ",
+   "decimals": 2,
+   "signed": false,
+   "direction": "unknown",
+   "cadence": "daily"
+  }
+ },
+ "creditCodes": [
+  "KTB",
+  "MSB",
+  "SPB",
+  "KDB",
+  "BD",
+  "CARD",
+  "OFB",
+  "CB1"
+ ],
+ "series": {
+  "ust-10y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "미국 10년",
+   "sources": [
+    "macro_bbg.json",
+    "treasury_cmt"
+   ],
+   "override": {
+    "decimals": 2,
+    "changeDecimals": 0,
+    "reason": "대체 원천 `treasury_cmt` 가 2자리까지만 준다 — 불변식이 이것을 세므로 이 까닭은 군더더기다 [OWNER 2026-11-05]"
+   }
+  },
+  "nasdaq": {
+   "kind": "price",
+   "label": null,
+   "labelKo": "나스닥",
+   "sources": [
+    "today_snapshot.json"
+   ]
+  },
+  "ust-2y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "미국 2년",
+   "sources": [
+    "macro_bbg.json",
+    "treasury_cmt"
+   ],
+   "override": {
+    "decimals": 2,
+    "changeDecimals": 0,
+    "reason": "대체 원천 `treasury_cmt` 가 2자리까지만 준다 — 불변식이 이것을 세므로 이 까닭은 군더더기다 [OWNER 2026-11-05]"
+   }
+  },
+  "ust-30y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "미국 30년",
+   "sources": [
+    "macro_bbg.json",
+    "treasury_cmt"
+   ],
+   "override": {
+    "decimals": 2,
+    "changeDecimals": 0,
+    "reason": "대체 원천 `treasury_cmt` 가 2자리까지만 준다 — 불변식이 이것을 세므로 이 까닭은 군더더기다 [OWNER 2026-11-05]"
+   }
+  },
+  "spx": {
+   "kind": "price",
+   "label": null,
+   "labelKo": "S&P 500",
+   "sources": [
+    "today_snapshot.json"
+   ]
+  },
+  "ktb-fut-3y": {
+   "kind": "price",
+   "label": null,
+   "labelKo": "국채선물 3년",
+   "sources": [
+    "today_snapshot.json"
+   ]
+  },
+  "ktb-fut-10y": {
+   "kind": "price",
+   "label": null,
+   "labelKo": "국채선물 10년",
+   "sources": [
+    "today_snapshot.json"
+   ]
+  },
+  "usdkrw": {
+   "kind": "price",
+   "label": null,
+   "labelKo": "달러원",
+   "sources": [
+    "fx_bbg.json"
+   ]
+  },
+  "kospi": {
+   "kind": "price",
+   "label": null,
+   "labelKo": "코스피",
+   "sources": [
+    "today_snapshot.json"
+   ]
+  },
+  "kosdaq": {
+   "kind": "price",
+   "label": null,
+   "labelKo": "코스닥",
+   "sources": [
+    "today_snapshot.json"
+   ]
+  },
+  "brent": {
+   "kind": "price",
+   "label": null,
+   "labelKo": "브렌트",
+   "sources": [
+    "fx_bbg.json"
+   ]
+  },
+  "curve-today": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "커브 today",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "curve-1w": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "커브 1w",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "curve-1m": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "커브 1m",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "curve-1y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "커브 1y",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "sec-KTB": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "국고채",
+   "sources": [
+    "credit_curve.json"
+   ]
+  },
+  "sec-MSB": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "통안",
+   "sources": [
+    "credit_curve.json"
+   ]
+  },
+  "sec-SPB": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "공사채",
+   "sources": [
+    "credit_curve.json"
+   ]
+  },
+  "sec-KDB": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "특은채",
+   "sources": [
+    "credit_curve.json"
+   ]
+  },
+  "sec-BD": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "은행채",
+   "sources": [
+    "credit_curve.json"
+   ]
+  },
+  "sec-CARD": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "카드AA+",
+   "sources": [
+    "credit_curve.json"
+   ]
+  },
+  "sec-OFB": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "캐피탈AA-",
+   "sources": [
+    "credit_curve.json"
+   ]
+  },
+  "sec-CB1": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "회사채AAA",
+   "sources": [
+    "credit_curve.json"
+   ]
+  },
+  "ktb-6m": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 6개월",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-9m": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 9개월",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-1y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 1년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-1.5y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 1.5년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-2y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 2년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-3y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 3년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-5y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 5년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-7y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 7년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-10y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 10년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-20y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 20년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-30y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 30년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ktb-50y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "국고 50년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "irs-6m": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "IRS 6개월",
+   "sources": [
+    "risk.json"
+   ]
+  },
+  "irs-9m": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "IRS 9개월",
+   "sources": [
+    "risk.json"
+   ]
+  },
+  "irs-1y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "IRS 1년",
+   "sources": [
+    "risk.json"
+   ]
+  },
+  "irs-1.5y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "IRS 1.5년",
+   "sources": [
+    "risk.json"
+   ]
+  },
+  "irs-2y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "IRS 2년",
+   "sources": [
+    "risk.json"
+   ]
+  },
+  "irs-3y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "IRS 3년",
+   "sources": [
+    "risk.json"
+   ]
+  },
+  "irs-5y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "IRS 5년",
+   "sources": [
+    "risk.json"
+   ]
+  },
+  "irs-7y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "IRS 7년",
+   "sources": [
+    "risk.json"
+   ]
+  },
+  "irs-10y": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "IRS 10년",
+   "sources": [
+    "risk.json"
+   ]
+  },
+  "sp-3s10s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "커브 3S10S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "sp-2s10s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "커브 2S10S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "sp-5s10s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "커브 5S10S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "sp-10s30s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "커브 10S30S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "sp-3s5s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "커브 3S5S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "sp-2s5s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "커브 2S5S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "sp-2s3s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "커브 2S3S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "fly-1s2s3s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "플라이 1S2S3S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "fly-2s3s5s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "플라이 2S3S5S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "fly-2s5s10s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "플라이 2S5S10S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "fly-3s5s10s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "플라이 3S5S10S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "fly-5s10s30s": {
+   "kind": "curveChangeBp",
+   "label": null,
+   "labelKo": "플라이 5S10S30S",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "bss-1y": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "BSS 1년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "bss-2y": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "BSS 2년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "bss-3y": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "BSS 3년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "bss-5y": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "BSS 5년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "bss-10y": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "BSS 10년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "fsw-3y": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "FSW 3년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "fsw-10y": {
+   "kind": "spreadLevel",
+   "label": null,
+   "labelKo": "FSW 10년",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "sigma20": {
+   "kind": "sigma",
+   "label": null,
+   "labelKo": "σ20",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "sigma250": {
+   "kind": "sigma",
+   "label": null,
+   "labelKo": "σ250",
+   "sources": [
+    "curve_hist.json"
+   ]
+  },
+  "ecos-901Y009": {
+   "kind": "rateLevel",
+   "label": null,
+   "labelKo": "한국 소비자물가 전년동월",
+   "sources": [
+    "macro_core.json"
+   ],
+   "override": {
+    "decimals": 2,
+    "reason": "원천이 지수(2020=100)이고 그 지수가 소수 2 다 — 전년동월비를 3 자리로 적으면 없는 자리를 지어낸다. 불변식 ⑧ 이 이것을 센다"
+   },
+   "used": false,
+   "usedWhere": "snapshot-only",
+   "why": "최신값 스냅샷 한 칸(GLOBAL › Policy & Macro 의 Macro Snapshot · KR 물가)에만 쓴다 [OWNER 2026-11-26 B2]. ECOS 901Y009 는 한은 공표 일정표에 공표 행이 없어 공표 시각을 증명할 수 없다(scripts/dump_macro_core.py 의 embargo_gate 가 unscheduled 로 본다). 스냅샷은 과거로 되감지 않아 미래참조가 생길 자리가 없어서 예외를 뒀고, 되감는 소비자(백테스트·신호·사전등록 레인)는 이 통계를 쓰지 않는다 — used 가 거짓인 까닭이 그것이다. 값과 함께 기준월을 반드시 적는다"
+  }
+ },
+ "_갈래": "쓰는 계열이 0 인 갈래도 둔다(changeBp·ratio·zscore) — 규칙과 맞으면 남긴다. 규칙을 어기면 뺀다: `pct`(단위 % · 소수 1)가 「수익률 % 3」과 어긋나 2026-11-05 에 뺐다. 「비중·백분율」 갈래가 필요해지면 **오너 결정**으로 더한다.",
+ "_소수": "[OWNER 2026-11-05] **소수는 계열별이고 단위 규칙은 «기본값»이다 — 법이 아니다.** 계열이 기본값과 다를 수 있으나 그 항목은 **까닭 한 줄**을 들고 있어야 한다(override.reason). 까닭 없는 override 는 실패다. ⚠ **덧붙이지 않는다(never pad).** 원천이 더 정밀하면 선언한 소수로 **내림**하고, 덜 정밀하면 **0 을 채워 올리지 않는다** — 채운 자리는 진짜 자리와 구별할 수 없다.",
+ "sources": {
+  "today_snapshot.json": {
+   "precision": 3,
+   "what": "bbg_data.timeseries + store_clean — 소수 3"
+  },
+  "curve_hist.json": {
+   "precision": 3,
+   "what": "bbg_data.timeseries(금리-한국) + credit_matrix — 소수 3"
+  },
+  "credit_curve.json": {
+   "precision": 3,
+   "what": "sim_portfolio.credit_matrix — 소수 3"
+  },
+  "risk.json": {
+   "precision": 3,
+   "what": "레거시 :8200 surface3d·dv01 — 소수 3"
+  },
+  "macro_bbg.json": {
+   "precision": 3,
+   "what": "bbg_data.timeseries 전계열 — 소수 3"
+  },
+  "fx_bbg.json": {
+   "precision": 3,
+   "what": "bbg_data.timeseries 환율·커머디티 — 소수 3"
+  },
+  "macro_core.json": {
+   "precision": 2,
+   "what": "ECOS 901Y009 소비자물가지수(2020=100) — **지수가 소수 2** 라 거기서 낸 전년동월비도 2 가 천장이다. 이 파일의 다른 묶음(원화 시장금리 등)은 레지스트리에 등재된 계열이 아직 없다"
+  },
+  "treasury_cmt": {
+   "precision": 2,
+   "what": "treasury.gov CMT 대체 — **소수 2까지만** 준다"
+  }
+ },
+ "_원천": "precision = 그 원천이 **실제로 줄 수 있는** 소수 자리. 불변식: 계열은 **제 원천 중 가장 거친 것**보다 더 고운 소수를 선언할 수 없다 [OWNER 2026-11-05]. 정밀도를 안 적은 원천은 **실패**다 — 모르면 재서 적는다.",
+ "_sources순서": "★★★ **목록 순서 = 되돌아가는 순서(fallback order)** 다. `sources[0]` 은 **주 원천의 «선언»**(primarySource)이고 **그날 실제로 값을 준 원천이 아니다** — 주 원천이 비는 날 뒤의 것이 값을 주고, 소수가 2 로 통일돼 있으니 **수가 똑같아서 눈으로는 안 잡힌다**. ⇒ 「어느 원천이 실제로 줬나」는 **읽을 때 기록한다**(`apps/web/lib/data.ts` 의 `resolve()` 가 `source` 칸에 적는다). 레지스트리는 **선언**만 들고, 사실은 읽는 쪽이 든다."
+}

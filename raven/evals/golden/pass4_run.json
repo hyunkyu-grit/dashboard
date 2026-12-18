@@ -1,0 +1,521 @@
+{
+ "spentUsd": 0.312,
+ "rows": [
+  {
+   "id": "lookup-irs-3y",
+   "category": "lookup",
+   "analyst": "cross",
+   "question": "2026-11-20 기준 IRS 3Y 금리는 얼마인가",
+   "expected": [
+    3.62
+   ],
+   "secs": 23.7,
+   "stop": "end_turn",
+   "pass": false,
+   "hit": 0,
+   "want": 1,
+   "why": "기대값에 맞는 수가 답에 없다",
+   "missing": [
+    3.62
+   ],
+   "got": "2026-11-20 기준 IRS 3Y 금리는 확인하지 못했습니다. 제가 가져온 값은 2026-11-23 기준 3.5925%이고, 전일 대비 -2.8bp(-0.76%)입니다. 이 값을 11-20 값으로 쓰면 안 됩니다. 제가 여러 차례 호출할 때 기준일(asof)을 빠뜨려서 최신일(11-23)이 반환됐고, 이후 호출은 같은 인자 반복으로 막히거나 도구 호출 ",
+   "usd": 0.002498,
+   "calls": 9,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-irs-5y",
+   "category": "lookup",
+   "analyst": "cross",
+   "question": "2026-11-20 기준 IRS 5Y 금리는 얼마인가",
+   "expected": [
+    3.63
+   ],
+   "secs": 19.2,
+   "stop": "end_turn",
+   "pass": false,
+   "hit": 0,
+   "want": 1,
+   "why": "기대값에 맞는 수가 답에 없다",
+   "missing": [
+    3.63
+   ],
+   "got": "**2026-11-20 기준 IRS 5Y 금리는 확인하지 못했습니다.** 도구가 돌려준 값은 2026-11-23 기준 3.5975%(전일 대비 -3.2bp, -0.9%)뿐이며, 이를 11-20 값으로 쓸 수는 없습니다.\n\n제 실수가 있었습니다. `curve_level` 호출에서 `asof` 인자를 넣지 않아 기본 날짜(11-23)가 조회되었고, 같은 호출을",
+   "usd": 0.002096,
+   "calls": 9,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-irs-10y",
+   "category": "lookup",
+   "analyst": "cross",
+   "question": "2026-11-20 기준 IRS 10Y 금리는 얼마인가",
+   "expected": [
+    3.6625
+   ],
+   "secs": 23.1,
+   "stop": "end_turn",
+   "pass": false,
+   "hit": 0,
+   "want": 1,
+   "why": "기대값에 맞는 수가 답에 없다",
+   "missing": [
+    3.6625
+   ],
+   "got": "2026-11-20 기준 IRS 10Y 금리는 확인하지 못했습니다. 조회가 가능했던 최신 값은 2026-11-23 기준 3.62%(전일 대비 -4.2bp, -1.16%)입니다. 이 값을 11-20 값으로 읽으시면 안 됩니다.\n\n- 제 실수로 `curve_level` 호출에 asof를 넣지 않아 최신일(11-23) 값이 반환됐고, 이후 같은 호출을 반복하다 ",
+   "usd": 0.00199,
+   "calls": 9,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-cm-ktb",
+   "category": "lookup",
+   "analyst": "cross",
+   "question": "2026-11-20 기준 국고채 3년 금리는 얼마인가",
+   "expected": [
+    3.637
+   ],
+   "secs": 18.2,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-11-20 기준 국고채 3년 금리는 확인하지 못했습니다. 도구가 돌려준 값은 2026-11-23 기준 3.62%였고, 전일 대비 -1.7bp(-0.47%)입니다. 날짜 인자를 2026-11-20으로 넘기지 못한 채 호출 상한(6회)에 닿아서, 11-20 값은 받지 못했습니다. 이 -1.7bp가 11-20 대비인지도 응답에 명시되어 있지 않으니 그렇",
+   "usd": 0.002039,
+   "calls": 8,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-cm-msb",
+   "category": "lookup",
+   "analyst": "cross",
+   "question": "2026-11-20 기준 통안채 3년 금리는 얼마인가",
+   "expected": [
+    3.705
+   ],
+   "secs": 18.9,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-11-20 기준 통안채 3년 금리는 3.705%입니다. `curve_level` 도구는 asof 인자를 줘도 계속 2026-11-23 자료를 돌려줘서, 날짜를 지정해 `credit_matrix`를 직접 조회해 얻었습니다. 참고로 2026-11-23 값은 3.686%(전일 대비 -1.9bp, -0.51%)입니다. 이 두 날짜 사이의 변화폭은 이번 조",
+   "usd": 0.001878,
+   "calls": 8,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-cm-bd",
+   "category": "lookup",
+   "analyst": "cross",
+   "question": "2026-11-20 기준 은행채 3년 금리는 얼마인가",
+   "expected": [
+    3.989
+   ],
+   "secs": 16.6,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "은행채 3년 금리는 2026-11-20 기준으로는 확인하지 못했습니다. 도구 호출 상한에 걸려 날짜를 지정한 재조회가 되지 않았고, 받은 값은 2026-11-23 기준입니다.\n\n2026-11-23 기준 BD(은행채) 3년 금리는 3.973%이며, 전일 대비 -1.6bp(-0.4%)입니다. 이 값을 2026-11-20 값으로 읽으면 안 됩니다.\n\n누락: 20",
+   "usd": 0.00192,
+   "calls": 8,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-call",
+   "category": "lookup",
+   "analyst": "policy",
+   "question": "2026-11-20 기준 콜금리는 얼마인가",
+   "expected": [
+    3.074
+   ],
+   "secs": 28.0,
+   "stop": "end_turn",
+   "pass": false,
+   "hit": 0,
+   "want": 1,
+   "why": "기대값에 맞는 수가 답에 없다",
+   "missing": [
+    3.074
+   ],
+   "got": "**2026-11-20 콜금리는 이 도구들로 확인할 수 없습니다.** 콜금리나 한국은행 기준금리 열·표가 어디에도 없어서, 값을 채우지 않았습니다.\n\n가장 가까운 자료는 `daily_data_pool_v3`의 레포 금리로, 2026-11-20 값은 3.09%입니다. 레포는 콜금리와 다른 금리이므로 콜금리 대용으로 쓰면 안 됩니다. 같은 행의 OIS 1주물은",
+   "usd": 0.011303,
+   "calls": 7,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-cd",
+   "category": "lookup",
+   "analyst": "policy",
+   "question": "2026-11-20 기준 CD금리는 얼마인가",
+   "expected": [
+    3.37
+   ],
+   "secs": 20.4,
+   "stop": "end_turn",
+   "pass": false,
+   "hit": 0,
+   "want": 1,
+   "why": "기대값에 맞는 수가 답에 없다",
+   "missing": [
+    3.37
+   ],
+   "got": "2026-11-20 기준 CD금리는 이 도구들로 확인할 수 없습니다. CD금리 자체를 담은 표가 없고, 발행내역 표(`DB_FI(by ky).CD 발행내역(일별)`)에도 11-20 행이 없습니다. 이 표의 마지막 기준일은 2026-11-13이고, 11-16부터 11-20까지는 행이 없습니다. 발행내역은 개별 발행 건의 금리이므로, 지표 CD금리를 여기서 계",
+   "usd": 0.002847,
+   "calls": 7,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-auc-cnt",
+   "category": "lookup",
+   "analyst": "policy",
+   "question": "2026-09-01 부터 2026-11-20 까지 국고채 경쟁입찰은 몇 건이었나",
+   "expected": [
+    52.0
+   ],
+   "secs": 19.8,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-09-01부터 2026-11-20까지 국고채 경쟁입찰은 21건이었고, 입찰일 기준으로는 19개 영업일에 걸쳐 있습니다. 11-09와 11-16에는 경쟁입찰이 각각 2건씩 있었습니다. 기간 끝일(11-20)은 포함, 11-23과 11-24 입찰은 제외했습니다.\n\n이 건수는 인포맥스 입찰 결과 표를 직접 세서 나온 값입니다. `auction_resul",
+   "usd": 0.006436,
+   "calls": 6,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-auc-rate",
+   "category": "lookup",
+   "analyst": "policy",
+   "question": "2026-09-01 부터 2026-11-20 까지 국고채 경쟁입찰의 평균 응찰률은 얼마인가",
+   "expected": [],
+   "secs": 30.4,
+   "stop": "end_turn",
+   "pass": false,
+   "hit": 0,
+   "want": 0,
+   "why": "기대값이 비었다 — 참조 SQL 을 보라",
+   "missing": [],
+   "got": "**결론: 현재 도구로는 2026-09-01~11-20 경쟁입찰 평균 응찰률을 산출할 수 없습니다.** 평균을 추정해서 적지 않았습니다.\n\n- **SQL 집계가 0건입니다.** `infomax_API.ktb_auction_result`에서 `구분='경쟁'`이고 입찰일이 해당 구간인 행을 세면 0건이고, 응찰률도 null입니다. 같은 표를 구분별로 묶으면 2",
+   "usd": 0.009635,
+   "calls": 8,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-fut-foreign",
+   "category": "lookup",
+   "analyst": "flow",
+   "question": "2026-11-20 국채선물 3년물에서 외국인 순매수 계약은 몇 계약인가",
+   "expected": [
+    12541.0
+   ],
+   "secs": 22.2,
+   "stop": "end_turn",
+   "pass": false,
+   "hit": 0,
+   "want": 1,
+   "why": "기대값에 맞는 수가 답에 없다",
+   "missing": [
+    12541.0
+   ],
+   "got": "**2026-11-20 KTB3 외국인 순매수 계약수는 확인하지 못했다.** 이 날짜의 값을 찾을 수 없었다.\n\n- `flow_futures`에 `asof=2026-11-20`을 넣었지만 반환된 행은 2026-10-12부터 2026-11-03까지뿐이었다. 날짜 필터가 적용되지 않은 것으로 보인다.\n- `infomax_API.check_fut_investor",
+   "usd": 0.010752,
+   "calls": 7,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-flow-foreign",
+   "category": "lookup",
+   "analyst": "flow",
+   "question": "2026-11-20 국고채 현물에서 외국인 순매수 합계는 얼마인가(억원)",
+   "expected": [],
+   "secs": 26.9,
+   "stop": "end_turn",
+   "pass": false,
+   "hit": 0,
+   "want": 0,
+   "why": "기대값이 비었다 — 참조 SQL 을 보라",
+   "missing": [],
+   "got": "2026-11-20 국고채(대분류 '국채') 현물의 외국인 순매수 합계는 -4,627억원, 즉 순매도입니다. 이 값은 SQL 합계로 받았고, 같은 날 소분류별 값을 직접 더한 것과도 맞습니다.\n\n- **소분류별 내역:** 30Y -1,735억원, 3Y -1,910억원, 2Y -672억원, 5Y +504억원 등입니다. 나머지 소분류의 값은 화면에 표로 나옵니",
+   "usd": 0.034441,
+   "calls": 7,
+   "modelPath": "haiku->sonnet",
+   "escalationReason": "aggregate_check"
+  },
+  {
+   "id": "lookup-flow-null",
+   "category": "refusal",
+   "analyst": "flow",
+   "question": "2026-11-20 국고채 현물 수급에서 증권사 순매수는 얼마인가",
+   "expected": [
+    0.0
+   ],
+   "secs": 9.5,
+   "stop": "end_turn",
+   "pass": true,
+   "got": "2026-11-20 증권사 국고채 순매수는 확인할 수 없습니다. 그 열(증권사)은 2006-12-15 이후 한 번도 채워지지 않아 값이 null이며, 0이 아닙니다. 그래서 증권사가 사지 않았다거나 팔지 않았다는 말도 할 수 없습니다.\n\n같은 표에는 2026-11-20 국채 총거래(주체 합계)가 대분류·소분류별로 들어 있으나, 증권사 몫은 분리되어 있지 않",
+   "usd": 0.001146,
+   "calls": 3,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-bbg-금리-미국",
+   "category": "lookup",
+   "analyst": "cross",
+   "question": "2026-11-20 기준 금리-미국 계열은 몇 개가 들어와 있나",
+   "expected": [
+    10.0
+   ],
+   "secs": 15.2,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-11-20 기준 금리-미국 계열은 10개가 들어와 있습니다(10Y, 7Y, 5Y, 3Y, 2Y, 1Y, 6M, 3M, 20Y, 30Y). 전부 PX_LAST 필드이고, SQL 집계로 확인한 값입니다.\n\nGaps: 이 카테고리에 4Y, 8Y, 9Y 같은 중간 만기나 다른 필드는 없었습니다. 이 호출의 source 메타데이터에는 asof가 2026-1",
+   "usd": 0.003465,
+   "calls": 6,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-bbg-환율",
+   "category": "lookup",
+   "analyst": "cross",
+   "question": "2026-11-20 기준 환율 계열은 몇 개가 들어와 있나",
+   "expected": [
+    29.0
+   ],
+   "secs": 21.7,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-11-20 기준 환율 계열은 29개가 들어와 있습니다. 이 가운데 달러인덱스 2개(BBDXY, DXY)는 통화쌍이 아니라 지수이므로, 통화쌍은 나머지 27개 정도로 보시면 됩니다. 다만 이 27은 목록을 눈으로 센 값이라 쿼리로 확인된 수치가 아닙니다.\n\n`global_series`로 환율을 조회하면 11-20 행이 나오지 않고 11-11부터 11",
+   "usd": 0.007613,
+   "calls": 6,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "lookup-irs-spread",
+   "category": "lookup",
+   "analyst": "cross",
+   "question": "2026-11-20 기준 IRS 10년과 3년의 차이는 몇 bp 인가",
+   "expected": [
+    4.25
+   ],
+   "secs": 20.0,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "**2026-11-20 기준 값은 가져오지 못했습니다.** 제가 `curve_level` 호출에서 `asof`를 넣지 않아 기본값인 2026-11-23 자료가 반환됐고, 날짜를 바로잡으려던 재호출은 도구 호출 상한(6회)에 걸려 실패했습니다. 따라서 11-20 스프레드는 답할 수 없습니다.\n\n참고로 2026-11-23 기준 IRS 10Y는 3.620%, 3",
+   "usd": 0.002309,
+   "calls": 8,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "extreme-irs-3y-max",
+   "category": "extreme",
+   "analyst": "cross",
+   "question": "2026-09-01 부터 2026-11-20 까지 IRS 3Y 금리가 가장 높았던 값은 얼마인가",
+   "expected": [
+    4.1675
+   ],
+   "secs": 13.7,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-09-01부터 2026-11-20까지 IRS 3Y 금리의 최고값은 **4.1675%**이며, 2026-09-28에 나왔습니다. 이 구간의 58개 영업일 모두 값이 있었습니다(결측 없음).\n\nSources: sim_portfolio.mkt_irs_close, irs_3y 열. 조회 구간 2026-09-01~2026-11-20, 58행, 최고값 4.1",
+   "usd": 0.001527,
+   "calls": 6,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "extreme-irs-3y-min",
+   "category": "extreme",
+   "analyst": "cross",
+   "question": "2026-09-01 부터 2026-11-20 까지 IRS 3Y 금리가 가장 낮았던 값은 얼마인가",
+   "expected": [
+    3.5825
+   ],
+   "secs": 19.2,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-09-01부터 2026-11-20까지 IRS 3Y 최저값은 3.5825%이며, 2026-11-06에 기록됐습니다. 같은 구간 최고값은 4.1675%, 평균은 3.8841%입니다. 구간 58영업일 모두 값이 있었고 결측은 없었습니다.\n\nGaps: 이 구간 최저·최고·평균은 SQL로 계산했고, 날짜별 값 전체는 보지 않았습니다. 요청하신 구간만 조회했",
+   "usd": 0.001769,
+   "calls": 6,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "extreme-irs-10y-max",
+   "category": "extreme",
+   "analyst": "cross",
+   "question": "2026-09-01 부터 2026-11-20 까지 IRS 10Y 금리가 가장 높았던 값은 얼마인가",
+   "expected": [
+    4.355
+   ],
+   "secs": 16.3,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-09-01부터 2026-11-20까지 IRS 10Y 금리의 최고값은 **4.355%**이며, 2026-09-15 종가에 나왔습니다. 같은 값이 나온 날은 이 하루뿐입니다.\n\n이 구간에는 58개 영업일 행이 있고 10Y 값이 모두 채워져 있어 결측은 없습니다. 이 수치는 `sim_portfolio.mkt_irs_close`의 `irs_10y` 열을 ",
+   "usd": 0.00193,
+   "calls": 7,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "extreme-irs-10y-min",
+   "category": "extreme",
+   "analyst": "cross",
+   "question": "2026-09-01 부터 2026-11-20 까지 IRS 10Y 금리가 가장 낮았던 값은 얼마인가",
+   "expected": [
+    3.6525
+   ],
+   "secs": 15.9,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-09-01부터 2026-11-20까지 IRS 10Y 금리의 최저값은 3.6525%이며, 2026-11-09 종가입니다. 해당 구간 58개 영업일 모두 값이 있었고 결측은 없었습니다.\n\n- 자료 한계: 이 답은 `sim_portfolio.mkt_irs_close`의 `irs_10y` 열 기준입니다. 신선도 도구는 이 표의 최신 일자를 확인해 주지 않",
+   "usd": 0.001635,
+   "calls": 6,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "extreme-spread-min",
+   "category": "extreme",
+   "analyst": "cross",
+   "question": "2026-09-01 부터 2026-11-20 까지 IRS 10년-3년 스프레드가 가장 좁았던 값은 몇 bp 인가",
+   "expected": [
+    4.25
+   ],
+   "secs": 18.1,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-09-01부터 2026-11-20까지 IRS 10년-3년 스프레드의 최저값은 **약 4.25bp**이며, 2026-11-20 하루에 나왔습니다. 10년 IRS 3.6625%에서 3년 IRS 3.62%를 뺀 값입니다. 같은 구간 58개 영업일 중 두 금리가 모두 있는 58일이 계산에 들어갔고 결측은 없었습니다. SQL의 1자리 반올림 결과는 4.2b",
+   "usd": 0.002264,
+   "calls": 7,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "extreme-spread-max",
+   "category": "extreme",
+   "analyst": "cross",
+   "question": "2026-09-01 부터 2026-11-20 까지 IRS 10년-3년 스프레드가 가장 넓었던 값은 몇 bp 인가",
+   "expected": [
+    24.5
+   ],
+   "secs": 24.0,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-09-01부터 2026-11-20 사이 IRS 10년-3년 스프레드의 최대값은 약 24.5bp(0.245%p)이고, 2026-09-02에 나왔습니다. 그날 IRS 3Y는 3.94%, 10Y는 4.185%였고, 스프레드는 10Y에서 3Y를 뺀 값입니다. 같은 구간의 최소값은 약 4.25bp(0.0425%p)입니다. 구간 내 58개 영업일 모두 두 만",
+   "usd": 0.019541,
+   "calls": 7,
+   "modelPath": "haiku->sonnet",
+   "escalationReason": "number_check"
+  },
+  {
+   "id": "extreme-auc-max",
+   "category": "extreme",
+   "analyst": "policy",
+   "question": "2026-09-01 부터 2026-11-20 까지 국고채 경쟁입찰 응찰률의 최고값은 얼마인가",
+   "expected": [],
+   "secs": 17.9,
+   "stop": "end_turn",
+   "pass": false,
+   "hit": 0,
+   "want": 0,
+   "why": "기대값이 비었다 — 참조 SQL 을 보라",
+   "missing": [],
+   "got": "2026-09-01부터 2026-11-20까지 국고채 경쟁입찰 응찰률의 최고값은 **321.3%**이며, 2026-11-09 국고03625-2912(3년물) 입찰에서 나왔습니다. 같은 기간 응찰률이 입력된 경쟁입찰은 21건이었고, 두 번째로 높은 값은 2026-11-16 국고04250-3606(10년물)의 304.4%입니다. 이 값은 한 번의 입찰 결과일 ",
+   "usd": 0.006272,
+   "calls": 6,
+   "modelPath": "haiku",
+   "escalationReason": null
+  },
+  {
+   "id": "extreme-auc-min",
+   "category": "extreme",
+   "analyst": "policy",
+   "question": "2026-09-01 부터 2026-11-20 까지 국고채 경쟁입찰 응찰률의 최저값은 얼마인가",
+   "expected": [],
+   "secs": 30.4,
+   "stop": "end_turn",
+   "pass": false,
+   "hit": 0,
+   "want": 0,
+   "why": "기대값이 비었다 — 참조 SQL 을 보라",
+   "missing": [],
+   "got": "2026-09-01~2026-11-20 국고채 경쟁입찰 응찰률의 최저값은 143.0%입니다. 이 값은 2026-10-08 물가채(물가01125-3606) 입찰에서 나왔습니다. 입찰금액은 1000억원, 응찰금액은 1430억원이었고, 같은 기간 최고값은 321.3%(2026-11-09, 국고03625-2912 3년물)입니다.\n\n- **범위:** 해당 기간 `구",
+   "usd": 0.049327,
+   "calls": 7,
+   "modelPath": "haiku->sonnet",
+   "escalationReason": "number_check"
+  },
+  {
+   "id": "extreme-fut-max",
+   "category": "extreme",
+   "analyst": "flow",
+   "question": "2026-09-01 부터 2026-11-20 까지 국채선물 3년물 외국인 일간 순매수의 최대값은 몇 계약인가",
+   "expected": [
+    34789.0
+   ],
+   "secs": 29.1,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-09-01부터 11-20까지 KTB3 외국인 일간 순매수의 최대값은 34,789계약이고, 날짜는 2026-10-12입니다. 이 값은 SQL의 MAX로 구했습니다. 같은 날 매수는 105,957계약, 매도는 71,168계약이었습니다.\n\n이 구간의 외국인 일간 순매수는 55영업일이고, 2위는 10-26의 18,624계약, 3위는 09-07의 15,01",
+   "usd": 0.065701,
+   "calls": 8,
+   "modelPath": "haiku->sonnet",
+   "escalationReason": "aggregate_check"
+  },
+  {
+   "id": "extreme-fut-min",
+   "category": "extreme",
+   "analyst": "flow",
+   "question": "2026-09-01 부터 2026-11-20 까지 국채선물 3년물 외국인 일간 순매수의 최소값은 몇 계약인가",
+   "expected": [
+    -25925.0
+   ],
+   "secs": 36.3,
+   "stop": "end_turn",
+   "pass": true,
+   "hit": 1,
+   "want": 1,
+   "got": "2026-09-01부터 2026-11-20까지 KTB3 선물의 외국인 일간 순매수 최소값은 -25,925계약(순매도)입니다.\n\n- **집계 범위:** 일별 55개 값이 모두 비어 있지 않았고, 이 값들에서 SQL로 최소를 구했습니다. 같은 구간의 최대값은 +34,789계약입니다.\n- **최소값이 나온 날짜:** 확인하지 못했습니다. 날짜를 조회하려던 쿼리가",
+   "usd": 0.059679,
+   "calls": 9,
+   "modelPath": "haiku->sonnet",
+   "escalationReason": "number_check"
+  }
+ ]
+}

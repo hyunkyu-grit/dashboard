@@ -1,0 +1,17 @@
+/* Astryx 바탕 — **이 라우트에만** 깐다.
+ *
+ * ★★★ 왜 뿌리(`src/app/globals.css`)가 아닌가. 이 앱의 나머지 화면(Hero · Header ·
+ *   sections · Engine Console)은 **Tailwind 4** 로 서 있다. Astryx 리셋을 뿌리에 깔면
+ *   그 화면 전부가 같이 받는다 — 이번 판의 범위는 **로그인 화면**이다.
+ *   Next 는 레이아웃에서 들여온 CSS 를 그 레이아웃 아래 경로에만 싣는다 ⇒ `/login` 에서만
+ *   섞이고, 거기서는 Tailwind 전처리(preflight) **뒤에** 와서 겹치는 자리를 Astryx 가 이긴다.
+ *
+ * ⛔ `@astryxdesign/theme-neutral/fonts.css` 는 **안 들여온다.** 그 파일은 한 줄짜리
+ *   `@import url('https://fonts.googleapis.com/…')` 이고 [OWNER 2026-11-04] 「구글 폰트
+ *   안 쓴다」와 어긋난다. 이 앱은 Paperlogy 를 제 손으로 싣는다(`src/app/layout.tsx`).
+ *   web-astryx 는 같은 문제를 `next.config.ts` 의 별칭으로 돌렸는데, 여기서는 **애초에
+ *   안 들여오는 쪽**이 더 싸다 — 들여오는 자리가 손으로 적는 이 파일 하나라서 그렇다.
+ */
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';

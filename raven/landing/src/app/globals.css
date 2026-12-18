@@ -1,0 +1,767 @@
+﻿@import 'tailwindcss';
+
+/* Argus landing — tokens. The one file where a value may be written.
+ *
+ * The surface palette is measured off the institutional reference site named in
+ * DECISION.md, not sampled by eye. Where a reference value does not survive a
+ * dark surface it is adjusted, and the measurement that forced the change is
+ * recorded next to it — see `--accent`, which is the clearest case.
+ *
+ * The direction pair is the exception: those stay on the Argus canon, because
+ * the canon measured them against surfaces of this kind.
+ *
+ * Nothing outside this file repeats a colour. Header tints and the hero veil mix
+ * from `--ground` rather than restating it — when the palette changed, the two
+ * places that had a literal did not follow, and the header floated above the
+ * page as a lighter band until it was caught by eye.
+ *
+ * Three rules carried over verbatim from the canon:
+ *   · layers come from luminance steps, never shadows
+ *   · brand colour is for structure only, never for a number
+ *   · one easing curve for the whole surface
+ *
+ * The dimensions are NOT the canon ramp. The canon ramp is a density ramp for
+ * 12px desk tables; this is a marketing page, and the canon's own rule for that
+ * case is to derive a ramp and leave the reason. See DECISION.md section 4.
+ */
+
+:root {
+  /* ── surfaces ───────────────────────────────────────────────────────────── */
+  /* [OWNER 2026-11-24 · D1] Landing and login share one dark surface. These are
+   * the owner's values, not a measurement of someone else's site: ground
+   * #121315 and the tile #16181B are what the reference mock paints.
+   *
+   * The third step is interpolated between the tile and the hairline - the
+   * reference has no third surface, and `--elevated` only exists because the
+   * contrast gate asks for a hover surface to measure against. */
+  --ground: #121315; /* D1: page */
+  --raised: #16181b; /* D1: tile - cards, film frames, the login panel */
+  --elevated: #1c1f23; /* interpolated - the reference has no third surface */
+
+  /* ── ink ────────────────────────────────────────────────────────────────── */
+  /* D1 names three: text, secondary, muted. They land on the three ink tokens
+   * this file already had, in that order. Ratios measured on --ground. */
+  --text: #ecebe7; /* D1 text       15.58:1 on ground, 14.91 on raised */
+  --body: #a3a7ad; /* D1 secondary   7.69:1 on ground,  7.36 on raised */
+  --tertiary: #7d8288; /* D1 muted       4.80:1 on ground,  4.59 on raised */
+
+  /* ── hairlines (decorative dividers) ────────────────────────────────────── */
+  /* These divide; they do not identify a control and they carry no information,
+   * so they are reported by scripts/check-contrast.mjs and not gated.
+   * `--hairline-strong` is the reference's progress-bar track. */
+  --hairline: #2a2d31; /* D1 hairline */
+  --hairline-strong: #2f3338; /* reference: the 24s bar track */
+
+  /* ── illustration strokes (NOT gated) ───────────────────────────────────── */
+  /* The two box outlines the reference draws **inside** the films and the
+   * principle illustrations. They are picture, not chrome: a diagram box has
+   * its label inside it at 14.91:1, so the outline is not what identifies it.
+   * That is why they live here and not under --control-edge, which IS gated.
+   *   --film-edge         1.86:1 on the tile — a box at rest
+   *   --film-edge-strong  2.13:1 on the tile — the same box, lit
+   * ⚠ Do not reuse either on a real button. #4A4E54 is exactly the value the
+   *   reference used for its outlined button and it measured 2.22:1 - the note
+   *   next to --control-edge records why that one had to change. */
+  --film-edge: #3a3e44;
+  --film-edge-strong: #4a4e54;
+
+  /* ── control edge (gated at 3:1) ────────────────────────────────────────── */
+  /* A button or input boundary IS information, so it has to clear 3:1 on every
+   * surface it sits on.
+   *
+   * The reference draws its outlined button with #4A4E54. That value is NOT
+   * used here and the reason is measured: 2.22:1 on ground, 2.13 on the tile,
+   * 1.98 on the hover surface - under 3:1 on all three. Rather than invent a
+   * lighter step of the same hue (#646A72 would clear at 3.40/3.26/3.03), this
+   * reuses a colour D1 already names: muted. One fewer value to keep honest.
+   *   4.80 on ground, 4.59 on raised, 4.27 on elevated. */
+  --control-edge: #7d8288; /* = D1 muted; reference #4A4E54 measured at 2.22 */
+
+  /* ── accent — one colour, swap here ─────────────────────────────────────── */
+  /* [OWNER 2026-11-24 · D1] Orange, and it is used ONLY on landing and login.
+   * The console (:3179) keeps its own light theme and its own accent - do not
+   * carry this value across.
+   *
+   * Unlike the navy palette this replaces, the reference's accent survives the
+   * dark surface as it is: 7.17:1 on ground, 6.86 on the tile. It also clears
+   * 4.5:1 the other way round, which is what the solid button needs - its
+   * label is --on-accent on top of this. */
+  --accent: #f58220; /* D1 accent      7.17:1 on ground */
+
+  /* The label on a solid accent button. D1 gives it: the ground colour, so the
+   * button reads as a hole punched through to the page beneath. 7.17:1. */
+  --on-accent: #121315;
+
+  /* ── the heatmap pair, and nothing else ─────────────────────────────────── */
+  /* The values are the canon's dark pair and still match it exactly. The NAMES
+   * do not, and the difference is worth knowing before copying either.
+   *
+   * The canon was rewritten on 2026-11-02 on an owner ruling - "what is good
+   * for us is green, what is bad is red". `--sr-up`/`--sr-down` became
+   * `--sr-good`/`--sr-bad`, and the `[data-conv]` convention switch was deleted
+   * outright: colour there now answers "is this good for the book", not "did
+   * the number rise". On a rates screen a 3bp fall is GREEN, and the arrow
+   * still points down, because the glyph tracks the number and the colour
+   * tracks the position.
+   *
+   * This page has no position and no numbers. Its board is decoration: a tile
+   * goes green when its value rises, which is the older reading and the right
+   * one for an abstract grid. So the tokens keep the directional names, and
+   * this note exists so nobody maps one onto the other by their hex.
+   *
+   * The canon's standing rule still holds either way: this pair marks a CHANGE
+   * and nothing else, no other element on the page uses it, and no figure is
+   * ever printed in one. */
+  --up: #3cc085; /* = canon --sr-good, dark */
+  --down: #f68d95; /* = canon --sr-bad,  dark */
+
+  /* The veil between the treemap and the hero copy: one flat layer of --ground,
+   * not a gradient - the canon forbids those.
+   *
+   * The percentage lives in the token file because the contrast gate reads it
+   * and measures the hero copy through it. At 62% the button edge came out at
+   * 2.99:1 against the brightest tile the board can produce - one hundredth
+   * under the 3:1 a control boundary needs. 66% clears it by 0.11. */
+  --scrim: 66%;
+
+  /* ── layout (marketing ramp) ────────────────────────────────────────────── */
+  --page-max: 1280px;
+  --page-pad: 40px; /* = canon --row-head, reused as a horizontal step */
+  --section-pad: 150px;
+  --rule: 1px; /* = canon --mark-hair */
+  --mark: 2px; /* = canon --mark-line */
+  --radius-control: 2px; /* brief: square or 2px. Canon control radius is 4px */
+  --tap: 44px; /* minimum touch target */
+
+  /* ── motion ─────────────────────────────────────────────────────────────── */
+  /* Interaction keeps the canon's durations and its single curve: these are the
+   * timings the desk UI is built on, and a button here should not feel unlike a
+   * button there. */
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-exit: 160ms; /* exit is shorter than entrance */
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Entrance is its own pair, and deliberately slower. Measured off the
+   * reference site: its entrance transitions run 0.75-0.8s on an expo-out curve,
+   * against the 0.22s it gives interaction. A 220ms entrance reads as a snap; at
+   * 780ms the same movement reads as weight. */
+  --duration-entrance: 780ms;
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --page-pad: 16px;
+    --section-pad: 72px;
+  }
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-raised: var(--raised);
+  --color-elevated: var(--elevated);
+  --color-text: var(--text);
+  --color-body: var(--body);
+  --color-tertiary: var(--tertiary);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-film-edge: var(--film-edge);
+  --color-film-edge-strong: var(--film-edge-strong);
+  --color-control-edge: var(--control-edge);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-up: var(--up);
+  --color-down: var(--down);
+
+  /* One family: Paperlogy, self-hosted, OFL. The mono slot points at the same
+   * stack — Tailwind's preflight styles `code`/`pre`/`kbd`/`samp` from
+   * --default-mono-font-family, and a monospace glyph must not be reachable
+   * anywhere on this surface. */
+  --font-sans: var(--font-paperlogy), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-paperlogy), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-sans);
+}
+
+/* ── base ─────────────────────────────────────────────────────────────────── */
+/* Everything from here to the reduced-motion block is inside a Tailwind layer,
+ * and that is load-bearing rather than tidiness.
+ *
+ * Unlayered CSS beats every layered rule, so while these classes sat outside a
+ * layer they silently won against every Tailwind utility they met: `.btn`
+ * (display: inline-flex) beat `md:hidden`, so the phone menu button was visible
+ * at 1440px; `.h1 { margin: 0 }` beat `mt-5`, so the headline and its sub-line
+ * were touching; `.prose { font-size: 15px }` beat `text-[13px]` on every
+ * footnote. The page rendered, the tests passed, and it was wrong in a dozen
+ * places. Found by looking at a screenshot.
+ *
+ * With `.btn` in `components` and `md:hidden` in `utilities`, the utility wins,
+ * which is the whole point of writing a utility next to a component class. */
+@layer base {
+  html {
+  background: var(--ground);
+}
+
+body {
+  background: var(--ground);
+  color: var(--body);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* Deliberately NOT `overflow-x: hidden`. Hiding the overflow would also hide it
+   * from the check that measures it, and then the phone-width test would pass on
+   * a page that still overflows. The layout has to not overflow. */
+}
+
+/* Belt and braces against a monospace glyph arriving from a vendor reset. */
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-sans);
+  font-size: inherit;
+}
+
+/* Focus is the accent, 2px, as in the canon. */
+:focus-visible {
+  outline: var(--mark) solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 36%, var(--ground));
+  color: var(--text);
+}
+
+}
+
+/* ── layout primitives ───────────────────────────────────────────────────── */
+@layer components {
+  .shell {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+.rule-t {
+  border-top: var(--rule) solid var(--hairline);
+}
+
+.rule-b {
+  border-bottom: var(--rule) solid var(--hairline);
+}
+
+/* ── type ─────────────────────────────────────────────────────────────────── */
+/* Small uppercase labels: 600, 11px, letter-spacing 0.055em (brief ceiling 0.06em).
+ * No wide tracking anywhere on this surface. */
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+
+.label-accent {
+  color: var(--accent);
+}
+
+.h1 {
+  margin: 0;
+  font-size: 92px;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.h2 {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.lede {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: var(--body);
+}
+
+.prose {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--body);
+}
+
+.prose-dim {
+  color: var(--tertiary);
+}
+
+.figure {
+  display: block;
+  font-size: 72px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+@media (max-width: 860px) {
+  .h1 {
+    font-size: 48px;
+  }
+  .h2 {
+    font-size: 30px;
+  }
+  .h3 {
+    font-size: 18px;
+  }
+  .lede {
+    font-size: 16px;
+  }
+  .figure {
+    font-size: 48px;
+  }
+}
+
+/* ── controls ─────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding-inline: 22px;
+  border: var(--rule) solid var(--control-edge);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.btn-solid {
+  background: var(--raised);
+}
+
+.btn-solid:hover {
+  background: var(--elevated);
+  border-color: var(--accent);
+}
+
+.btn[disabled] {
+  color: var(--tertiary);
+  cursor: default;
+  border-color: var(--hairline);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: var(--rule) solid var(--control-edge);
+  border-radius: var(--radius-control);
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+.field::placeholder {
+  color: var(--tertiary);
+}
+
+.link {
+  color: var(--body);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+/* ── hero: copy over a live board ─────────────────────────────────────────── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-board {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  /* stretch, not center: centred, the board sat as a slab in the middle of the
+     hero with a dead band above and below it. It is a backdrop, so it fills. */
+  align-items: stretch;
+  padding: 22px var(--page-pad);
+  pointer-events: none;
+}
+
+/* One flat veil, not a gradient. Everything above it is measured against the
+ * brightest tile the board can produce - see scripts/check-contrast.mjs. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: color-mix(in srgb, var(--ground) var(--scrim), transparent);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── the FICC treemap ─────────────────────────────────────────────────────── */
+/* Sector groups, tiles of different weight, a mark and a name on each. The one
+ * thing it never carries is a figure - see the note in FiccHeatmap.tsx. */
+.tm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+}
+
+/* Groups share the height in proportion to how many rows of tiles they hold,
+ * and the tiles stretch to fill what they are given. The first attempt used
+ * justify-content: space-between, which pushed the groups to the edges and
+ * opened dead bands between them - the board has to grow, not spread. */
+.tm-group {
+  display: flex;
+  flex-direction: column;
+  flex: var(--tm-rows, 1) 1 0;
+  min-height: 0;
+}
+
+.tm-group .tm-tiles {
+  flex: 1 1 auto;
+}
+
+.tm-group-name {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: rgb(120 163 198 / 55%);
+}
+
+.tm-tiles {
+  display: grid;
+  /* The column count comes from the group's own tile weights, set as a variable
+   * on the element. The breakpoints below override the property outright, so a
+   * phone still gets four columns whatever the variable says. */
+  grid-template-columns: repeat(var(--tm-cols, 8), minmax(0, 1fr));
+  /* 1fr, not a fixed height: the tiles take whatever the group was given. */
+  grid-auto-rows: minmax(30px, 1fr);
+  gap: 3px;
+}
+
+.tm-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--hairline);
+  /* The colour settles over 620ms; the flashed border takes 700ms to come back,
+   * which is the canon's fade-out for a changed cell. */
+  transition:
+    background-color 620ms var(--ease-out),
+    border-color 700ms var(--ease-out);
+}
+
+/* A tile that has just moved lifts its edge for a moment, then settles. The
+ * canon flashes a changing cell at 300ms on and 700ms off and touches the
+ * background only, never the text - the same shape of signal, one layer down. */
+.tm-tile[data-flash='1'] {
+  border-color: var(--control-edge);
+  transition: border-color 120ms var(--ease-out);
+}
+
+.tm-tile[data-span='2'] {
+  grid-column: span 2;
+}
+
+.tm-tile[data-tall='1'] {
+  grid-row: span 2;
+}
+
+/* The board is a backdrop, so its own text sits well below the hero copy that
+ * crosses it. The first pass drew tile labels in full --text and the headline
+ * read as though it had been printed on top of a page of other words. */
+.tm-mark {
+  display: block;
+  flex: 0 0 auto;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.tm-label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.01em;
+  color: rgb(255 255 255 / 52%);
+  /* The canon forbids truncation outright. A long name wraps, and the tile is
+   * tall enough to take two lines. */
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 1100px) {
+  .tm-tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 42px;
+  }
+}
+
+@media (max-width: 720px) {
+  .tm {
+    gap: 8px;
+  }
+  .tm-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .tm-tile {
+    padding: 0;
+  }
+  /* On a phone the copy runs the full width, so the board's own words collide
+   * with it head-on - two sets of text in the same place and neither readable.
+   * Below this width the board keeps its colour and gives up its labels. */
+  .tm-label,
+  .tm-group-name,
+  .tm-mark {
+    display: none;
+  }
+}
+
+.hm-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+
+.hm-dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+}
+
+/* ── pointer response ─────────────────────────────────────────────────────── */
+/* 220ms on the interaction curve, never the entrance pair. The reference site
+ * draws the same line - 0.22s for anything under the pointer against 0.78s for
+ * anything arriving - and a row that answered as slowly as a section arrives
+ * would read as broken rather than considered. */
+.row-hover {
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.row-hover:hover {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+/* The shift is for pointers only, and only when motion is welcome. On a touch
+ * screen `:hover` sticks after a tap, which would leave a row displaced. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .row-hover:hover {
+    transform: translateX(6px);
+  }
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+
+.skip:focus {
+  left: var(--page-pad);
+  top: 8px;
+  padding: 10px 14px;
+  background: var(--raised);
+  color: var(--text);
+  border: var(--rule) solid var(--accent);
+}
+
+}
+
+/* ── reduced motion — two layers, as in the canon ────────────────────────── */
+/* Deliberately NOT in a layer: these rules have to beat everything, including
+ * the inline styles the animation library writes. */
+/* ── landing films and hover flight (PASS 2) ──────────────────────────────── */
+/* The reference mock carries these as a small <style> block. The timings,
+ * distances and the easing are its values, kept as they are.
+ *
+ * `.rv-bar` is the 24s progress bar under each film; the film itself runs on
+ * SMIL inside the SVG, so the bar is the only piece CSS has to drive.
+ * `.rv-hR` / `.rv-hL` are the Huginn and Muninn marks: hovering or focusing the
+ * block they sit in sends the bird out of frame and brings it back.
+ *
+ * ★ Prefixed `rv-` because the reference's own class names (`bar`, `hR`, `hL`,
+ *   `card`) are three characters long and this is a shared stylesheet - `.card`
+ *   in particular would collide with anything later. */
+@layer components {
+  .rv-film {
+    animation: none;
+  }
+
+  .rv-bar {
+    height: 100%;
+    background: var(--accent);
+    animation: rv-bar 24s linear infinite;
+  }
+
+  /* The flight is 1.9s: out by 38%, held to 58%, back by 100%. Reference values. */
+  .rv-chapter:hover .rv-hR,
+  .rv-chapter:focus-visible .rv-hR {
+    animation: rv-away-r 1.9s ease-in-out;
+  }
+
+  .rv-chapter:hover .rv-hL,
+  .rv-chapter:focus-visible .rv-hL {
+    animation: rv-away-l 1.9s ease-in-out;
+  }
+}
+
+@keyframes rv-bar {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes rv-away-r {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  38%,
+  58% {
+    transform: translate(220px, -190px) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rv-away-l {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  38%,
+  58% {
+    transform: translate(-220px, -190px) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-exit: 0.01ms;
+  }
+  /* Third layer, specific to this surface. Anything that enters with an
+   * animation is pinned to its final state.
+   *
+   * This is not belt-and-braces, it is the layer that actually holds. An
+   * entrance state is server-rendered as an inline style, and React does not
+   * remove a stale inline `style` attribute when it hydrates a node whose type
+   * and class match the server's - so a JavaScript check alone leaves the
+   * content at opacity 0 forever. `!important` in an author stylesheet beats a
+   * non-important inline style, so this does not depend on the script. */
+  [data-reveal],
+  [data-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-draw] {
+    stroke-dashoffset: 0 !important;
+  }
+  /* PASS 2 landing: no hover flight, no running bar, and the films hold still.
+   *
+   * `animation-duration: 0.01ms` in the first layer above already freezes the
+   * CSS animations, but SMIL inside the SVG is not a CSS animation and that rule
+   * does not reach it - the browser's own reduced-motion handling does not stop
+   * SMIL either. So the films get `--rv-smil: paused` and each <svg> reads it
+   * through its own `animation-play-state`; the pieces that animate are
+   * `<animate>` elements, which stop when the document timeline is paused by
+   * `svg.pauseAnimations()` in RvFilmFrame. This block is what that component
+   * reads to decide. */
+  .rv-bar {
+    animation: none !important;
+    width: 100% !important;
+  }
+  .rv-chapter:hover .rv-hR,
+  .rv-chapter:focus-visible .rv-hR,
+  .rv-chapter:hover .rv-hL,
+  .rv-chapter:focus-visible .rv-hL {
+    animation: none !important;
+  }
+}

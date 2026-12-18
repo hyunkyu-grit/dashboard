@@ -1,0 +1,56 @@
+날짜,명칭,시장,구분,시각ET,확인,출처
+2026-01-01,신정,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-01-01,신정,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2026-01-19,마틴 루서 킹 데이,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-01-19,마틴 루서 킹 데이,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2026-02-16,대통령의 날,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-02-16,워싱턴 탄생일,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2026-04-03,성금요일,채권,조기폐장,12:00,공식,SIFMA Holiday Schedule
+2026-04-03,성금요일,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2026-05-22,메모리얼 데이 전 금요일,채권,조기폐장,14:00,공식,SIFMA Holiday Schedule
+2026-05-25,메모리얼 데이,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-05-25,메모리얼 데이,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2026-06-19,준틴스,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-06-19,준틴스,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2026-07-02,독립기념일 전날,채권,조기폐장,14:00,공식,SIFMA Holiday Schedule
+2026-07-03,독립기념일 대체,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-07-03,독립기념일 대체,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2026-09-07,노동절,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-09-07,노동절,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2026-10-12,콜럼버스 데이,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-11-11,재향군인의 날,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-11-26,추수감사절,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-11-26,추수감사절,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2026-11-27,추수감사절 다음 날,채권,조기폐장,14:00,공식,SIFMA Holiday Schedule
+2026-11-27,추수감사절 다음 날,주식,조기폐장,13:00,공식,NYSE Holidays and Trading Hours
+2026-12-24,성탄절 전날,채권,조기폐장,14:00,공식,SIFMA Holiday Schedule
+2026-12-24,성탄절 전날,주식,조기폐장,13:00,공식,NYSE Holidays and Trading Hours
+2026-12-25,성탄절,채권,휴장,,공식,SIFMA Holiday Schedule
+2026-12-25,성탄절,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2026-12-31,신정 전날,채권,조기폐장,14:00,공식,SIFMA Holiday Schedule
+2027-01-01,신정,채권,휴장,,공식,SIFMA Holiday Schedule
+2027-01-01,신정,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2027-01-18,마틴 루서 킹 데이,채권,휴장,,규칙,연방공휴일 1월 셋째 월요일
+2027-01-18,마틴 루서 킹 데이,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2027-02-15,대통령의 날,채권,휴장,,규칙,연방공휴일 2월 셋째 월요일
+2027-02-15,워싱턴 탄생일,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2027-03-26,성금요일,채권,조기폐장,12:00,미확인,SIFMA 2027 조기폐장표를 못 받았다
+2027-03-26,성금요일,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2027-05-28,메모리얼 데이 전 금요일,채권,조기폐장,14:00,미확인,SIFMA 2027 조기폐장표를 못 받았다
+2027-05-31,메모리얼 데이,채권,휴장,,규칙,연방공휴일 5월 마지막 월요일
+2027-05-31,메모리얼 데이,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2027-06-18,준틴스 대체,채권,휴장,,규칙,6월 19일이 토요일이라 전날로 당긴다
+2027-06-18,준틴스 대체,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2027-07-02,독립기념일 전 금요일,채권,조기폐장,14:00,미확인,SIFMA 2027 조기폐장표를 못 받았다
+2027-07-05,독립기념일 대체,채권,휴장,,규칙,7월 4일이 일요일이라 다음날로 미룬다
+2027-07-05,독립기념일 대체,주식,휴장,,규칙,NYSE 2027 표에서 조기폐장으로 잘못 읽혔다
+2027-09-06,노동절,채권,휴장,,규칙,연방공휴일 9월 첫째 월요일
+2027-09-06,노동절,주식,휴장,,공식,NYSE Holidays and Trading Hours
+2027-10-11,콜럼버스 데이,채권,휴장,,규칙,연방공휴일 10월 둘째 월요일
+2027-11-11,재향군인의 날,채권,휴장,,규칙,연방공휴일 11월 11일
+2027-11-25,추수감사절,채권,휴장,,규칙,연방공휴일 11월 넷째 목요일
+2027-11-25,추수감사절,주식,휴장,,규칙,NYSE 2027 표에서 조기폐장으로 잘못 읽혔다
+2027-11-26,추수감사절 다음 날,채권,조기폐장,14:00,미확인,SIFMA 2027 조기폐장표를 못 받았다
+2027-11-26,추수감사절 다음 날,주식,조기폐장,13:00,공식,NYSE Holidays and Trading Hours
+2027-12-24,성탄절 대체,채권,휴장,,규칙,12월 25일이 토요일이라 전날로 당긴다
+2027-12-24,성탄절 대체,주식,휴장,,규칙,NYSE 2027 표에서 조기폐장으로 잘못 읽혔다
